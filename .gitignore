@@ -1,0 +1,13 @@
+# Ignore system files
+Thumbs.db
+.DS_Store
+
+# Ignore IDE files
+.vscode/
+.idea/
+
+# Ignore PHP server log (nếu có)
+*.log
+
+# Ignore PDF files
+*.pdf
