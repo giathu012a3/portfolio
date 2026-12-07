@@ -8,6 +8,11 @@
 
   const VALID_LANGS = new Set(['en', 'vi']);
   const VALID_THEMES = new Set(['light', 'dark']);
+  const COPY_ICON_DURATION_MS = 2200;
+  const COPY_TOAST_DURATION_MS = 3000;
+  const CLOCK_INTERVAL_MS = 30000;
+  const REVEAL_STAGGER_STEP_MS = 45;
+  const REVEAL_STAGGER_MAX_MS = 180;
 
   function readStorage(key) {
     try {
@@ -61,8 +66,28 @@
     }
   }
 
+  function formatHcmcTime() {
+    try {
+      const formatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23',
+      });
+      return formatter.format(new Date());
+    } catch {
+      const now = new Date();
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      const hcmc = new Date(utcMs + 7 * 3600000);
+      const hh = String(hcmc.getHours()).padStart(2, '0');
+      const mm = String(hcmc.getMinutes()).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+  }
+
   function init() {
     const root = document.documentElement;
+    const siteHeader = document.querySelector('.site-header');
     const titleEl = document.querySelector('title[data-en][data-vi]');
     const langToggle = document.getElementById('lang-toggle');
     const langOptions = document.querySelectorAll('.lang-opt[data-lang-opt]');
@@ -75,13 +100,103 @@
     const projectCountEl = document.getElementById('project-count');
     const copyEmailBtn = document.getElementById('copy-email-btn');
     const copyToast = document.getElementById('copy-toast');
+    const liveClockEl = document.getElementById('live-clock');
+    const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
 
     let currentLang = resolveInitialSetting('lang', STORAGE_KEYS.lang, VALID_LANGS, 'en');
     let currentTheme = resolveInitialSetting('theme', STORAGE_KEYS.theme, VALID_THEMES, 'light');
     let activeFilter = 'all';
     let toastTimer = null;
+    let copyIconTimer = null;
+    let clockIntervalId = null;
     let activeToastState = null;
     let lastAnnouncement = '';
+    let revealObserver = null;
+    let transitionCounter = 0;
+
+    function isReducedMotion() {
+      return reducedMotionQuery.matches;
+    }
+
+    function withViewTransition(fn, { animateRows = false } = {}) {
+      if (typeof document.startViewTransition !== 'function' || isReducedMotion()) {
+        fn();
+        return;
+      }
+
+      const token = ++transitionCounter;
+      if (animateRows) {
+        projectRows.forEach((row, index) => {
+          row.style.viewTransitionName = `project-row-${index}`;
+        });
+      }
+
+      let transition;
+      try {
+        transition = document.startViewTransition(() => {
+          fn();
+        });
+      } catch {
+        if (animateRows) {
+          for (const row of projectRows) {
+            row.style.viewTransitionName = '';
+          }
+        }
+        fn();
+        return;
+      }
+
+      if (transition && transition.finished) {
+        transition.finished
+          .catch(() => {})
+          .finally(() => {
+            if (animateRows && token === transitionCounter) {
+              for (const row of projectRows) {
+                row.style.viewTransitionName = '';
+              }
+            }
+          });
+      }
+    }
+
+    function updateLiveClock() {
+      if (!liveClockEl) return;
+      const prefix = currentLang === 'vi' ? 'TP. HỒ CHÍ MINH · UTC+7' : 'HO CHI MINH CITY · UTC+7';
+      liveClockEl.textContent = `${prefix} · ${formatHcmcTime()}`;
+    }
+
+    function startClockTimer() {
+      if (clockIntervalId !== null || document.hidden || !liveClockEl) return;
+      clockIntervalId = window.setInterval(updateLiveClock, CLOCK_INTERVAL_MS);
+    }
+
+    function stopClockTimer() {
+      if (clockIntervalId === null) return;
+      window.clearInterval(clockIntervalId);
+      clockIntervalId = null;
+    }
+
+    function updateScrollMetrics() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      root.style.setProperty('--scroll-pct', pct.toFixed(4));
+      if (siteHeader) {
+        siteHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+      }
+    }
+
+    let scrollRafPending = false;
+    function scheduleScrollUpdate() {
+      if (scrollRafPending) return;
+      scrollRafPending = true;
+      window.requestAnimationFrame(() => {
+        scrollRafPending = false;
+        updateScrollMetrics();
+      });
+    }
 
     function updateProjectCount(visibleCount) {
       if (!projectCountEl) return;
@@ -93,7 +208,7 @@
       projectCountEl.textContent = currentLang === 'vi' ? viText : enText;
     }
 
-    function applyFilter(filterValue) {
+    function applyFilter(filterValue, { revealMatched = false } = {}) {
       activeFilter = filterValue;
       let visibleCount = 0;
 
@@ -104,6 +219,13 @@
         row.hidden = !matches;
         if (matches) {
           visibleCount += 1;
+          if (revealMatched && row.hasAttribute('data-reveal')) {
+            row.style.setProperty('--stagger-delay', '0ms');
+            row.classList.add('is-visible');
+            if (revealObserver) {
+              revealObserver.unobserve(row);
+            }
+          }
         }
       }
 
@@ -114,6 +236,7 @@
       }
 
       updateProjectCount(visibleCount);
+      scheduleScrollUpdate();
     }
 
     function getToastMessage(state, lang) {
@@ -149,9 +272,10 @@
       }
 
       if (activeToastState && copyToast) {
-        const translated = getToastMessage(activeToastState, currentLang) || '';
-        copyToast.textContent = translated;
+        copyToast.textContent = getToastMessage(activeToastState, currentLang) || '';
       }
+
+      updateLiveClock();
     }
 
     function applyTheme(theme) {
@@ -166,6 +290,15 @@
       if (!mobileToggle || !navMenu) return;
       navMenu.classList.toggle('is-open', isOpen);
       mobileToggle.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function showCopySuccessFeedback() {
+      if (!copyEmailBtn) return;
+      window.clearTimeout(copyIconTimer);
+      copyEmailBtn.classList.add('is-copied');
+      copyIconTimer = window.setTimeout(() => {
+        copyEmailBtn.classList.remove('is-copied');
+      }, COPY_ICON_DURATION_MS);
     }
 
     function showCopyToast(state) {
@@ -195,7 +328,7 @@
         copyToast.textContent = '';
         copyToast.classList.remove('is-visible', 'is-error');
         delete copyToast.dataset.state;
-      }, 3000);
+      }, COPY_TOAST_DURATION_MS);
     }
 
     async function handleCopyEmail() {
@@ -215,6 +348,9 @@
         copied = legacyCopyText(email);
       }
 
+      if (copied) {
+        showCopySuccessFeedback();
+      }
       showCopyToast(copied ? 'copied' : 'error');
     }
 
@@ -224,6 +360,104 @@
       for (const link of navLinks) {
         link.classList.toggle('is-active', link.getAttribute('href') === targetHref);
       }
+    }
+
+    function revealAllPending() {
+      for (const el of revealEls) {
+        el.style.setProperty('--stagger-delay', '0ms');
+        el.classList.add('is-visible');
+        if (revealObserver) {
+          revealObserver.unobserve(el);
+        }
+      }
+    }
+
+    function setupMotionReveals() {
+      if (isReducedMotion() || !('IntersectionObserver' in window)) {
+        root.classList.remove('js-motion');
+        revealAllPending();
+        return;
+      }
+
+      root.classList.add('js-motion');
+
+      const pendingEls = [];
+      const viewportLimit = window.innerHeight * 0.96;
+
+      for (const el of revealEls) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= viewportLimit) {
+          el.style.setProperty('--stagger-delay', '0ms');
+          el.classList.add('is-visible');
+        } else {
+          pendingEls.push(el);
+        }
+      }
+
+      if (pendingEls.length === 0) return;
+
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          const parentCounters = new WeakMap();
+
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const el = entry.target;
+            const parent = el.parentElement || document.body;
+            const idx = parentCounters.get(parent) || 0;
+            parentCounters.set(parent, idx + 1);
+
+            const delay = Math.min(idx * REVEAL_STAGGER_STEP_MS, REVEAL_STAGGER_MAX_MS);
+            el.style.setProperty('--stagger-delay', `${delay}ms`);
+            el.classList.add('is-visible');
+            revealObserver.unobserve(el);
+          }
+        },
+        {
+          rootMargin: '0px 0px -24px 0px',
+          threshold: 0.01,
+        }
+      );
+
+      for (const el of pendingEls) {
+        revealObserver.observe(el);
+      }
+    }
+
+    function setupPointerSpotlight() {
+      const cardSelector = '.project-row, .sub-entry, .edu-row, .cert-row';
+      let pendingCard = null;
+      let pendingX = 0;
+      let pendingY = 0;
+      let spotlightRafPending = false;
+
+      document.addEventListener(
+        'pointermove',
+        (event) => {
+          if (!finePointerQuery.matches || isReducedMotion()) return;
+          if (!(event.target instanceof Element)) return;
+          const card = event.target.closest(cardSelector);
+          if (!card) return;
+
+          pendingCard = card;
+          pendingX = event.clientX;
+          pendingY = event.clientY;
+
+          if (spotlightRafPending) return;
+          spotlightRafPending = true;
+
+          window.requestAnimationFrame(() => {
+            spotlightRafPending = false;
+            if (!pendingCard) return;
+            const rect = pendingCard.getBoundingClientRect();
+            const mx = pendingX - rect.left;
+            const my = pendingY - rect.top;
+            pendingCard.style.setProperty('--mx', `${mx.toFixed(1)}px`);
+            pendingCard.style.setProperty('--my', `${my.toFixed(1)}px`);
+          });
+        },
+        { passive: true }
+      );
     }
 
     function setupSectionObserver() {
@@ -251,6 +485,7 @@
           window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
         if (atBottom) {
           setActiveNavLink(sections[sections.length - 1].id);
+          revealAllPending();
           return true;
         }
         return false;
@@ -298,6 +533,7 @@
       window.addEventListener(
         'scroll',
         () => {
+          scheduleScrollUpdate();
           syncActiveFromScrollBounds();
         },
         { passive: true }
@@ -307,23 +543,32 @@
     if (langToggle) {
       langToggle.addEventListener('click', () => {
         const nextLang = currentLang === 'en' ? 'vi' : 'en';
-        applyLanguage(nextLang);
-        writeStorage(STORAGE_KEYS.lang, nextLang);
+        withViewTransition(() => {
+          applyLanguage(nextLang);
+          writeStorage(STORAGE_KEYS.lang, nextLang);
+        });
       });
     }
 
     if (themeToggle) {
       themeToggle.addEventListener('click', () => {
         const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
-        applyTheme(nextTheme);
-        writeStorage(STORAGE_KEYS.theme, nextTheme);
+        withViewTransition(() => {
+          applyTheme(nextTheme);
+          writeStorage(STORAGE_KEYS.theme, nextTheme);
+        });
       });
     }
 
     for (const btn of filterButtons) {
       btn.addEventListener('click', () => {
         const filterValue = btn.dataset.filter || 'all';
-        applyFilter(filterValue);
+        withViewTransition(
+          () => {
+            applyFilter(filterValue, { revealMatched: true });
+          },
+          { animateRows: true }
+        );
       });
     }
 
@@ -378,10 +623,36 @@
       }
     }
 
+    if (typeof reducedMotionQuery.addEventListener === 'function') {
+      reducedMotionQuery.addEventListener('change', (event) => {
+        if (event.matches) {
+          root.classList.remove('js-motion');
+          revealAllPending();
+        } else {
+          root.classList.add('js-motion');
+        }
+      });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopClockTimer();
+      } else {
+        updateLiveClock();
+        startClockTimer();
+      }
+    });
+
+    window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
+
     applyFilter(activeFilter);
     applyTheme(currentTheme);
     applyLanguage(currentLang);
+    setupMotionReveals();
+    setupPointerSpotlight();
     setupSectionObserver();
+    updateScrollMetrics();
+    startClockTimer();
   }
 
   if (document.readyState === 'loading') {
