@@ -1,497 +1,539 @@
 <!DOCTYPE html>
-<html lang="vi">
-
+<html lang="en" data-theme="light" data-lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Portfolio cá nhân của Nguyễn Gia Thụ - Software Engineer (PHP, Laravel, Java, Python, AI Integration)">
-    <meta name="keywords"
-        content="Nguyễn Gia Thụ, Software Engineer, Web Developer, PHP, Laravel, Java, Python, Portfolio">
-    <meta name="author" content="Nguyễn Gia Thụ">
-    <title>Nguyễn Gia Thụ | Software Engineer Portfolio</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Technical portfolio of Nguyen Gia Thu — IT Support &amp; POS System Specialist and Web Developer (HTML/CSS &amp; PHP/Laravel).">
+  <meta name="author" content="Nguyen Gia Thu">
+  <title data-en="Nguyen Gia Thu — IT Support, POS Systems &amp; Web Developer" data-vi="Nguyễn Gia Thụ — Hỗ trợ Kỹ thuật IT, POS &amp; Lập trình Web">Nguyen Gia Thu — IT Support, POS Systems &amp; Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
+<body id="top">
+  <a class="skip-link" href="#main-content" data-en="Skip to main content" data-vi="Chuyển đến nội dung chính">Skip to main content</a>
 
-<body class="dark-theme">
-    <canvas id="particle-canvas"></canvas>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Nguyen Gia Thu home">
+        <span class="brand-mark mono-data">NGT</span>
+        <span class="brand-name" data-en="Nguyen Gia Thu" data-vi="Nguyễn Gia Thụ">Nguyen Gia Thu</span>
+      </a>
 
-    <!-- ===== NAVBAR ===== -->
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">
-                <span class="logo-symbol">&lt;</span>Thụ<span class="logo-accent">.dev</span><span
-                    class="logo-symbol">/&gt;</span>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#overview" class="nav-link is-active" data-en="Overview" data-vi="Tổng quan">Overview</a></li>
+          <li><a href="#capabilities" class="nav-link" data-en="Capabilities" data-vi="Năng lực">Capabilities</a></li>
+          <li><a href="#experience" class="nav-link" data-en="Experience" data-vi="Kinh nghiệm">Experience</a></li>
+          <li><a href="#projects" class="nav-link" data-en="Projects" data-vi="Dự án">Projects</a></li>
+          <li><a href="#education" class="nav-link" data-en="Education" data-vi="Học vấn">Education</a></li>
+          <li><a href="#contact" class="nav-link" data-en="Contact" data-vi="Liên hệ">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" id="lang-toggle" class="control-btn lang-toggle" aria-label="Switch language between English and Vietnamese">
+          <span class="lang-opt" data-lang-opt="en">EN</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt" data-lang-opt="vi">VI</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="control-btn theme-toggle" aria-label="Toggle light and dark theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="mobile-toggle" class="control-btn mobile-toggle" aria-controls="nav-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="overview" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-main">
+          <h1 class="hero-name" data-en="Nguyen Gia Thu" data-vi="Nguyễn Gia Thụ">Nguyen Gia Thu</h1>
+          <p class="hero-role" data-en="IT Support &amp; POS System Specialist · Web Developer (HTML/CSS &amp; Laravel)" data-vi="Chuyên viên Hỗ trợ Kỹ thuật IT &amp; POS · Lập trình Web (HTML/CSS &amp; Laravel)">IT Support &amp; POS System Specialist · Web Developer (HTML/CSS &amp; Laravel)</p>
+          <p class="hero-summary" data-en="IT Associate Degree graduate pursuing a Bachelor of Information Technology at HCMUTE (flexible schedule), with 4 months of company software internship experience. Combines hands-on Windows/macOS, LAN/thermal printer troubleshooting, and remote support (RDP, AnyDesk) with practical HTML/CSS and PHP (Laravel) web development. Eager to train in POS systems and Merchant Processing." data-vi="Tốt nghiệp Cao đẳng CNTT và đang theo học liên thông Cử nhân CNTT tại ĐH Sư phạm Kỹ thuật TP.HCM (HCMUTE, lịch học linh hoạt), cùng 4 tháng thực tập phần mềm doanh nghiệp. Kết hợp xử lý sự cố Windows/macOS, máy in LAN/nhiệt và hỗ trợ từ xa (RDP, AnyDesk) với kỹ năng phát triển web HTML/CSS và PHP (Laravel). Sẵn sàng đào tạo chuyên sâu về hệ thống POS và thanh toán Merchant Processing.">IT Associate Degree graduate pursuing a Bachelor of Information Technology at HCMUTE (flexible schedule), with 4 months of company software internship experience. Combines hands-on Windows/macOS, LAN/thermal printer troubleshooting, and remote support (RDP, AnyDesk) with practical HTML/CSS and PHP (Laravel) web development. Eager to train in POS systems and Merchant Processing.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./NguyenGiaThu_IT_Support_POS_CV.pdf" download>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-en="Download CV (PDF)" data-vi="Tải CV (PDF)">Download CV (PDF)</span>
             </a>
-            <nav class="nav-menu" id="nav-menu">
-                <ul>
-                    <li><a href="#about" class="nav-link active">Giới Thiệu</a></li>
-                    <li><a href="#skills" class="nav-link">Kỹ Năng</a></li>
-                    <li><a href="#experience" class="nav-link">Kinh Nghiệm</a></li>
-                    <li><a href="#projects" class="nav-link">Dự Án</a></li>
-                    <li><a href="#education" class="nav-link">Học Vấn</a></li>
-                    <li><a href="#contact" class="nav-link">Liên Hệ</a></li>
-                </ul>
-            </nav>
-            <div class="nav-actions">
-                <button id="theme-toggle" class="theme-btn" aria-label="Đổi giao diện sáng tối">
-                    <i class="fas fa-moon moon-icon"></i>
-                    <i class="fas fa-sun sun-icon"></i>
-                </button>
-                <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </div>
-        </div>
-    </header>
 
-    <!-- ===== 1. ABOUT ME ===== -->
-    <section id="about" class="hero-section section-padding">
-        <div class="container hero-grid">
-            <div class="hero-content">
-                <div class="badge-glow">Software Engineer</div>
-                <h1 class="hero-title">Nguyễn Gia Thụ</h1>
-                <h2 class="hero-subtitle">Software Engineer / Web Developer</h2>
-                <p class="hero-desc">
-                    Tôi là một kỹ sư phần mềm với đam mê xây dựng các ứng dụng web chất lượng cao, tối ưu hóa trải
-                    nghiệm người dùng và tích hợp các công nghệ thông minh. Với nền tảng kiến thức CNTT vững chắc từ
-                    HCMUTE cùng kinh nghiệm thực chiến từ các dự án thực tế, tôi luôn hướng tới việc viết mã sạch (clean
-                    code), thiết kế kiến trúc hệ thống tối ưu và sẵn sàng làm chủ các công nghệ mới.
+            <button type="button" class="btn btn-secondary" id="copy-email-btn" data-copy="nguyengiathu24052004@gmail.com">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span data-en="Copy Email" data-vi="Sao chép Email">Copy Email</span>
+            </button>
+
+            <a class="btn btn-ghost" href="https://github.com/giathu012a3" target="_blank" rel="noopener noreferrer">
+              <span data-en="GitHub" data-vi="GitHub">GitHub</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" data-en-copied="Copied: nguyengiathu24052004@gmail.com" data-vi-copied="Đã sao chép: nguyengiathu24052004@gmail.com" data-en-error="Copy unavailable — nguyengiathu24052004@gmail.com" data-vi-error="Không thể sao chép — nguyengiathu24052004@gmail.com"></div>
+
+          <dl class="spec-strip">
+            <div class="spec-item">
+              <dt data-en="Location" data-vi="Địa điểm">Location</dt>
+              <dd data-en="Go Vap, Ho Chi Minh City" data-vi="Gò Vấp, TP. Hồ Chí Minh">Go Vap, Ho Chi Minh City</dd>
+            </div>
+            <div class="spec-item">
+              <dt data-en="Availability" data-vi="Thời gian làm việc">Availability</dt>
+              <dd class="spec-availability">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span data-en="Full-time 9:00 AM – 6:00 PM US Eastern Time (Mon–Fri)" data-vi="Toàn thời gian 9:00 AM – 6:00 PM giờ Đông Hoa Kỳ (Thứ 2–Thứ 6)">Full-time 9:00 AM – 6:00 PM US Eastern Time (Mon–Fri)</span>
+              </dd>
+            </div>
+            <div class="spec-item">
+              <dt data-en="Phone" data-vi="Điện thoại">Phone</dt>
+              <dd><a href="tel:+84353564191" class="spec-link mono-data">+84 353 564 191</a></dd>
+            </div>
+            <div class="spec-item">
+              <dt data-en="Email" data-vi="Email">Email</dt>
+              <dd><a href="mailto:nguyengiathu24052004@gmail.com" class="spec-link">nguyengiathu24052004@gmail.com</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-aside" aria-label="Portrait">
+          <figure class="portrait-frame">
+            <img src="avatar-opt.jpg" alt="Portrait of Nguyen Gia Thu" width="520" height="693" loading="eager">
+            <figcaption class="portrait-caption mono-data" data-en="HO CHI MINH CITY · UTC+7 / US ET" data-vi="TP. HỒ CHÍ MINH · UTC+7 / US ET">HO CHI MINH CITY · UTC+7 / US ET</figcaption>
+          </figure>
+        </aside>
+      </div>
+    </section>
+
+    <section id="capabilities" class="dossier-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-heading" data-en="Capabilities" data-vi="Năng Lực Kỹ Thuật">Capabilities</h2>
+        </div>
+
+        <div class="capabilities-ledger">
+          <div class="ledger-row">
+            <div class="ledger-term" data-en="OS, Printer &amp; Remote" data-vi="Hệ điều hành, Máy in &amp; Từ xa">OS, Printer &amp; Remote</div>
+            <div class="ledger-detail" data-en="Windows 10/11, basic macOS; USB &amp; LAN/thermal printer setup, driver &amp; port mapping (Port 9100), Print Spooler recovery; RDP (mstsc), AnyDesk, TeamViewer, UltraViewer." data-vi="Windows 10/11, macOS cơ bản; cài đặt máy in USB &amp; LAN/nhiệt, cấu hình driver &amp; cổng in (Port 9100), khôi phục Print Spooler; hỗ trợ từ xa qua RDP (mstsc), AnyDesk, TeamViewer, UltraViewer.">Windows 10/11, basic macOS; USB &amp; LAN/thermal printer setup, driver &amp; port mapping (Port 9100), Print Spooler recovery; RDP (mstsc), AnyDesk, TeamViewer, UltraViewer.</div>
+          </div>
+
+          <div class="ledger-row">
+            <div class="ledger-term" data-en="Networking &amp; Diagnostics" data-vi="Mạng &amp; Chẩn đoán sự cố">Networking &amp; Diagnostics</div>
+            <div class="ledger-detail" data-en="TCP/IP, LAN/Wi-Fi, Static IP &amp; DHCP, DNS, VLAN segmentation, firewall &amp; port diagnostics (ipconfig, ping, nslookup, tracert, netstat)." data-vi="TCP/IP, LAN/Wi-Fi, Static IP &amp; DHCP, DNS, phân tách VLAN, kiểm tra tường lửa &amp; cổng kết nối (ipconfig, ping, nslookup, tracert, netstat).">TCP/IP, LAN/Wi-Fi, Static IP &amp; DHCP, DNS, VLAN segmentation, firewall &amp; port diagnostics (ipconfig, ping, nslookup, tracert, netstat).</div>
+          </div>
+
+          <div class="ledger-row">
+            <div class="ledger-term" data-en="Web Frontend &amp; PHP/Laravel" data-vi="Web Frontend &amp; PHP/Laravel">Web Frontend &amp; PHP/Laravel</div>
+            <div class="ledger-detail" data-en="HTML5, CSS3, responsive UI, JavaScript, Bootstrap, PHP (Laravel 9, Yii2), MySQL, Redis, REST APIs, Eloquent ORM &amp; SQL tuning (N+1 query optimization)." data-vi="HTML5, CSS3, giao diện responsive, JavaScript, Bootstrap, PHP (Laravel 9, Yii2), MySQL, Redis, REST APIs, Eloquent ORM &amp; tối ưu truy vấn SQL (xử lý N+1).">HTML5, CSS3, responsive UI, JavaScript, Bootstrap, PHP (Laravel 9, Yii2), MySQL, Redis, REST APIs, Eloquent ORM &amp; SQL tuning (N+1 query optimization).</div>
+          </div>
+
+          <div class="ledger-row">
+            <div class="ledger-term" data-en="Payments, Helpdesk &amp; AI Workflow" data-vi="Thanh toán, Helpdesk &amp; Quy trình AI">Payments, Helpdesk &amp; AI Workflow</div>
+            <div class="ledger-detail" data-en="IT Ticket/SLA &amp; SOP authoring; cash and online card checkout flows (Stripe API), PDF receipt &amp; invoice printing; Google Gemini API, Cloudflare Workers AI/R2, ChatGPT &amp; DeepL." data-vi="Quản lý Ticket/SLA &amp; viết tài liệu SOP; luồng thanh toán tiền mặt &amp; thẻ trực tuyến (Stripe API), xuất hóa đơn/biên lai PDF; Google Gemini API, Cloudflare Workers AI/R2, ChatGPT &amp; DeepL.">IT Ticket/SLA &amp; SOP authoring; cash and online card checkout flows (Stripe API), PDF receipt &amp; invoice printing; Google Gemini API, Cloudflare Workers AI/R2, ChatGPT &amp; DeepL.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="dossier-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-heading" data-en="Work Experience" data-vi="Kinh Nghiệm Làm Việc">Work Experience</h2>
+        </div>
+
+        <div class="experience-rail">
+          <article class="experience-entry">
+            <div class="experience-top">
+              <div class="experience-org">
+                <h3 class="company-title">SMART DIGITECH CO., LTD</h3>
+                <p class="role-meta">
+                  <span data-en="PHP / Web Technical Intern" data-vi="Thực tập sinh Kỹ thuật PHP / Web">PHP / Web Technical Intern</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span data-en="Ho Chi Minh City" data-vi="TP. Hồ Chí Minh">Ho Chi Minh City</span>
                 </p>
-
-
-
-                <div class="hero-actions">
-                    <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Liên Hệ Ngay</a>
-                    <a href="#projects" class="btn btn-secondary"><i class="fas fa-code"></i> Xem Dự Án</a>
-                </div>
-                <div class="hero-meta">
-                    <div class="meta-item"><i class="fas fa-map-marker-alt"></i><span>Gò Vấp, TP. Hồ Chí Minh</span>
-                    </div>
-                    <div class="meta-item"><i class="fas fa-envelope"></i><span>nguyengiathu24052004@gmail.com</span>
-                    </div>
-                    <div class="meta-item"><i class="fas fa-phone"></i><span>0353 564 191</span></div>
-                    <div class="meta-item"><i class="fab fa-github"></i><a href="https://github.com/giathu012a3"
-                            target="_blank" style="color:inherit">github.com/giathu012a3</a></div>
-                </div>
+              </div>
+              <span class="entry-period mono-data">04/2026 – 08/2026</span>
             </div>
-            <div class="hero-visual">
-                <div class="avatar-wrapper">
-                    <div class="avatar-glow"></div>
-                    <div class="avatar-container">
-                        <img src="avatar.jpg" alt="Nguyễn Gia Thụ - Software Engineer" class="avatar-img">
-                    </div>
+
+            <ul class="detail-list">
+              <li data-en="Investigated web application error logs, verified data in MySQL and Redis, tested role permissions (RBAC), and collaborated with developers to debug issues." data-vi="Kiểm tra nhật ký lỗi ứng dụng web, đối chiếu dữ liệu trên MySQL và Redis, kiểm thử phân quyền (RBAC) và phối hợp với lập trình viên xử lý sự cố.">Investigated web application error logs, verified data in MySQL and Redis, tested role permissions (RBAC), and collaborated with developers to debug issues.</li>
+              <li data-en="Customized HTML/CSS email report layouts, configured automated SMTP delivery, and integrated Cloudflare R2 cloud storage." data-vi="Tùy chỉnh giao diện báo cáo email HTML/CSS, cấu hình gửi SMTP tự động và tích hợp lưu trữ đám mây Cloudflare R2.">Customized HTML/CSS email report layouts, configured automated SMTP delivery, and integrated Cloudflare R2 cloud storage.</li>
+              <li data-en="Worked daily in an Agile/Scrum team with strict online attendance, daily progress reporting, and Git version control." data-vi="Làm việc hằng ngày trong nhóm Agile/Scrum với điểm danh trực tuyến đúng giờ, báo cáo tiến độ mỗi ngày và quản lý mã nguồn bằng Git.">Worked daily in an Agile/Scrum team with strict online attendance, daily progress reporting, and Git version control.</li>
+            </ul>
+
+            <div class="sub-entries">
+              <div class="sub-entry">
+                <div class="sub-entry-head">
+                  <h4 class="sub-entry-title" data-en="Yii2 Blog REST API &amp; Cloudflare Workers AI" data-vi="Yii2 Blog REST API &amp; Cloudflare Workers AI">Yii2 Blog REST API &amp; Cloudflare Workers AI</h4>
+                  <a href="https://github.com/giathu012a3/Yii2_Blog" target="_blank" rel="noopener noreferrer" class="inline-link mono-data">
+                    <span>github.com/giathu012a3/Yii2_Blog</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7"></path>
+                      <path d="M7 7h10v10"></path>
+                    </svg>
+                  </a>
                 </div>
-                <div class="stats-card glass-card">
-                    <div class="stat-item">
-                        <span class="stat-number">6+</span>
-                        <span class="stat-label">Dự Án Thực Tế</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-item">
-                        <span class="stat-number">PHP · Java</span>
-                        <span class="stat-label">Ngôn Ngữ Chính</span>
-                    </div>
+                <p class="sub-entry-desc" data-en="Designed soft-relationship MySQL schema with query indexing, 4-level RBAC, Cloudflare R2 storage, Workers AI title/summary generation, CLI HTML email reporting cron, and Redis/File cache." data-vi="Thiết kế CSDL quan hệ mềm có lập chỉ mục tối ưu, phân quyền RBAC 4 cấp, tích hợp Cloudflare R2, Workers AI tự động đặt tiêu đề/tóm tắt, cron gửi báo cáo HTML và bộ nhớ đệm Redis/File.">Designed soft-relationship MySQL schema with query indexing, 4-level RBAC, Cloudflare R2 storage, Workers AI title/summary generation, CLI HTML email reporting cron, and Redis/File cache.</p>
+              </div>
+
+              <div class="sub-entry">
+                <div class="sub-entry-head">
+                  <h4 class="sub-entry-title" data-en="Internal Enterprise MVC Practice" data-vi="Dự án Thực hành MVC Doanh nghiệp Nội bộ">Internal Enterprise MVC Practice</h4>
+                  <a href="https://github.com/giathu012a3/tranning_DTSMART_Internship" target="_blank" rel="noopener noreferrer" class="inline-link mono-data">
+                    <span>github.com/giathu012a3/tranning_DTSMART_Internship</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7"></path>
+                      <path d="M7 7h10v10"></path>
+                    </svg>
+                  </a>
                 </div>
+                <p class="sub-entry-desc" data-en="Normalized E-Commerce/CMS schema, built Cart, Order, Products, Categories, Auth, and File Upload modules, eliminated N+1 queries via eager loading, and standardized REST API responses." data-vi="Chuẩn hóa CSDL E-Commerce/CMS, tự xây dựng module Giỏ hàng, Đơn hàng, Sản phẩm, Danh mục, Xác thực &amp; Tải tệp, loại bỏ N+1 query bằng eager loading và chuẩn hóa phản hồi REST API.">Normalized E-Commerce/CMS schema, built Cart, Order, Products, Categories, Auth, and File Upload modules, eliminated N+1 queries via eager loading, and standardized REST API responses.</p>
+              </div>
             </div>
+          </article>
         </div>
+      </div>
     </section>
 
-    <!-- ===== 2. TECHNICAL SKILLS ===== -->
-    <section id="skills" class="section-padding section-alt">
-        <div class="container">
-            <div class="section-header text-center">
-                <span class="section-subtitle">Nền tảng kỹ thuật</span>
-                <h2 class="section-title">Kỹ Năng Chuyên Môn</h2>
-                <div class="header-line"></div>
-            </div>
-            <div class="skills-wrapper">
-                <div class="skills-card glass-card">
-                    <div class="skills-card-header"><i class="fas fa-code"></i>
-                        <h3>Ngôn Ngữ Lập Trình</h3>
-                    </div>
-                    <div class="skills-list">
-                        <div class="skill-badge"><i class="fab fa-php php-c"></i> PHP</div>
-                        <div class="skill-badge"><i class="fab fa-java java-c"></i> Java</div>
-                        <div class="skill-badge"><i class="fab fa-js js-c"></i> JavaScript</div>
-                        <div class="skill-badge"><i class="fab fa-python python-c"></i> Python</div>
-                    </div>
-                </div>
-                <div class="skills-card glass-card">
-                    <div class="skills-card-header"><i class="fas fa-cubes"></i>
-                        <h3>Frameworks & Kiến Trúc</h3>
-                    </div>
-                    <div class="skills-list">
-                        <div class="skill-badge">Yii2 Framework</div>
-                        <div class="skill-badge"><i class="fab fa-laravel laravel-c"></i> Laravel</div>
-                        <div class="skill-badge">Servlet / JSP</div>
-                        <div class="skill-badge">REST API</div>
-                        <div class="skill-badge">MVC Architecture</div>
-                        <div class="skill-badge">Layered Architecture</div>
-                    </div>
-                </div>
-                <div class="skills-card glass-card">
-                    <div class="skills-card-header"><i class="fas fa-database"></i>
-                        <h3>Database & Caching</h3>
-                    </div>
-                    <div class="skills-list">
-                        <div class="skill-badge"><i class="fas fa-database mysql-c"></i> MySQL</div>
-                        <div class="skill-badge">Redis Cache</div>
-                        <div class="skill-badge">SQL Server</div>
-                        <div class="skill-badge">Eloquent ORM</div>
-                        <div class="skill-badge">SQL Tuning (N+1 fix)</div>
-                    </div>
-                </div>
-                <div class="skills-card glass-card">
-                    <div class="skills-card-header"><i class="fas fa-robot"></i>
-                        <h3>Công Cụ & AI Integration</h3>
-                    </div>
-                    <div class="skills-list">
-                        <div class="skill-badge"><i class="fab fa-git-alt git-c"></i> Git</div>
-                        <div class="skill-badge">Google Gemini API</div>
-                        <div class="skill-badge">Cloudflare Workers AI</div>
-                        <div class="skill-badge">Cloudflare R2 Storage</div>
-                        <div class="skill-badge">Stripe Payment API</div>
-                        <div class="skill-badge">SymfonyMailer / SMTP</div>
-                        <div class="skill-badge">Playwright</div>
-                    </div>
-                </div>
-            </div>
+    <section id="projects" class="dossier-section">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <h2 class="section-heading" data-en="Selected Projects" data-vi="Dự Án Chọn Lọc">Selected Projects</h2>
+          <span id="project-count" class="project-count mono-data" data-total="6" data-en="Showing 6 of 6" data-vi="Hiển thị 6 / 6">Showing 6 of 6</span>
         </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true" data-en="All" data-vi="Tất cả">All</button>
+          <button type="button" class="filter-btn" data-filter="support" aria-pressed="false" data-en="IT Support &amp; Network" data-vi="Hỗ trợ IT &amp; Mạng">IT Support &amp; Network</button>
+          <button type="button" class="filter-btn" data-filter="web" aria-pressed="false" data-en="Web &amp; Checkout" data-vi="Web &amp; Thanh toán">Web &amp; Checkout</button>
+          <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false" data-en="AI &amp; Automation" data-vi="AI &amp; Tự động hóa">AI &amp; Automation</button>
+        </div>
+
+        <div class="project-ledger">
+          <article class="project-row" data-category="support">
+            <div class="project-meta">
+              <span class="project-date mono-data">10/2026 – 11/2026</span>
+              <span class="project-cat" data-en="IT Support &amp; Network" data-vi="Hỗ trợ IT &amp; Mạng">IT Support &amp; Network</span>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3 class="project-title" data-en="Office Network HomeLab: RDP, Printer &amp; Network Support" data-vi="HomeLab Mạng Văn Phòng: RDP, Máy In &amp; Hỗ Trợ Mạng">Office Network HomeLab: RDP, Printer &amp; Network Support</h3>
+                <span class="project-artifact mono-data" data-en="Lab · 06 SOPs" data-vi="Lab · 06 quy trình SOP">Lab · 06 SOPs</span>
+              </div>
+              <ul class="project-bullets">
+                <li data-en="Configured Windows 10/11 virtual workstations remotely via RDP (mstsc) and AnyDesk; set up Static IP/DHCP allocation and VLAN segmentation." data-vi="Cấu hình máy trạm ảo Windows 10/11 từ xa qua RDP (mstsc) và AnyDesk; thiết lập cấp phát Static IP/DHCP và phân tách VLAN.">Configured Windows 10/11 virtual workstations remotely via RDP (mstsc) and AnyDesk; set up Static IP/DHCP allocation and VLAN segmentation.</li>
+                <li data-en="Diagnosed offline LAN/USB printers, Print Spooler faults, APIPA (169.254.x.x) addresses, and DNS drops; authored 06 Standard Operating Procedures (SOPs)." data-vi="Chẩn đoán lỗi máy in LAN/USB ngoại tuyến, sự cố Print Spooler, địa chỉ APIPA (169.254.x.x) và rớt DNS; biên soạn 06 quy trình vận hành chuẩn (SOP).">Diagnosed offline LAN/USB printers, Print Spooler faults, APIPA (169.254.x.x) addresses, and DNS drops; authored 06 Standard Operating Procedures (SOPs).</li>
+              </ul>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li class="mono-data">Windows 10/11 (VMware)</li>
+                <li class="mono-data">RDP (mstsc)</li>
+                <li class="mono-data">AnyDesk</li>
+                <li class="mono-data">Cisco Packet Tracer</li>
+                <li class="mono-data">Windows CLI</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-row" data-category="support web">
+            <div class="project-meta">
+              <span class="project-date mono-data">03/2026 – 10/2026</span>
+              <span class="project-cat" data-en="IT Support · Web" data-vi="Hỗ trợ IT · Web">IT Support · Web</span>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3 class="project-title" data-en="IT Helpdesk Ticket Management System (IT-TMS)" data-vi="Hệ thống Quản lý Ticket Hỗ trợ IT (IT-TMS)">IT Helpdesk Ticket Management System (IT-TMS)</h3>
+                <a href="https://github.com/giathu012a3/IT-TMS" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span data-en="Repository" data-vi="Mã nguồn">Repository</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+              <ul class="project-bullets">
+                <li data-en="Developed an internal IT Helpdesk ticketing platform featuring a 7-state ticket lifecycle, SLA tracking, role-based access control, and real-time customer support chat." data-vi="Phát triển nền tảng ticket Helpdesk nội bộ với vòng đời ticket 7 trạng thái, theo dõi SLA, phân quyền theo vai trò và trò chuyện hỗ trợ khách hàng thời gian thực.">Developed an internal IT Helpdesk ticketing platform featuring a 7-state ticket lifecycle, SLA tracking, role-based access control, and real-time customer support chat.</li>
+              </ul>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li class="mono-data">HTML5 / CSS3</li>
+                <li class="mono-data">JavaScript</li>
+                <li class="mono-data">ASP.NET Core</li>
+                <li class="mono-data">SignalR WebSocket</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-row" data-category="web">
+            <div class="project-meta">
+              <span class="project-date mono-data">2025 – 06/2026</span>
+              <span class="project-cat" data-en="Web &amp; Checkout" data-vi="Web &amp; Thanh toán">Web &amp; Checkout</span>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3 class="project-title" data-en="E-Commerce Web with Cash &amp; Stripe Card Checkout" data-vi="Website Thương Mại Điện Tử Thanh Toán Tiền Mặt &amp; Thẻ Stripe">E-Commerce Web with Cash &amp; Stripe Card Checkout</h3>
+                <a href="https://github.com/giathu012a3/shop-laravel-9.0" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span data-en="Repository" data-vi="Mã nguồn">Repository</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+              <ul class="project-bullets">
+                <li data-en="Built and customized a responsive storefront and admin order dashboard using HTML/CSS, Bootstrap, Blade, Laravel 9, and MySQL with Service Layer &amp; DB transactions." data-vi="Xây dựng và tùy chỉnh giao diện bán hàng responsive cùng trang quản trị đơn hàng bằng HTML/CSS, Bootstrap, Blade, Laravel 9 và MySQL với Service Layer &amp; DB transaction.">Built and customized a responsive storefront and admin order dashboard using HTML/CSS, Bootstrap, Blade, Laravel 9, and MySQL with Service Layer &amp; DB transactions.</li>
+                <li data-en="Implemented dual Cash and Stripe Card payment flows, automated PDF invoice/receipt printing, and customer email notifications." data-vi="Triển khai luồng thanh toán kép Tiền mặt và Thẻ Stripe, xuất hóa đơn/biên lai PDF tự động và gửi email thông báo cho khách hàng.">Implemented dual Cash and Stripe Card payment flows, automated PDF invoice/receipt printing, and customer email notifications.</li>
+              </ul>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li class="mono-data">Laravel 9</li>
+                <li class="mono-data">HTML/CSS</li>
+                <li class="mono-data">Bootstrap</li>
+                <li class="mono-data">MySQL</li>
+                <li class="mono-data">Stripe API</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-row" data-category="web ai">
+            <div class="project-meta">
+              <span class="project-date mono-data">04/2026 – 07/2026</span>
+              <span class="project-cat" data-en="Web · AI" data-vi="Web · AI">Web · AI</span>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3 class="project-title" data-en="Yii2 Blog REST API &amp; Cloudflare Workers AI" data-vi="Yii2 Blog REST API &amp; Cloudflare Workers AI">Yii2 Blog REST API &amp; Cloudflare Workers AI</h3>
+                <a href="https://github.com/giathu012a3/Yii2_Blog" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span data-en="Repository" data-vi="Mã nguồn">Repository</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+              <ul class="project-bullets">
+                <li data-en="Engineered a RESTful blog API with 4-role RBAC, Redis/File caching, Cloudflare R2 cloud asset storage, and Cloudflare Workers AI for automatic title and summary generation." data-vi="Xây dựng API blog RESTful với phân quyền RBAC 4 vai trò, bộ nhớ đệm Redis/File, lưu trữ tệp Cloudflare R2 và Cloudflare Workers AI tự động sinh tiêu đề, tóm tắt.">Engineered a RESTful blog API with 4-role RBAC, Redis/File caching, Cloudflare R2 cloud asset storage, and Cloudflare Workers AI for automatic title and summary generation.</li>
+              </ul>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li class="mono-data">Yii2 PHP</li>
+                <li class="mono-data">MySQL</li>
+                <li class="mono-data">Redis</li>
+                <li class="mono-data">Cloudflare R2</li>
+                <li class="mono-data">Workers AI</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-row" data-category="web ai">
+            <div class="project-meta">
+              <span class="project-date mono-data">11/2025 – 03/2026</span>
+              <span class="project-cat" data-en="Web · AI" data-vi="Web · AI">Web · AI</span>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3 class="project-title" data-en="NeuralNews Multi-Role Portal" data-vi="Cổng Tin Tức Đa Vai Trò NeuralNews">NeuralNews Multi-Role Portal</h3>
+                <a href="https://github.com/giathu012a3/NeuralNews" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span data-en="Repository" data-vi="Mã nguồn">Repository</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+              <ul class="project-bullets">
+                <li data-en="Architected a Java Web news portal following Layered Architecture with Admin/Journalist/Reader RBAC, Servlet Filter route protection, and Google Gemini AI article summarization." data-vi="Thiết kế cổng tin tức Java Web theo mô hình Layered Architecture với phân quyền Admin/Nhà báo/Độc giả, bảo vệ route qua Servlet Filter và tóm tắt bài viết bằng Google Gemini AI.">Architected a Java Web news portal following Layered Architecture with Admin/Journalist/Reader RBAC, Servlet Filter route protection, and Google Gemini AI article summarization.</li>
+              </ul>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li class="mono-data">Java</li>
+                <li class="mono-data">Servlet / JSP</li>
+                <li class="mono-data">MySQL</li>
+                <li class="mono-data">Gemini API</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-row" data-category="ai">
+            <div class="project-meta">
+              <span class="project-date mono-data">04/2026</span>
+              <span class="project-cat" data-en="AI &amp; Automation" data-vi="AI &amp; Tự động hóa">AI &amp; Automation</span>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3 class="project-title" data-en="Async Telegram AI Agent" data-vi="Telegram AI Agent Bất Đồng Bộ">Async Telegram AI Agent</h3>
+                <a href="https://github.com/giathu012a3/llm-telegram-agent" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span data-en="Repository" data-vi="Mã nguồn">Repository</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+              <ul class="project-bullets">
+                <li data-en="Built a fully asynchronous Python Telegram bot integrating Gemini Flash with thread-safe per-user context memory (asyncio.Lock, ThreadPool) and scheduled JobQueue cleanup." data-vi="Xây dựng bot Telegram Python bất đồng bộ tích hợp Gemini Flash với bộ nhớ ngữ cảnh độc lập theo người dùng (asyncio.Lock, ThreadPool) và dọn dẹp định kỳ qua JobQueue.">Built a fully asynchronous Python Telegram bot integrating Gemini Flash with thread-safe per-user context memory (asyncio.Lock, ThreadPool) and scheduled JobQueue cleanup.</li>
+              </ul>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li class="mono-data">Python 3.12</li>
+                <li class="mono-data">Asyncio</li>
+                <li class="mono-data">Gemini Flash</li>
+                <li class="mono-data">Telegram Bot API</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- ===== 3. EXPERIENCE ===== -->
-    <section id="experience" class="section-padding">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">Hành trình làm việc</span>
-                <h2 class="section-title">Kinh Nghiệm Làm Việc</h2>
-                <div class="header-line"></div>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-date">04/2026 - Hiện tại</div>
-                    <div class="timeline-content glass-card">
-                        <span class="company-badge">Thực Tập Sinh</span>
-                        <h3>PHP Developer Intern</h3>
-                        <h4 class="company-name"><i class="fas fa-building"></i> SMART DIGITECH CO., LTD</h4>
-                        <p class="timeline-intro">Hoàn thành lộ trình đào tạo thực tập sinh bài bản, nghiên cứu sâu về
-                            kiến trúc ứng dụng web PHP và framework Yii2. Tham gia trực tiếp phát triển các dự án thực
-                            tế:</p>
-                        <div class="sub-projects">
-                            <div class="sub-project-card">
-                                <h5>Dự Án Yii2 Blog (API & AI Assistant)</h5>
-                                <ul>
-                                    <li>Thiết kế CSDL quan hệ mềm (soft relationship), lập chỉ mục tối ưu hóa tốc độ
-                                        truy vấn.</li>
-                                    <li>Phát triển module phân quyền Role-Based Access Control (RBAC) 4 cấp độ.</li>
-                                    <li>Tích hợp Cloudflare R2 (lưu trữ file) và Cloudflare Workers AI (tự động sinh
-                                        tiêu đề, tóm tắt bài viết).</li>
-                                    <li>Xây dựng CLI console thống kê và cron job gửi email báo cáo HTML định kỳ cho
-                                        Admin.</li>
-                                    <li>Tối ưu hiệu năng API bằng Configurable Cache (Redis & File Cache).</li>
-                                </ul>
-                                <a href="https://github.com/giathu012a3/Yii2_Blog" target="_blank"
-                                    class="project-link-mini"><i class="fab fa-github"></i>
-                                    github.com/giathu012a3/Yii2_Blog</a>
-                            </div>
-                            <div class="sub-project-card">
-                                <h5>Dự Án Training Nội Bộ (DTSMART Internship)</h5>
-                                <ul>
-                                    <li>Thiết kế và chuẩn hóa CSDL quan hệ mềm cho nghiệp vụ E-Commerce/CMS phức tạp.
-                                    </li>
-                                    <li>Tự xây dựng các module nghiệp vụ nâng cao: Cart, Order, Products, Categories,
-                                        Auth, File Upload.</li>
-                                    <li>Áp dụng clean code và tối ưu SQL (loại bỏ N+1 query bằng lazy/eager loading).
-                                    </li>
-                                    <li>Chuẩn hóa định dạng REST API response theo Coding Standards doanh nghiệp.</li>
-                                </ul>
-                                <a href="https://github.com/giathu012a3/tranning_DTSMART_Internship" target="_blank"
-                                    class="project-link-mini"><i class="fab fa-github"></i>
-                                    github.com/giathu012a3/tranning_DTSMART_Internship</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section id="education" class="dossier-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-heading" data-en="Education &amp; Certifications" data-vi="Học Vấn &amp; Chứng Chỉ">Education &amp; Certifications</h2>
         </div>
+
+        <div class="edu-cert-grid">
+          <div class="edu-column">
+            <h3 class="subsection-heading" data-en="Education" data-vi="Đào tạo">Education</h3>
+            <div class="ledger-stack">
+              <div class="edu-row">
+                <div class="edu-top">
+                  <h4 class="edu-school" data-en="Ho Chi Minh City University of Technology and Education (HCMUTE)" data-vi="ĐH Sư phạm Kỹ thuật TP.HCM (HCMUTE)">Ho Chi Minh City University of Technology and Education (HCMUTE)</h4>
+                  <span class="edu-period mono-data">2024 – 2027</span>
+                </div>
+                <div class="edu-sub">
+                  <span class="edu-degree" data-en="B.S. in IT – Transfer Program, Flexible Schedule" data-vi="Cử nhân CNTT – Hệ Liên thông, Lịch học linh hoạt">B.S. in IT – Transfer Program, Flexible Schedule</span>
+                  <span class="edu-gpa mono-data">GPA 3.2/4.0</span>
+                </div>
+              </div>
+
+              <div class="edu-row">
+                <div class="edu-top">
+                  <h4 class="edu-school" data-en="Ho Chi Minh City Information Technology College (ITC)" data-vi="Cao đẳng Công nghệ Thông tin TP.HCM (ITC)">Ho Chi Minh City Information Technology College (ITC)</h4>
+                  <span class="edu-period mono-data">2022 – 2024</span>
+                </div>
+                <div class="edu-sub">
+                  <span class="edu-degree" data-en="Associate Degree in IT – Graduated" data-vi="Cao đẳng Công nghệ Thông tin – Đã tốt nghiệp">Associate Degree in IT – Graduated</span>
+                  <span class="edu-gpa mono-data">GPA 3.2/4.0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-column">
+            <h3 class="subsection-heading" data-en="Certifications" data-vi="Chứng chỉ">Certifications</h3>
+            <div class="ledger-stack">
+              <div class="cert-row">
+                <div class="cert-main">
+                  <span class="cert-title" data-en="Technical Support Fundamentals — Google / Coursera" data-vi="Technical Support Fundamentals — Google / Coursera">Technical Support Fundamentals — Google / Coursera</span>
+                </div>
+                <span class="cert-status mono-data" data-en="2026 · In Progress" data-vi="2026 · Đang hoàn thành">2026 · In Progress</span>
+              </div>
+
+              <div class="cert-row">
+                <div class="cert-main">
+                  <span class="cert-title" data-en="Gemini for Education — Google" data-vi="Gemini for Education — Google">Gemini for Education — Google</span>
+                </div>
+                <span class="cert-status mono-data">2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ===== 4. PROJECTS ===== -->
-    <section id="projects" class="section-padding section-alt">
-        <div class="container">
-            <div class="section-header text-center">
-                <span class="section-subtitle">Sản phẩm thực tế</span>
-                <h2 class="section-title">Dự Án Nổi Bật</h2>
-                <div class="header-line"></div>
-            </div>
-            <div class="project-filters">
-                <button class="filter-btn active" data-filter="all">Tất cả</button>
-                <button class="filter-btn" data-filter="php">PHP / Laravel / Yii2</button>
-                <button class="filter-btn" data-filter="java">Java</button>
-                <button class="filter-btn" data-filter="python">Python / Flask</button>
-                <button class="filter-btn" data-filter="ai">AI Integration</button>
-            </div>
-            <div class="project-grid">
-                <!-- Project 1: Yii2 Blog -->
-                <div class="project-card glass-card" data-category="php ai">
-                    <div class="project-header">
-                        <div class="project-icon"><i class="fab fa-php"></i></div>
-                        <span class="project-date">2026</span>
-                    </div>
-                    <h3 class="project-title">Yii2 Blog API & AI Assistant</h3>
-                    <p class="project-description">Hệ thống API RESTful tích hợp AI Assistant tự động tóm tắt bài đăng và quản lý file đám mây.</p>
-                    <ul class="project-features">
-                        <li><i class="fas fa-check"></i> Phân quyền RBAC 4 vai trò chi tiết</li>
-                        <li><i class="fas fa-check"></i> Tích hợp Cloudflare R2 & Workers AI (LLM)</li>
-                        <li><i class="fas fa-check"></i> Tối ưu hiệu năng bằng Redis & File Cache</li>
-                    </ul>
-                    <div class="project-tech">
-                        <span>Yii2</span><span>MySQL</span><span>Redis</span><span>Cloudflare AI</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/giathu012a3/Yii2_Blog" target="_blank" class="btn-project"><i class="fab fa-github"></i> Mã nguồn GitHub</a>
-                    </div>
-                </div>
-
-                <!-- Project 2: NeuralNews -->
-                <div class="project-card glass-card" data-category="java ai">
-                    <div class="project-header">
-                        <div class="project-icon"><i class="fab fa-java"></i></div>
-                        <span class="project-date">2025 - 2026</span>
-                    </div>
-                    <h3 class="project-title">NeuralNews Portal</h3>
-                    <p class="project-description">Nền tảng tin tức Java Web theo mô hình Layered Architecture, tích hợp Gemini AI tóm tắt tự động.</p>
-                    <ul class="project-features">
-                        <li><i class="fas fa-check"></i> Phân quyền RBAC (Admin/Nhà báo/Độc giả)</li>
-                        <li><i class="fas fa-check"></i> Tích hợp Google Gemini API tóm tắt bằng AI</li>
-                        <li><i class="fas fa-check"></i> Bảo vệ route an toàn bằng Servlet Filter</li>
-                    </ul>
-                    <div class="project-tech">
-                        <span>Java</span><span>Servlet/JSP</span><span>MySQL</span><span>Gemini API</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/giathu012a3/NeuralNews" target="_blank" class="btn-project"><i class="fab fa-github"></i> Mã nguồn GitHub</a>
-                    </div>
-                </div>
-
-                <!-- Project 3: E-Commerce -->
-                <div class="project-card glass-card" data-category="php">
-                    <div class="project-header">
-                        <div class="project-icon"><i class="fab fa-laravel"></i></div>
-                        <span class="project-date">2024 - 2026</span>
-                    </div>
-                    <h3 class="project-title">Website TMĐT E-Commerce</h3>
-                    <p class="project-description">Website thương mại điện tử Laravel tối ưu hóa kiến trúc Service Layer, phân tách Controller và thanh toán Stripe.</p>
-                    <ul class="project-features">
-                        <li><i class="fas fa-check"></i> Áp dụng Service Layer & Database Transaction</li>
-                        <li><i class="fas fa-check"></i> Bảo mật phân quyền bằng custom AdminMiddleware</li>
-                        <li><i class="fas fa-check"></i> Thanh toán Stripe, xuất hóa đơn PDF và email</li>
-                    </ul>
-                    <div class="project-tech">
-                        <span>Laravel 9</span><span>MySQL</span><span>Service Layer</span><span>Stripe API</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/giathu012a3/shop-laravel-9.0" target="_blank" class="btn-project"><i class="fab fa-github"></i> Mã nguồn GitHub</a>
-                    </div>
-                </div>
-
-                <!-- Project 4: DTSMART -->
-                <div class="project-card glass-card" data-category="php">
-                    <div class="project-header">
-                        <div class="project-icon"><i class="fas fa-layer-group"></i></div>
-                        <span class="project-date">2026</span>
-                    </div>
-                    <h3 class="project-title">DTSMART Intern Practice</h3>
-                    <p class="project-description">Dự án thực hành thiết kế CSDL quan hệ mềm và phát triển module nghiệp vụ trong Yii2 MVC.</p>
-                    <ul class="project-features">
-                        <li><i class="fas fa-check"></i> Loại bỏ lỗi N+1 query bằng eager loading</li>
-                        <li><i class="fas fa-check"></i> Tự phát triển hoàn chỉnh module Auth & Cart</li>
-                        <li><i class="fas fa-check"></i> Chuẩn hóa REST API response theo tiêu chuẩn doanh nghiệp</li>
-                    </ul>
-                    <div class="project-tech">
-                        <span>Yii2 PHP</span><span>MySQL</span><span>DB Design</span><span>Git</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/giathu012a3/tranning_DTSMART_Internship" target="_blank" class="btn-project"><i class="fab fa-github"></i> Mã nguồn GitHub</a>
-                    </div>
-                </div>
-
-                <!-- Project 5: LLM Telegram Agent -->
-                <div class="project-card glass-card" data-category="python ai">
-                    <div class="project-header">
-                        <div class="project-icon"><i class="fab fa-telegram"></i></div>
-                        <span class="project-date">04/2026</span>
-                    </div>
-                    <h3 class="project-title">LLM Telegram AI Agent</h3>
-                    <p class="project-description">AI Agent trên Telegram tích hợp Gemini Flash, xử lý bộ nhớ ngữ cảnh theo user và chạy bất đồng bộ.</p>
-                    <ul class="project-features">
-                        <li><i class="fas fa-check"></i> Bộ nhớ ngữ cảnh độc lập theo user (thread-safe)</li>
-                        <li><i class="fas fa-check"></i> Chạy async hoàn toàn (asyncio.Lock, ThreadPool)</li>
-                        <li><i class="fas fa-check"></i> Auto dọn dẹp bộ nhớ bằng JobQueue định kỳ</li>
-                    </ul>
-                    <div class="project-tech">
-                        <span>Python 3.12</span><span>Asyncio</span><span>Gemini Flash</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/giathu012a3/llm-telegram-agent" target="_blank" class="btn-project"><i class="fab fa-github"></i> Mã nguồn GitHub</a>
-                    </div>
-                </div>
-
-                <!-- Project 6: IT Ticket Management System -->
-                <div class="project-card glass-card" data-category="python">
-                    <div class="project-header">
-                        <div class="project-icon"><i class="fas fa-ticket-alt"></i></div>
-                        <span class="project-date">03/2026</span>
-                    </div>
-                    <h3 class="project-title">IT Ticket Management System</h3>
-                    <p class="project-description">Hệ thống Helpdesk nội bộ Flask (Python) quản lý sự cố IT với 4 cấp phân quyền và SLA countdown.</p>
-                    <ul class="project-features">
-                        <li><i class="fas fa-check"></i> Phân quyền 4 vai trò chi tiết (Admin/Leader/Staff/User)</li>
-                        <li><i class="fas fa-check"></i> Hỗ trợ chat real-time trao đổi trong từng ticket</li>
-                        <li><i class="fas fa-check"></i> Thống kê Dashboard riêng biệt và đếm ngược SLA</li>
-                    </ul>
-                    <div class="project-tech">
-                        <span>Python</span><span>Flask</span><span>SQLite</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/giathu012a3/IT-Ticket-Management-System-IT-TMS-" target="_blank" class="btn-project"><i class="fab fa-github"></i> Mã nguồn GitHub</a>
-                    </div>
-                </div>
-            </div>
+    <section id="contact" class="dossier-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-heading" data-en="Contact" data-vi="Liên Hệ">Contact</h2>
         </div>
+
+        <div class="contact-panel">
+          <div class="contact-summary">
+            <p class="contact-lead" data-en="Available full-time 9:00 AM – 6:00 PM US Eastern Time (Mon–Fri) for IT Support, POS System &amp; Merchant Processing, and Web Development roles." data-vi="Sẵn sàng làm việc toàn thời gian từ 9:00 AM – 6:00 PM giờ Đông Hoa Kỳ (Thứ 2–Thứ 6) cho các vị trí Hỗ trợ Kỹ thuật IT, Hệ thống POS &amp; Thanh toán Merchant, và Lập trình Web.">Available full-time 9:00 AM – 6:00 PM US Eastern Time (Mon–Fri) for IT Support, POS System &amp; Merchant Processing, and Web Development roles.</p>
+            <div class="contact-cta-group">
+              <a class="btn btn-primary" href="mailto:nguyengiathu24052004@gmail.com">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span data-en="Send Email" data-vi="Gửi Email">Send Email</span>
+              </a>
+              <a class="btn btn-secondary" href="./NguyenGiaThu_IT_Support_POS_CV.pdf" download>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span data-en="Download CV (PDF)" data-vi="Tải CV (PDF)">Download CV (PDF)</span>
+              </a>
+            </div>
+          </div>
+
+          <dl class="contact-ledger">
+            <div class="contact-row">
+              <dt data-en="Email" data-vi="Email">Email</dt>
+              <dd><a href="mailto:nguyengiathu24052004@gmail.com">nguyengiathu24052004@gmail.com</a></dd>
+            </div>
+            <div class="contact-row">
+              <dt data-en="Phone" data-vi="Điện thoại">Phone</dt>
+              <dd><a href="tel:+84353564191" class="mono-data">+84 353 564 191</a></dd>
+            </div>
+            <div class="contact-row">
+              <dt data-en="Location" data-vi="Địa chỉ">Location</dt>
+              <dd data-en="Go Vap, Ho Chi Minh City" data-vi="Gò Vấp, TP. Hồ Chí Minh">Go Vap, Ho Chi Minh City</dd>
+            </div>
+            <div class="contact-row">
+              <dt data-en="GitHub" data-vi="GitHub">GitHub</dt>
+              <dd><a href="https://github.com/giathu012a3" target="_blank" rel="noopener noreferrer" class="mono-data">github.com/giathu012a3</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
     </section>
+  </main>
 
-    <!-- ===== 5. EDUCATION & CERTIFICATIONS ===== -->
-    <section id="education" class="section-padding">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">Quá trình đào tạo</span>
-                <h2 class="section-title">Học Vấn & Chứng Chỉ</h2>
-                <div class="header-line"></div>
-            </div>
-            <div class="education-grid">
-                <div class="education-main">
-                    <div class="edu-card glass-card">
-                        <div class="edu-icon"><i class="fas fa-university"></i></div>
-                        <div class="edu-info">
-                            <span class="edu-period">2025 - 2028 (Dự kiến)</span>
-                            <h3>Đại học Sư phạm Kỹ thuật TP.HCM (HCMUTE)</h3>
-                            <h4>Ngành Công Nghệ Thông Tin</h4>
-                            <p class="edu-meta">GPA hiện tại: <strong>3.2 / 4.0</strong></p>
-                        </div>
-                    </div>
-                    <div class="edu-card glass-card">
-                        <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
-                        <div class="edu-info">
-                            <span class="edu-period">2022 - 2024</span>
-                            <h3>Cao đẳng Công nghệ Thông tin TP.HCM (ITC)</h3>
-                            <h4>Ngành Công Nghệ Thông Tin</h4>
-                            <p class="edu-meta">GPA tốt nghiệp: <strong>3.2 / 4.0</strong></p>
-                        </div>
-                    </div>
-                </div>
-                <div class="education-side">
-                    <div class="cert-card glass-card">
-                        <div class="cert-icon"><i class="fas fa-award"></i></div>
-                        <div class="cert-info">
-                            <h3>Chứng Chỉ Chuyên Môn</h3>
-                            <div class="cert-item">
-                                <div class="cert-title">Gemini for Education</div>
-                                <div class="cert-issuer"><i class="fab fa-google" style="color:#4285f4"></i> Google
-                                    (2025)</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="interests-card glass-card">
-                        <div class="cert-icon"><i class="fas fa-heart"></i></div>
-                        <div class="cert-info">
-                            <h3>Sở Thích Cá Nhân</h3>
-                            <div class="interests-list">
-                                <span><i class="fas fa-book"></i> Đọc sách</span>
-                                <span><i class="fas fa-futbol"></i> Đá bóng</span>
-                                <span><i class="fas fa-gamepad"></i> Chơi game</span>
-                                <span><i class="fas fa-chess"></i> Đánh cờ</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" data-en="© 2026 Nguyen Gia Thu — IT Support, POS Systems &amp; Web Developer" data-vi="© 2026 Nguyễn Gia Thụ — Hỗ trợ Kỹ thuật IT, POS &amp; Lập trình Web">© 2026 Nguyen Gia Thu — IT Support, POS Systems &amp; Web Developer</p>
+      <div class="footer-links">
+        <a href="https://github.com/giathu012a3" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./NguyenGiaThu_IT_Support_POS_CV.pdf" download data-en="CV (PDF)" data-vi="CV (PDF)">CV (PDF)</a>
+        <a href="#top" class="back-to-top">
+          <span data-en="Back to top" data-vi="Đầu trang">Back to top</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
 
-    <!-- ===== CONTACT ===== -->
-    <section id="contact" class="section-padding section-alt">
-        <div class="container">
-            <div class="section-header text-center">
-                <span class="section-subtitle">Thông tin liên lạc</span>
-                <h2 class="section-title">Kết Nối Với Tôi</h2>
-                <div class="header-line"></div>
-            </div>
-            <div class="contact-grid">
-                <div class="contact-info-wrapper">
-                    <div class="contact-card glass-card clickable" id="copy-email-card" title="Click để sao chép email">
-                        <div class="contact-icon-box"><i class="fas fa-envelope"></i></div>
-                        <div class="contact-text">
-                            <span>Gửi Email</span>
-                            <strong>nguyengiathu24052004@gmail.com</strong>
-                            <span class="copy-hint" id="copy-hint">Nhấp chuột để sao chép địa chỉ email</span>
-                        </div>
-                        <div class="copy-badge" id="copy-badge"><i class="fas fa-copy"></i></div>
-                    </div>
-                    <div class="contact-card glass-card">
-                        <div class="contact-icon-box"><i class="fas fa-phone-alt"></i></div>
-                        <div class="contact-text">
-                            <span>Điện thoại</span>
-                            <a href="tel:0353564191" class="contact-link"><strong>0353 564 191</strong></a>
-                        </div>
-                    </div>
-                    <div class="contact-card glass-card">
-                        <div class="contact-icon-box"><i class="fas fa-map-marked-alt"></i></div>
-                        <div class="contact-text">
-                            <span>Địa chỉ</span>
-                            <strong>Lê Đức Thọ, P.15, Gò Vấp, TP. HCM</strong>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact-action-wrapper glass-card">
-                    <h3>Bạn đang tìm kiếm một Software Engineer?</h3>
-                    <p>Tôi luôn sẵn sàng bắt đầu với vị trí Intern / Fresher Software Engineer, cam kết mang lại giá trị
-                        thực tế thông qua viết code sạch, tối ưu hóa hệ thống và khả năng tự nghiên cứu, làm chủ công
-                        nghệ mới.</p>
-                    <div class="social-links-grid">
-                        <a href="https://github.com/giathu012a3" target="_blank" class="social-link-btn github">
-                            <i class="fab fa-github"></i> GitHub Profile
-                        </a>
-                        <a href="mailto:nguyengiathu24052004@gmail.com" class="social-link-btn email">
-                            <i class="fas fa-envelope"></i> Gửi Mail Trực Tiếp
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== FOOTER ===== -->
-    <footer class="footer">
-        <div class="container footer-content">
-            <p>&copy; 2026 Nguyễn Gia Thụ — Software Engineer</p>
-            <div class="footer-links">
-                <a href="https://github.com/giathu012a3" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="#about"><i class="fas fa-arrow-up"></i> Đầu trang</a>
-            </div>
-        </div>
-    </footer>
-
-    <script src="app.js"></script>
+  <script src="app.js"></script>
 </body>
-
 </html>
