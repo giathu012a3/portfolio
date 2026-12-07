@@ -101,6 +101,7 @@
     const copyEmailBtn = document.getElementById('copy-email-btn');
     const copyToast = document.getElementById('copy-toast');
     const liveClockEl = document.getElementById('live-clock');
+    const dossierTrack = document.getElementById('dossier-track');
     const scrollStage = document.getElementById('scroll-stage');
     const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
 
@@ -109,7 +110,6 @@
 
     let currentLang = resolveInitialSetting('lang', STORAGE_KEYS.lang, VALID_LANGS, 'en');
     let currentTheme = resolveInitialSetting('theme', STORAGE_KEYS.theme, VALID_THEMES, 'light');
-    let activeFilter = 'all';
     let toastTimer = null;
     let copyIconTimer = null;
     let clockIntervalId = null;
@@ -211,7 +211,6 @@
     }
 
     function applyFilter(filterValue, { revealMatched = false } = {}) {
-      activeFilter = filterValue;
       let visibleCount = 0;
 
       for (const row of projectRows) {
@@ -280,9 +279,6 @@
         copyToast.textContent = getToastMessage(activeToastState, currentLang) || '';
       }
 
-      if (scrollStoryController) {
-        scrollStoryController.refreshLanguage();
-      }
       updateLiveClock();
     }
 
@@ -321,8 +317,6 @@
       lastAnnouncement = message;
 
       copyToast.textContent = '';
-      copyToast.dataset.state = state;
-      copyToast.classList.add('is-visible');
       copyToast.classList.toggle('is-error', state === 'error');
 
       window.requestAnimationFrame(() => {
@@ -334,8 +328,7 @@
       toastTimer = window.setTimeout(() => {
         activeToastState = null;
         copyToast.textContent = '';
-        copyToast.classList.remove('is-visible', 'is-error');
-        delete copyToast.dataset.state;
+        copyToast.classList.remove('is-error');
       }, COPY_TOAST_DURATION_MS);
     }
 
@@ -433,7 +426,7 @@
     }
 
     function setupScrollStory() {
-      if (!scrollStage) return null;
+      if (!scrollStage || !dossierTrack) return null;
 
       const stageCartridge = document.getElementById('stage-cartridge');
       const pourStream = document.getElementById('pour-stream');
@@ -449,23 +442,6 @@
       const led3 = document.getElementById('led-3');
       const steamWaves = document.getElementById('steam-waves');
       const stageReadyPill = document.getElementById('stage-ready-pill');
-      const stageMeterFill = document.getElementById('stage-meter-fill');
-      const stageStepLabel = document.getElementById('stage-step-label');
-
-      const STEP_LABELS = {
-        en: [
-          '01 · DROP CORE MODULE',
-          '02 · POUR DATA STREAM',
-          '03 · SEAL & LINK STACK',
-          '04 · SYSTEM READY',
-        ],
-        vi: [
-          '01 · THẢ KHỐI MÃ NGUỒN',
-          '02 · RÓT LUỒNG DỮ LIỆU',
-          '03 · ĐÓNG NẮP & KẾT NỐI',
-          '04 · HỆ THỐNG SẴN SÀNG',
-        ],
-      };
 
       const params = new URLSearchParams(window.location.search);
       const forceNoMotion = params.get('nomotion') === '1';
@@ -495,17 +471,11 @@
       let rafId = null;
 
       function computeTargetProgress() {
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const startScroll = 120;
-        const endScroll = Math.max(startScroll + 1, maxScroll - 40);
-        return clamp01((window.scrollY - startScroll) / (endScroll - startScroll));
-      }
-
-      function updateStepLabel(p) {
-        if (!stageStepLabel) return;
-        const idx = p < 0.25 ? 0 : p < 0.53 ? 1 : p < 0.78 ? 2 : 3;
-        const labels = currentLang === 'vi' ? STEP_LABELS.vi : STEP_LABELS.en;
-        stageStepLabel.textContent = labels[idx];
+        if (!dossierTrack || window.innerWidth < 1080) return 0;
+        const rect = dossierTrack.getBoundingClientRect();
+        const start = window.innerHeight * 0.75;
+        const total = Math.max(1, rect.height - window.innerHeight * 0.65);
+        return clamp01((start - rect.top) / total);
       }
 
       function renderStory(p) {
@@ -572,11 +542,11 @@
         ];
         for (const [led, t] of ledThresholds) {
           if (!led) continue;
-          led.classList.toggle('is-on', t >= 0.5);
+          led.classList.toggle('is-lit', t >= 0.5);
           led.style.opacity = (0.28 + 0.72 * t).toFixed(3);
         }
 
-        // Act 4 (0.78..1.00): Rising signal waves & READY status badge
+        // Act 4 (0.78..1.00): Rising signal waves & completion check badge
         const t4 = seg(p, 0.78, 1.0);
         if (steamWaves) {
           const steamY = 10 - 14 * t4;
@@ -591,17 +561,11 @@
           stageReadyPill.style.transform = `translateY(${pillY.toFixed(2)}px) scale(${pillScale.toFixed(3)})`;
           stageReadyPill.style.opacity = pillT.toFixed(3);
         }
-
-        if (stageMeterFill) {
-          stageMeterFill.style.transform = `scaleX(${p.toFixed(4)})`;
-        }
-
-        updateStepLabel(p);
       }
 
       function tick() {
         rafId = null;
-        if (document.hidden) return;
+        if (document.hidden || !dossierTrack || window.innerWidth < 1080) return;
 
         const diff = targetP - currP;
         if (forceNoMotion || isReducedMotion() || Math.abs(diff) <= 0.0004) {
@@ -615,26 +579,25 @@
         rafId = window.requestAnimationFrame(tick);
       }
 
-      function sync() {
-        const isActive = window.scrollY > 110;
-        scrollStage.classList.toggle('is-active', isActive);
-        targetP = computeTargetProgress();
+      function stop() {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
 
-        if (forceNoMotion || isReducedMotion()) {
-          if (rafId !== null) {
-            window.cancelAnimationFrame(rafId);
-            rafId = null;
-          }
-          currP = targetP;
-          renderStory(currP);
+      function sync() {
+        if (!dossierTrack || window.innerWidth < 1080) {
+          stop();
           return;
         }
 
-        if (window.innerWidth < 1080) {
-          if (rafId !== null) {
-            window.cancelAnimationFrame(rafId);
-            rafId = null;
-          }
+        targetP = computeTargetProgress();
+
+        if (forceNoMotion || isReducedMotion()) {
+          stop();
+          currP = targetP;
+          renderStory(currP);
           return;
         }
 
@@ -649,23 +612,11 @@
         }
       }
 
-      function stop() {
-        if (rafId !== null) {
-          window.cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-      }
-
-      function refreshLanguage() {
-        updateStepLabel(currP);
-      }
-
       currP = computeTargetProgress();
       targetP = currP;
-      scrollStage.classList.toggle('is-active', window.scrollY > 110);
       renderStory(currP);
 
-      return { sync, stop, refreshLanguage };
+      return { sync, stop };
     }
 
     function setupPointerSpotlight() {
@@ -910,7 +861,7 @@
       { passive: true }
     );
 
-    applyFilter(activeFilter);
+    applyFilter('all');
     applyTheme(currentTheme);
     applyLanguage(currentLang);
     scrollStoryController = setupScrollStory();

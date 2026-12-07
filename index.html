@@ -12,6 +12,15 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
+  <svg hidden aria-hidden="true">
+    <symbol id="ico-github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+    </symbol>
+    <symbol id="ico-arrow-ext" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/>
+    </symbol>
+  </svg>
+
   <a class="skip-link" href="#main-content" data-en="Skip to main content" data-vi="Chuyển đến nội dung chính">Skip to main content</a>
 
   <header class="site-header">
@@ -100,10 +109,7 @@
 
             <a class="btn btn-ghost" href="https://github.com/giathu012a3" target="_blank" rel="noopener noreferrer">
               <span data-en="GitHub" data-vi="GitHub">GitHub</span>
-              <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7"></path>
-                <path d="M7 7h10v10"></path>
-              </svg>
+              <svg class="icon-arrow-ext" width="15" height="15" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
             </a>
           </div>
 
@@ -143,7 +149,9 @@
       </div>
     </section>
 
-    <section id="capabilities" class="dossier-section">
+    <div class="dossier-track" id="dossier-track">
+      <div class="dossier-sections">
+        <section id="capabilities" class="dossier-section">
       <div class="container">
         <div class="section-head" data-reveal>
           <h2 class="section-heading" data-en="Capabilities" data-vi="Năng Lực Kỹ Thuật">Capabilities</h2>
@@ -204,9 +212,9 @@
                 <div class="sub-entry-head">
                   <h4 class="sub-entry-title" data-en="Yii2 Blog REST API &amp; Cloudflare Workers AI" data-vi="Yii2 Blog REST API &amp; Cloudflare Workers AI">Yii2 Blog REST API &amp; Cloudflare Workers AI</h4>
                   <a href="https://github.com/giathu012a3/Yii2_Blog" target="_blank" rel="noopener noreferrer" class="repo-btn">
-                    <svg class="icon-github" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                    <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
                     <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
-                    <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+                    <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
                   </a>
                 </div>
                 <p class="sub-entry-desc" data-en="Designed soft-relationship MySQL schema with query indexing, 4-level RBAC, Cloudflare R2 storage, Workers AI title/summary generation, CLI HTML email reporting cron, and Redis/File cache." data-vi="Thiết kế CSDL quan hệ mềm có lập chỉ mục tối ưu, phân quyền RBAC 4 cấp, tích hợp Cloudflare R2, Workers AI tự động đặt tiêu đề/tóm tắt, cron gửi báo cáo HTML và bộ nhớ đệm Redis/File.">Designed soft-relationship MySQL schema with query indexing, 4-level RBAC, Cloudflare R2 storage, Workers AI title/summary generation, CLI HTML email reporting cron, and Redis/File cache.</p>
@@ -216,9 +224,9 @@
                 <div class="sub-entry-head">
                   <h4 class="sub-entry-title" data-en="Internal Enterprise MVC Practice (DTSMART Internship)" data-vi="Dự án Thực hành MVC Doanh nghiệp Nội bộ (DTSMART Internship)">Internal Enterprise MVC Practice (DTSMART Internship)</h4>
                   <a href="https://github.com/giathu012a3/tranning_DTSMART_Internship" target="_blank" rel="noopener noreferrer" class="repo-btn">
-                    <svg class="icon-github" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                    <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
                     <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
-                    <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+                    <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
                   </a>
                 </div>
                 <p class="sub-entry-desc" data-en="Normalized E-Commerce/CMS schema, built Cart, Order, Products, Categories, Auth, and File Upload modules, eliminated N+1 queries via eager loading, and standardized REST API responses." data-vi="Chuẩn hóa CSDL E-Commerce/CMS, tự xây dựng module Giỏ hàng, Đơn hàng, Sản phẩm, Danh mục, Xác thực &amp; Tải tệp, loại bỏ N+1 query bằng eager loading và chuẩn hóa phản hồi REST API.">Normalized E-Commerce/CMS schema, built Cart, Order, Products, Categories, Auth, and File Upload modules, eliminated N+1 queries via eager loading, and standardized REST API responses.</p>
@@ -253,9 +261,9 @@
               <div class="project-title-row">
                 <h3 class="project-title" data-en="Yii2 Blog REST API &amp; AI Content Assistant" data-vi="Yii2 Blog REST API &amp; Trợ lý Nội dung AI">Yii2 Blog REST API &amp; AI Content Assistant</h3>
                 <a href="https://github.com/giathu012a3/Yii2_Blog" target="_blank" rel="noopener noreferrer" class="repo-btn">
-                  <svg class="icon-github" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
                   <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
-                  <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+                  <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
                 </a>
               </div>
               <ul class="project-bullets">
@@ -280,9 +288,9 @@
               <div class="project-title-row">
                 <h3 class="project-title" data-en="E-Commerce Platform &amp; Online Card/Cash Checkout" data-vi="Nền tảng Thương mại Điện tử &amp; Thanh toán Trực tuyến">E-Commerce Platform &amp; Online Card/Cash Checkout</h3>
                 <a href="https://github.com/giathu012a3/shop-laravel-9.0" target="_blank" rel="noopener noreferrer" class="repo-btn">
-                  <svg class="icon-github" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
                   <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
-                  <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+                  <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
                 </a>
               </div>
               <ul class="project-bullets">
@@ -308,9 +316,9 @@
               <div class="project-title-row">
                 <h3 class="project-title" data-en="IT Helpdesk Ticket Management System (IT-TMS)" data-vi="Hệ thống Quản lý Ticket Hỗ trợ IT (IT-TMS)">IT Helpdesk Ticket Management System (IT-TMS)</h3>
                 <a href="https://github.com/giathu012a3/IT-TMS" target="_blank" rel="noopener noreferrer" class="repo-btn">
-                  <svg class="icon-github" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
                   <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
-                  <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+                  <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
                 </a>
               </div>
               <ul class="project-bullets">
@@ -334,9 +342,9 @@
               <div class="project-title-row">
                 <h3 class="project-title" data-en="NeuralNews Multi-Role Publishing Portal" data-vi="Cổng Xuất bản Tin tức Đa Vai Trò NeuralNews">NeuralNews Multi-Role Publishing Portal</h3>
                 <a href="https://github.com/giathu012a3/NeuralNews" target="_blank" rel="noopener noreferrer" class="repo-btn">
-                  <svg class="icon-github" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
                   <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
-                  <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+                  <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
                 </a>
               </div>
               <ul class="project-bullets">
@@ -360,9 +368,9 @@
               <div class="project-title-row">
                 <h3 class="project-title" data-en="Async Telegram AI Agent" data-vi="Telegram AI Agent Bất Đồng Bộ">Async Telegram AI Agent</h3>
                 <a href="https://github.com/giathu012a3/llm-telegram-agent" target="_blank" rel="noopener noreferrer" class="repo-btn">
-                  <svg class="icon-github" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
                   <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
-                  <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+                  <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
                 </a>
               </div>
               <ul class="project-bullets">
@@ -479,10 +487,7 @@
               </a>
               <a class="btn btn-secondary" href="https://github.com/giathu012a3" target="_blank" rel="noopener noreferrer">
                 <span data-en="GitHub Profile" data-vi="Hồ sơ GitHub">GitHub Profile</span>
-                <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7"></path>
-                  <path d="M7 7h10v10"></path>
-                </svg>
+                <svg class="icon-arrow-ext" width="15" height="15" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
               </a>
             </div>
           </div>
@@ -504,9 +509,9 @@
               <dt data-en="GitHub" data-vi="GitHub">GitHub</dt>
               <dd>
                 <a href="https://github.com/giathu012a3" target="_blank" rel="noopener noreferrer" class="repo-btn repo-btn-sm">
-                  <svg class="icon-github" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
                   <span>@giathu012a3</span>
-                  <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+                  <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
                 </a>
               </dd>
             </div>
@@ -514,88 +519,91 @@
         </div>
       </div>
     </section>
-
-    <aside class="scroll-stage" id="scroll-stage" aria-hidden="true">
-      <svg id="story-svg" viewBox="0 0 280 360" fill="none">
-        <defs>
-          <clipPath id="chamber-clip">
-            <rect x="68" y="210" width="144" height="64" rx="12"></rect>
-          </clipPath>
-        </defs>
-
-        <g id="stage-spout">
-          <rect x="122" y="22" width="36" height="10" rx="3"></rect>
-          <path d="M 132 32 L 148 32 L 144 54 L 136 54 Z"></path>
-        </g>
-
-        <path id="pour-stream" d="M 140 54 L 140 245" stroke-dasharray="8 6" stroke-linecap="round"></path>
-
-        <g id="steam-waves">
-          <path d="M 108 166 C 102 154, 114 144, 108 132" stroke-linecap="round"></path>
-          <path d="M 140 162 C 134 148, 146 138, 140 124" stroke-linecap="round"></path>
-          <path d="M 172 166 C 166 154, 178 144, 172 132" stroke-linecap="round"></path>
-        </g>
-
-        <g id="stage-ready-pill">
-          <rect x="180" y="14" width="84" height="24" rx="12"></rect>
-          <polyline points="191 26 195 30 202 22" stroke-linecap="round" stroke-linejoin="round"></polyline>
-          <text x="210" y="30" class="stage-pill-text mono-data">READY</text>
-        </g>
-
-        <g clip-path="url(#chamber-clip)">
-          <g id="liquid-group">
-            <rect class="liquid-fill" x="66" y="214" width="148" height="70"></rect>
-            <path id="liquid-wave" d="M 66 214 Q 84 209, 102 214 T 138 214 T 174 214 T 214 214"></path>
-            <g id="liquid-bubbles">
-              <circle cx="92" cy="256" r="2.2"></circle>
-              <circle cx="158" cy="246" r="1.8"></circle>
-              <circle cx="186" cy="262" r="2.4"></circle>
-            </g>
-          </g>
-
-          <g id="stage-cartridge">
-            <rect x="94" y="224" width="92" height="38" rx="8"></rect>
-            <path d="M 118 237 L 111 243 L 118 249" stroke-linecap="round" stroke-linejoin="round"></path>
-            <path d="M 129 235 L 123 251" stroke-linecap="round"></path>
-            <path d="M 134 237 L 141 243 L 134 249" stroke-linecap="round" stroke-linejoin="round"></path>
-            <line x1="148" y1="240" x2="172" y2="240" stroke-linecap="round"></line>
-            <line x1="148" y1="247" x2="165" y2="247" stroke-linecap="round"></line>
-          </g>
-        </g>
-
-        <g id="stage-vessel">
-          <rect class="vessel-outer" x="56" y="198" width="168" height="88" rx="18"></rect>
-          <rect class="vessel-inner" x="68" y="210" width="144" height="64" rx="12"></rect>
-          <circle id="led-1" cx="78" cy="204" r="2.2"></circle>
-          <circle id="led-2" cx="88" cy="204" r="2.2"></circle>
-          <circle id="led-3" cx="98" cy="204" r="2.2"></circle>
-        </g>
-
-        <g id="vessel-lid">
-          <rect x="120" y="176" width="40" height="6" rx="3"></rect>
-          <rect x="48" y="182" width="184" height="16" rx="6"></rect>
-        </g>
-
-        <path id="cable-left" pathLength="100" d="M 56 244 C 26 244, 26 312, 62 312" stroke-linecap="round"></path>
-        <g id="node-db">
-          <rect x="62" y="298" width="54" height="26" rx="7"></rect>
-          <text x="89" y="315" text-anchor="middle" class="stage-node-text mono-data">DB</text>
-        </g>
-
-        <path id="cable-right" pathLength="100" d="M 224 244 C 254 244, 254 312, 218 312" stroke-linecap="round"></path>
-        <g id="node-web">
-          <rect x="164" y="298" width="54" height="26" rx="7"></rect>
-          <text x="191" y="315" text-anchor="middle" class="stage-node-text mono-data">WEB</text>
-        </g>
-      </svg>
-
-      <div class="stage-hud">
-        <div class="stage-meter">
-          <div class="stage-meter-fill" id="stage-meter-fill"></div>
-        </div>
-        <div class="stage-step mono-data" id="stage-step-label">01 · DROP CORE MODULE</div>
       </div>
-    </aside>
+
+      <div class="stage-rail" aria-hidden="true">
+        <div class="container stage-rail-inner">
+          <aside class="scroll-stage" id="scroll-stage">
+            <svg id="story-svg" viewBox="0 0 280 340" fill="none">
+              <defs>
+                <clipPath id="chamber-clip">
+                  <rect x="68" y="210" width="144" height="64" rx="12"></rect>
+                </clipPath>
+              </defs>
+
+              <g id="stage-spout">
+                <rect x="122" y="22" width="36" height="10" rx="3"></rect>
+                <path d="M 132 32 L 148 32 L 144 54 L 136 54 Z"></path>
+              </g>
+
+              <path id="pour-stream" d="M 140 54 L 140 245" stroke-dasharray="8 6" stroke-linecap="round"></path>
+
+              <g id="steam-waves">
+                <path d="M 108 166 C 102 154, 114 144, 108 132" stroke-linecap="round"></path>
+                <path d="M 140 162 C 134 148, 146 138, 140 124" stroke-linecap="round"></path>
+                <path d="M 172 166 C 166 154, 178 144, 172 132" stroke-linecap="round"></path>
+              </g>
+
+              <g id="stage-ready-pill">
+                <circle cx="204" cy="28" r="12"></circle>
+                <polyline points="198.5 28 202.5 32 210 24" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </g>
+
+              <g clip-path="url(#chamber-clip)">
+                <g id="liquid-group">
+                  <rect class="liquid-fill" x="66" y="214" width="148" height="70"></rect>
+                  <path id="liquid-wave" d="M 66 214 Q 84 209, 102 214 T 138 214 T 174 214 T 214 214"></path>
+                  <g id="liquid-bubbles">
+                    <circle cx="92" cy="256" r="2.2"></circle>
+                    <circle cx="158" cy="246" r="1.8"></circle>
+                    <circle cx="186" cy="262" r="2.4"></circle>
+                  </g>
+                </g>
+
+                <g id="stage-cartridge">
+                  <rect x="94" y="224" width="92" height="38" rx="8"></rect>
+                  <path d="M 118 237 L 111 243 L 118 249" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M 129 235 L 123 251" stroke-linecap="round"></path>
+                  <path d="M 134 237 L 141 243 L 134 249" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <line x1="148" y1="240" x2="172" y2="240" stroke-linecap="round"></line>
+                  <line x1="148" y1="247" x2="165" y2="247" stroke-linecap="round"></line>
+                </g>
+              </g>
+
+              <g id="stage-vessel">
+                <rect class="vessel-outer" x="56" y="198" width="168" height="88" rx="18"></rect>
+                <rect class="vessel-inner" x="68" y="210" width="144" height="64" rx="12"></rect>
+                <circle id="led-1" cx="78" cy="204" r="2.2"></circle>
+                <circle id="led-2" cx="88" cy="204" r="2.2"></circle>
+                <circle id="led-3" cx="98" cy="204" r="2.2"></circle>
+              </g>
+
+              <g id="vessel-lid">
+                <rect x="120" y="176" width="40" height="6" rx="3"></rect>
+                <rect x="48" y="182" width="184" height="16" rx="6"></rect>
+              </g>
+
+              <path id="cable-left" pathLength="100" d="M 56 244 C 26 244, 26 312, 62 312" stroke-linecap="round"></path>
+              <g id="node-db">
+                <rect class="node-pill" x="62" y="298" width="54" height="28" rx="7"></rect>
+                <ellipse class="node-icon" cx="89" cy="306" rx="10" ry="3"></ellipse>
+                <path class="node-icon" d="M 79 306 v 12 c 0 1.7 4.5 3 10 3 s 10 -1.3 10 -3 v -12"></path>
+                <path class="node-icon" d="M 79 312 c 0 1.7 4.5 3 10 3 s 10 -1.3 10 -3"></path>
+              </g>
+
+              <path id="cable-right" pathLength="100" d="M 224 244 C 254 244, 254 312, 218 312" stroke-linecap="round"></path>
+              <g id="node-web">
+                <rect class="node-pill" x="164" y="298" width="54" height="28" rx="7"></rect>
+                <rect class="node-icon" x="179" y="304" width="24" height="16" rx="2.5"></rect>
+                <line class="node-icon" x1="179" y1="309" x2="203" y2="309"></line>
+                <circle class="node-dot" cx="183" cy="306.5" r="0.9"></circle>
+                <circle class="node-dot" cx="186.5" cy="306.5" r="0.9"></circle>
+              </g>
+            </svg>
+          </aside>
+        </div>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
