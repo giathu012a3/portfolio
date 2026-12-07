@@ -12,6 +12,13 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-aurora ambient-aurora-1"></div>
+    <div class="ambient-aurora ambient-aurora-2"></div>
+    <div class="ambient-aurora ambient-aurora-3"></div>
+    <canvas id="ambient-grid-canvas"></canvas>
+  </div>
+
   <a class="skip-link" href="#main-content" data-en="Skip to main content" data-vi="Chuyển đến nội dung chính">Skip to main content</a>
 
   <header class="site-header">
@@ -203,12 +210,10 @@
               <div class="sub-entry">
                 <div class="sub-entry-head">
                   <h4 class="sub-entry-title" data-en="Yii2 Blog REST API &amp; Cloudflare Workers AI" data-vi="Yii2 Blog REST API &amp; Cloudflare Workers AI">Yii2 Blog REST API &amp; Cloudflare Workers AI</h4>
-                  <a href="https://github.com/giathu012a3/Yii2_Blog" target="_blank" rel="noopener noreferrer" class="inline-link mono-data">
-                    <span>github.com/giathu012a3/Yii2_Blog</span>
-                    <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M7 17 17 7"></path>
-                      <path d="M7 7h10v10"></path>
-                    </svg>
+                  <a href="https://github.com/giathu012a3/Yii2_Blog" target="_blank" rel="noopener noreferrer" class="repo-btn">
+                    <svg class="icon-github" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                    <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
+                    <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
                   </a>
                 </div>
                 <p class="sub-entry-desc" data-en="Designed soft-relationship MySQL schema with query indexing, 4-level RBAC, Cloudflare R2 storage, Workers AI title/summary generation, CLI HTML email reporting cron, and Redis/File cache." data-vi="Thiết kế CSDL quan hệ mềm có lập chỉ mục tối ưu, phân quyền RBAC 4 cấp, tích hợp Cloudflare R2, Workers AI tự động đặt tiêu đề/tóm tắt, cron gửi báo cáo HTML và bộ nhớ đệm Redis/File.">Designed soft-relationship MySQL schema with query indexing, 4-level RBAC, Cloudflare R2 storage, Workers AI title/summary generation, CLI HTML email reporting cron, and Redis/File cache.</p>
@@ -217,12 +222,10 @@
               <div class="sub-entry">
                 <div class="sub-entry-head">
                   <h4 class="sub-entry-title" data-en="Internal Enterprise MVC Practice (DTSMART Internship)" data-vi="Dự án Thực hành MVC Doanh nghiệp Nội bộ (DTSMART Internship)">Internal Enterprise MVC Practice (DTSMART Internship)</h4>
-                  <a href="https://github.com/giathu012a3/tranning_DTSMART_Internship" target="_blank" rel="noopener noreferrer" class="inline-link mono-data">
-                    <span>github.com/giathu012a3/tranning_DTSMART_Internship</span>
-                    <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M7 17 17 7"></path>
-                      <path d="M7 7h10v10"></path>
-                    </svg>
+                  <a href="https://github.com/giathu012a3/tranning_DTSMART_Internship" target="_blank" rel="noopener noreferrer" class="repo-btn">
+                    <svg class="icon-github" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                    <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
+                    <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
                   </a>
                 </div>
                 <p class="sub-entry-desc" data-en="Normalized E-Commerce/CMS schema, built Cart, Order, Products, Categories, Auth, and File Upload modules, eliminated N+1 queries via eager loading, and standardized REST API responses." data-vi="Chuẩn hóa CSDL E-Commerce/CMS, tự xây dựng module Giỏ hàng, Đơn hàng, Sản phẩm, Danh mục, Xác thực &amp; Tải tệp, loại bỏ N+1 query bằng eager loading và chuẩn hóa phản hồi REST API.">Normalized E-Commerce/CMS schema, built Cart, Order, Products, Categories, Auth, and File Upload modules, eliminated N+1 queries via eager loading, and standardized REST API responses.</p>
@@ -256,12 +259,10 @@
             <div class="project-body">
               <div class="project-title-row">
                 <h3 class="project-title" data-en="Yii2 Blog REST API &amp; AI Content Assistant" data-vi="Yii2 Blog REST API &amp; Trợ lý Nội dung AI">Yii2 Blog REST API &amp; AI Content Assistant</h3>
-                <a href="https://github.com/giathu012a3/Yii2_Blog" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <span data-en="Repository" data-vi="Mã nguồn">Repository</span>
-                  <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 17 17 7"></path>
-                    <path d="M7 7h10v10"></path>
-                  </svg>
+                <a href="https://github.com/giathu012a3/Yii2_Blog" target="_blank" rel="noopener noreferrer" class="repo-btn">
+                  <svg class="icon-github" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
+                  <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
                 </a>
               </div>
               <ul class="project-bullets">
@@ -285,12 +286,10 @@
             <div class="project-body">
               <div class="project-title-row">
                 <h3 class="project-title" data-en="E-Commerce Platform &amp; Online Card/Cash Checkout" data-vi="Nền tảng Thương mại Điện tử &amp; Thanh toán Trực tuyến">E-Commerce Platform &amp; Online Card/Cash Checkout</h3>
-                <a href="https://github.com/giathu012a3/shop-laravel-9.0" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <span data-en="Repository" data-vi="Mã nguồn">Repository</span>
-                  <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 17 17 7"></path>
-                    <path d="M7 7h10v10"></path>
-                  </svg>
+                <a href="https://github.com/giathu012a3/shop-laravel-9.0" target="_blank" rel="noopener noreferrer" class="repo-btn">
+                  <svg class="icon-github" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
+                  <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
                 </a>
               </div>
               <ul class="project-bullets">
@@ -315,12 +314,10 @@
             <div class="project-body">
               <div class="project-title-row">
                 <h3 class="project-title" data-en="IT Helpdesk Ticket Management System (IT-TMS)" data-vi="Hệ thống Quản lý Ticket Hỗ trợ IT (IT-TMS)">IT Helpdesk Ticket Management System (IT-TMS)</h3>
-                <a href="https://github.com/giathu012a3/IT-TMS" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <span data-en="Repository" data-vi="Mã nguồn">Repository</span>
-                  <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 17 17 7"></path>
-                    <path d="M7 7h10v10"></path>
-                  </svg>
+                <a href="https://github.com/giathu012a3/IT-TMS" target="_blank" rel="noopener noreferrer" class="repo-btn">
+                  <svg class="icon-github" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
+                  <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
                 </a>
               </div>
               <ul class="project-bullets">
@@ -343,12 +340,10 @@
             <div class="project-body">
               <div class="project-title-row">
                 <h3 class="project-title" data-en="NeuralNews Multi-Role Publishing Portal" data-vi="Cổng Xuất bản Tin tức Đa Vai Trò NeuralNews">NeuralNews Multi-Role Publishing Portal</h3>
-                <a href="https://github.com/giathu012a3/NeuralNews" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <span data-en="Repository" data-vi="Mã nguồn">Repository</span>
-                  <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 17 17 7"></path>
-                    <path d="M7 7h10v10"></path>
-                  </svg>
+                <a href="https://github.com/giathu012a3/NeuralNews" target="_blank" rel="noopener noreferrer" class="repo-btn">
+                  <svg class="icon-github" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
+                  <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
                 </a>
               </div>
               <ul class="project-bullets">
@@ -371,12 +366,10 @@
             <div class="project-body">
               <div class="project-title-row">
                 <h3 class="project-title" data-en="Async Telegram AI Agent" data-vi="Telegram AI Agent Bất Đồng Bộ">Async Telegram AI Agent</h3>
-                <a href="https://github.com/giathu012a3/llm-telegram-agent" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <span data-en="Repository" data-vi="Mã nguồn">Repository</span>
-                  <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 17 17 7"></path>
-                    <path d="M7 7h10v10"></path>
-                  </svg>
+                <a href="https://github.com/giathu012a3/llm-telegram-agent" target="_blank" rel="noopener noreferrer" class="repo-btn">
+                  <svg class="icon-github" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
+                  <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
                 </a>
               </div>
               <ul class="project-bullets">
@@ -516,7 +509,13 @@
             </div>
             <div class="contact-row">
               <dt data-en="GitHub" data-vi="GitHub">GitHub</dt>
-              <dd><a href="https://github.com/giathu012a3" target="_blank" rel="noopener noreferrer" class="mono-data">github.com/giathu012a3</a></dd>
+              <dd>
+                <a href="https://github.com/giathu012a3" target="_blank" rel="noopener noreferrer" class="repo-btn repo-btn-sm">
+                  <svg class="icon-github" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  <span>@giathu012a3</span>
+                  <svg class="icon-arrow-ext" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+                </a>
+              </dd>
             </div>
           </dl>
         </div>
@@ -528,9 +527,9 @@
     <div class="container footer-inner">
       <p class="footer-copy" data-en="© 2026 Nguyen Gia Thu — Software &amp; Web Developer · IT Systems" data-vi="© 2026 Nguyễn Gia Thụ — Lập trình viên Web &amp; Phần mềm · Hệ thống IT">© 2026 Nguyen Gia Thu — Software &amp; Web Developer · IT Systems</p>
       <div class="footer-links">
-        <a href="https://github.com/giathu012a3" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="#projects" data-en="Projects" data-vi="Dự án">Projects</a>
-        <a href="#top" class="back-to-top">
+        <a href="https://github.com/giathu012a3" target="_blank" rel="noopener noreferrer" class="footer-pill-btn">GitHub</a>
+        <a href="#projects" class="footer-pill-btn" data-en="Projects" data-vi="Dự án">Projects</a>
+        <a href="#top" class="footer-pill-btn back-to-top">
           <span data-en="Back to top" data-vi="Đầu trang">Back to top</span>
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m18 15-6-6-6 6"></path>
