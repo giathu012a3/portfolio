@@ -101,7 +101,7 @@
     const copyEmailBtn = document.getElementById('copy-email-btn');
     const copyToast = document.getElementById('copy-toast');
     const liveClockEl = document.getElementById('live-clock');
-    const gridCanvas = document.getElementById('ambient-grid-canvas');
+    const scrollStage = document.getElementById('scroll-stage');
     const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
 
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -116,7 +116,7 @@
     let activeToastState = null;
     let lastAnnouncement = '';
     let revealObserver = null;
-    let blueprintController = null;
+    let scrollStoryController = null;
     let transitionCounter = 0;
 
     function isReducedMotion() {
@@ -239,6 +239,9 @@
 
       updateProjectCount(visibleCount);
       scheduleScrollUpdate();
+      if (scrollStoryController) {
+        scrollStoryController.sync();
+      }
     }
 
     function getToastMessage(state, lang) {
@@ -277,6 +280,9 @@
         copyToast.textContent = getToastMessage(activeToastState, currentLang) || '';
       }
 
+      if (scrollStoryController) {
+        scrollStoryController.refreshLanguage();
+      }
       updateLiveClock();
     }
 
@@ -285,9 +291,6 @@
       root.dataset.theme = currentTheme;
       if (themeToggle) {
         themeToggle.setAttribute('aria-pressed', String(currentTheme === 'dark'));
-      }
-      if (blueprintController) {
-        blueprintController.redraw();
       }
     }
 
@@ -429,315 +432,221 @@
       }
     }
 
-    function setupBlueprintCanvas() {
-      if (!gridCanvas) return null;
-      const ctx = gridCanvas.getContext('2d');
-      if (!ctx) return null;
+    function setupScrollStory() {
+      if (!scrollStage) return null;
 
-      const GRID = 48;
-      const MAJOR = 144;
-      const PULSE_COUNT = 12;
-      const POINTER_RADIUS = 240;
-      const CROSSHAIR_ARM = 5;
+      const stageCartridge = document.getElementById('stage-cartridge');
+      const pourStream = document.getElementById('pour-stream');
+      const liquidGroup = document.getElementById('liquid-group');
+      const liquidBubbles = document.getElementById('liquid-bubbles');
+      const vesselLid = document.getElementById('vessel-lid');
+      const cableLeft = document.getElementById('cable-left');
+      const cableRight = document.getElementById('cable-right');
+      const nodeDb = document.getElementById('node-db');
+      const nodeWeb = document.getElementById('node-web');
+      const led1 = document.getElementById('led-1');
+      const led2 = document.getElementById('led-2');
+      const led3 = document.getElementById('led-3');
+      const steamWaves = document.getElementById('steam-waves');
+      const stageReadyPill = document.getElementById('stage-ready-pill');
+      const stageMeterFill = document.getElementById('stage-meter-fill');
+      const stageStepLabel = document.getElementById('stage-step-label');
 
-      let width = 0;
-      let height = 0;
-      let dpr = 1;
+      const STEP_LABELS = {
+        en: [
+          '01 · DROP CORE MODULE',
+          '02 · POUR DATA STREAM',
+          '03 · SEAL & LINK STACK',
+          '04 · SYSTEM READY',
+        ],
+        vi: [
+          '01 · THẢ KHỐI MÃ NGUỒN',
+          '02 · RÓT LUỒNG DỮ LIỆU',
+          '03 · ĐÓNG NẮP & KẾT NỐI',
+          '04 · HỆ THỐNG SẴN SÀNG',
+        ],
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const forceNoMotion = params.get('nomotion') === '1';
+
+      for (const el of [stageCartridge, nodeDb, nodeWeb, stageReadyPill]) {
+        if (el) {
+          el.style.transformBox = 'fill-box';
+          el.style.transformOrigin = 'center';
+        }
+      }
+
+      function clamp01(value) {
+        return value < 0 ? 0 : value > 1 ? 1 : value;
+      }
+
+      function smoothstep(t) {
+        const c = clamp01(t);
+        return c * c * (3 - 2 * c);
+      }
+
+      function seg(p, a, b) {
+        return smoothstep((p - a) / (b - a));
+      }
+
+      let targetP = 0;
+      let currP = 0;
       let rafId = null;
 
-      const targetPointer = { x: -9999, y: -9999, active: false };
-      const pointer = { x: -9999, y: -9999, alpha: 0 };
-      const pulses = [];
-
-      function getPalette() {
-        const isDark = root.dataset.theme === 'dark';
-        if (isDark) {
-          return {
-            minorGrid: 'rgba(236, 234, 228, 0.048)',
-            crosshair: 'rgba(96, 165, 250, 0.22)',
-            pulseRgb: '96, 165, 250',
-            pulseAlpha: 0.65,
-            glowRgb: '96, 165, 250',
-          };
-        }
-        return {
-          minorGrid: 'rgba(20, 22, 25, 0.055)',
-          crosshair: 'rgba(29, 78, 216, 0.22)',
-          pulseRgb: '29, 78, 216',
-          pulseAlpha: 0.62,
-          glowRgb: '29, 78, 216',
-        };
+      function computeTargetProgress() {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const startScroll = 120;
+        const endScroll = Math.max(startScroll + 1, maxScroll - 40);
+        return clamp01((window.scrollY - startScroll) / (endScroll - startScroll));
       }
 
-      function createPulse() {
-        const horizontal = Math.random() < 0.5;
-        const maxCols = Math.max(2, Math.floor(width / GRID));
-        const maxRows = Math.max(2, Math.floor(height / GRID));
-        const speed = 1.2 + Math.random() * 1.0;
-        const length = 85 + Math.random() * 55;
-
-        if (horizontal) {
-          const dir = Math.random() < 0.5 ? 1 : -1;
-          return {
-            x: Math.random() * width,
-            y: Math.floor(Math.random() * maxRows) * GRID,
-            dx: dir,
-            dy: 0,
-            speed,
-            length,
-            corner: null,
-          };
-        }
-
-        const dir = Math.random() < 0.5 ? 1 : -1;
-        return {
-          x: Math.floor(Math.random() * maxCols) * GRID,
-          y: Math.random() * height,
-          dx: 0,
-          dy: dir,
-          speed,
-          length,
-          corner: null,
-        };
+      function updateStepLabel(p) {
+        if (!stageStepLabel) return;
+        const idx = p < 0.25 ? 0 : p < 0.53 ? 1 : p < 0.78 ? 2 : 3;
+        const labels = currentLang === 'vi' ? STEP_LABELS.vi : STEP_LABELS.en;
+        stageStepLabel.textContent = labels[idx];
       }
 
-      function ensurePulses() {
-        while (pulses.length < PULSE_COUNT) {
-          pulses.push(createPulse());
-        }
-      }
-
-      function resizeCanvas() {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        gridCanvas.width = Math.max(1, Math.floor(width * dpr));
-        gridCanvas.height = Math.max(1, Math.floor(height * dpr));
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ensurePulses();
-      }
-
-      function wrapPulse(p) {
-        const maxCols = Math.max(2, Math.floor(width / GRID));
-        const maxRows = Math.max(2, Math.floor(height / GRID));
-        p.corner = null;
-
-        if (p.dx > 0 && p.x - p.length > width) {
-          p.x = 0;
-          p.y = Math.floor(Math.random() * maxRows) * GRID;
-        } else if (p.dx < 0 && p.x + p.length < 0) {
-          p.x = width;
-          p.y = Math.floor(Math.random() * maxRows) * GRID;
-        } else if (p.dy > 0 && p.y - p.length > height) {
-          p.y = 0;
-          p.x = Math.floor(Math.random() * maxCols) * GRID;
-        } else if (p.dy < 0 && p.y + p.length < 0) {
-          p.y = height;
-          p.x = Math.floor(Math.random() * maxCols) * GRID;
-        }
-      }
-
-      function advancePulse(p) {
-        const prevX = p.x;
-        const prevY = p.y;
-        p.x += p.dx * p.speed;
-        p.y += p.dy * p.speed;
-
-        if (p.dx > 0) {
-          const node = Math.floor(p.x / MAJOR) * MAJOR;
-          if (node > prevX && node <= p.x && node > 0 && node < width && Math.random() < 0.25) {
-            p.corner = { x: node, y: p.y, prevDx: p.dx, prevDy: p.dy };
-            p.x = node;
-            p.dx = 0;
-            p.dy = Math.random() < 0.5 ? 1 : -1;
-          }
-        } else if (p.dx < 0) {
-          const node = Math.ceil(p.x / MAJOR) * MAJOR;
-          if (node < prevX && node >= p.x && node > 0 && node < width && Math.random() < 0.25) {
-            p.corner = { x: node, y: p.y, prevDx: p.dx, prevDy: p.dy };
-            p.x = node;
-            p.dx = 0;
-            p.dy = Math.random() < 0.5 ? 1 : -1;
-          }
-        } else if (p.dy > 0) {
-          const node = Math.floor(p.y / MAJOR) * MAJOR;
-          if (node > prevY && node <= p.y && node > 0 && node < height && Math.random() < 0.25) {
-            p.corner = { x: p.x, y: node, prevDx: p.dx, prevDy: p.dy };
-            p.y = node;
-            p.dy = 0;
-            p.dx = Math.random() < 0.5 ? 1 : -1;
-          }
-        } else if (p.dy < 0) {
-          const node = Math.ceil(p.y / MAJOR) * MAJOR;
-          if (node < prevY && node >= p.y && node > 0 && node < height && Math.random() < 0.25) {
-            p.corner = { x: p.x, y: node, prevDx: p.dx, prevDy: p.dy };
-            p.y = node;
-            p.dy = 0;
-            p.dx = Math.random() < 0.5 ? 1 : -1;
-          }
+      function renderStory(p) {
+        // Act 1 (0.02..0.28): Core module cartridge drops into the chamber
+        const t1 = seg(p, 0.02, 0.28);
+        if (stageCartridge) {
+          const cartY = -125 * (1 - t1);
+          const cartRot = -6 * (1 - t1);
+          const cartOpacity = 0.2 + 0.8 * t1;
+          stageCartridge.style.transform = `translateY(${cartY.toFixed(2)}px) rotate(${cartRot.toFixed(2)}deg)`;
+          stageCartridge.style.opacity = cartOpacity.toFixed(3);
         }
 
-        if (p.corner) {
-          const distSinceCorner = Math.abs(p.x - p.corner.x) + Math.abs(p.y - p.corner.y);
-          if (distSinceCorner >= p.length) {
-            p.corner = null;
-          }
+        // Act 2 (0.25..0.55): Cobalt data stream pours & fills liquid chamber
+        if (pourStream) {
+          const inT = seg(p, 0.25, 0.30);
+          const outT = 1 - seg(p, 0.50, 0.56);
+          const streamOpacity = p < 0.30 ? inT : p <= 0.50 ? 1 : outT;
+          pourStream.style.opacity = clamp01(streamOpacity).toFixed(3);
+          pourStream.style.strokeDashoffset = (-p * 180).toFixed(2);
         }
 
-        wrapPulse(p);
-      }
-
-      function drawFrame(animatePulses) {
-        const palette = getPalette();
-        ctx.clearRect(0, 0, width, height);
-
-        // 1. Minor 48px orthogonal grid
-        ctx.beginPath();
-        ctx.strokeStyle = palette.minorGrid;
-        ctx.lineWidth = 1;
-        for (let x = 0; x <= width; x += GRID) {
-          const px = x + 0.5;
-          ctx.moveTo(px, 0);
-          ctx.lineTo(px, height);
+        const t2 = seg(p, 0.25, 0.55);
+        if (liquidGroup) {
+          const liqY = 68 * (1 - t2);
+          liquidGroup.style.transform = `translateY(${liqY.toFixed(2)}px)`;
         }
-        for (let y = 0; y <= height; y += GRID) {
-          const py = y + 0.5;
-          ctx.moveTo(0, py);
-          ctx.lineTo(width, py);
-        }
-        ctx.stroke();
-
-        // 2. Major 144px "+" crosshairs
-        ctx.beginPath();
-        ctx.strokeStyle = palette.crosshair;
-        ctx.lineWidth = 1;
-        for (let x = MAJOR; x < width; x += MAJOR) {
-          for (let y = MAJOR; y < height; y += MAJOR) {
-            const px = x + 0.5;
-            const py = y + 0.5;
-            ctx.moveTo(px - CROSSHAIR_ARM, py);
-            ctx.lineTo(px + CROSSHAIR_ARM, py);
-            ctx.moveTo(px, py - CROSSHAIR_ARM);
-            ctx.lineTo(px, py + CROSSHAIR_ARM);
-          }
-        }
-        ctx.stroke();
-
-        // 3. Smooth lerped pointer grid illumination
-        const targetAlpha = targetPointer.active && finePointerQuery.matches ? 1 : 0;
-        if (targetPointer.active && pointer.x < -1000) {
-          pointer.x = targetPointer.x;
-          pointer.y = targetPointer.y;
-        } else {
-          pointer.x += (targetPointer.x - pointer.x) * 0.14;
-          pointer.y += (targetPointer.y - pointer.y) * 0.14;
-        }
-        pointer.alpha += (targetAlpha - pointer.alpha) * 0.1;
-
-        if (pointer.alpha > 0.01 && animatePulses) {
-          const glowGrad = ctx.createRadialGradient(
-            pointer.x,
-            pointer.y,
-            0,
-            pointer.x,
-            pointer.y,
-            POINTER_RADIUS
-          );
-          glowGrad.addColorStop(0, `rgba(${palette.glowRgb}, ${(0.045 * pointer.alpha).toFixed(4)})`);
-          glowGrad.addColorStop(1, `rgba(${palette.glowRgb}, 0)`);
-          ctx.fillStyle = glowGrad;
-          ctx.beginPath();
-          ctx.arc(pointer.x, pointer.y, POINTER_RADIUS, 0, Math.PI * 2);
-          ctx.fill();
-
-          const startCol = Math.max(0, Math.floor((pointer.x - POINTER_RADIUS) / GRID) * GRID);
-          const endCol = Math.min(width, Math.ceil((pointer.x + POINTER_RADIUS) / GRID) * GRID);
-          const startRow = Math.max(0, Math.floor((pointer.y - POINTER_RADIUS) / GRID) * GRID);
-          const endRow = Math.min(height, Math.ceil((pointer.y + POINTER_RADIUS) / GRID) * GRID);
-
-          ctx.lineWidth = 1.1;
-          for (let gx = startCol; gx <= endCol; gx += GRID) {
-            for (let gy = startRow; gy <= endRow; gy += GRID) {
-              const dist = Math.hypot(gx - pointer.x, gy - pointer.y);
-              if (dist >= POINTER_RADIUS) continue;
-
-              const falloff = Math.pow(1 - dist / POINTER_RADIUS, 1.5) * pointer.alpha;
-              const alpha = 0.38 * falloff;
-              if (alpha <= 0.01) continue;
-
-              const isMajor = gx % MAJOR === 0 && gy % MAJOR === 0;
-              const arm = isMajor ? CROSSHAIR_ARM : 3;
-              const px = gx + 0.5;
-              const py = gy + 0.5;
-
-              ctx.strokeStyle = `rgba(${palette.glowRgb}, ${alpha.toFixed(3)})`;
-              ctx.beginPath();
-              ctx.moveTo(px - arm, py);
-              ctx.lineTo(px + arm, py);
-              ctx.moveTo(px, py - arm);
-              ctx.lineTo(px, py + arm);
-              ctx.stroke();
-            }
-          }
+        if (liquidBubbles) {
+          const bubbleY = 10 * (1 - t2) - 4 * t2;
+          liquidBubbles.style.transform = `translateY(${bubbleY.toFixed(2)}px)`;
+          liquidBubbles.style.opacity = t2.toFixed(3);
         }
 
-        // 4. Orthogonal signal pulses
-        if (animatePulses) {
-          for (const p of pulses) {
-            advancePulse(p);
-
-            let tailX;
-            let tailY;
-            if (p.corner) {
-              const distSinceCorner = Math.abs(p.x - p.corner.x) + Math.abs(p.y - p.corner.y);
-              const rem = Math.max(0, p.length - distSinceCorner);
-              tailX = p.corner.x - p.corner.prevDx * rem;
-              tailY = p.corner.y - p.corner.prevDy * rem;
-            } else {
-              tailX = p.x - p.dx * p.length;
-              tailY = p.y - p.dy * p.length;
-            }
-
-            const grad = ctx.createLinearGradient(tailX, tailY, p.x, p.y);
-            grad.addColorStop(0, `rgba(${palette.pulseRgb}, 0)`);
-            grad.addColorStop(1, `rgba(${palette.pulseRgb}, ${palette.pulseAlpha})`);
-
-            ctx.strokeStyle = grad;
-            ctx.lineWidth = 1.6;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.beginPath();
-            ctx.moveTo(tailX, tailY);
-            if (p.corner) {
-              ctx.lineTo(p.corner.x, p.corner.y);
-            }
-            ctx.lineTo(p.x, p.y);
-            ctx.stroke();
-
-            ctx.fillStyle = `rgba(${palette.pulseRgb}, ${palette.pulseAlpha})`;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
-            ctx.fill();
-          }
+        // Act 3 (0.53..0.80): Lid seals, patch cables draw, DB/WEB nodes & LEDs activate
+        const lidT = seg(p, 0.53, 0.68);
+        if (vesselLid) {
+          const lidY = -44 * (1 - lidT);
+          vesselLid.style.transform = `translateY(${lidY.toFixed(2)}px)`;
+          vesselLid.style.opacity = lidT.toFixed(3);
         }
+
+        const cableT = seg(p, 0.60, 0.76);
+        const cableDash = ((1 - cableT) * 100).toFixed(2);
+        const cableOpacity = cableT > 0.01 ? '1' : '0';
+        for (const cable of [cableLeft, cableRight]) {
+          if (!cable) continue;
+          cable.style.strokeDasharray = '100';
+          cable.style.strokeDashoffset = cableDash;
+          cable.style.opacity = cableOpacity;
+        }
+
+        const nodeT = seg(p, 0.68, 0.80);
+        const nodeScale = 0.88 + 0.12 * nodeT;
+        for (const node of [nodeDb, nodeWeb]) {
+          if (!node) continue;
+          node.style.transform = `scale(${nodeScale.toFixed(3)})`;
+          node.style.opacity = nodeT.toFixed(3);
+        }
+
+        const ledThresholds = [
+          [led1, seg(p, 0.58, 0.65)],
+          [led2, seg(p, 0.65, 0.72)],
+          [led3, seg(p, 0.72, 0.79)],
+        ];
+        for (const [led, t] of ledThresholds) {
+          if (!led) continue;
+          led.classList.toggle('is-on', t >= 0.5);
+          led.style.opacity = (0.28 + 0.72 * t).toFixed(3);
+        }
+
+        // Act 4 (0.78..1.00): Rising signal waves & READY status badge
+        const t4 = seg(p, 0.78, 1.0);
+        if (steamWaves) {
+          const steamY = 10 - 14 * t4;
+          steamWaves.style.transform = `translateY(${steamY.toFixed(2)}px)`;
+          steamWaves.style.opacity = (0.85 * t4).toFixed(3);
+        }
+
+        const pillT = seg(p, 0.82, 0.98);
+        if (stageReadyPill) {
+          const pillY = 6 * (1 - pillT);
+          const pillScale = 0.94 + 0.06 * pillT;
+          stageReadyPill.style.transform = `translateY(${pillY.toFixed(2)}px) scale(${pillScale.toFixed(3)})`;
+          stageReadyPill.style.opacity = pillT.toFixed(3);
+        }
+
+        if (stageMeterFill) {
+          stageMeterFill.style.transform = `scaleX(${p.toFixed(4)})`;
+        }
+
+        updateStepLabel(p);
       }
 
       function tick() {
         rafId = null;
-        if (document.hidden || isReducedMotion()) return;
-        drawFrame(true);
+        if (document.hidden) return;
+
+        const diff = targetP - currP;
+        if (forceNoMotion || isReducedMotion() || Math.abs(diff) <= 0.0004) {
+          currP = targetP;
+          renderStory(currP);
+          return;
+        }
+
+        currP += diff * 0.14;
+        renderStory(currP);
         rafId = window.requestAnimationFrame(tick);
       }
 
-      function start() {
-        if (isReducedMotion()) {
-          stop();
-          drawFrame(false);
+      function sync() {
+        const isActive = window.scrollY > 110;
+        scrollStage.classList.toggle('is-active', isActive);
+        targetP = computeTargetProgress();
+
+        if (forceNoMotion || isReducedMotion()) {
+          if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          currP = targetP;
+          renderStory(currP);
           return;
         }
-        if (document.hidden || rafId !== null) return;
-        drawFrame(true);
-        rafId = window.requestAnimationFrame(tick);
+
+        if (window.innerWidth < 1080) {
+          if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          return;
+        }
+
+        if (Math.abs(targetP - currP) <= 0.0004) {
+          currP = targetP;
+          renderStory(currP);
+          return;
+        }
+
+        if (rafId === null && !document.hidden) {
+          rafId = window.requestAnimationFrame(tick);
+        }
       }
 
       function stop() {
@@ -747,44 +656,16 @@
         }
       }
 
-      function redraw() {
-        drawFrame(!isReducedMotion());
+      function refreshLanguage() {
+        updateStepLabel(currP);
       }
 
-      window.addEventListener(
-        'pointermove',
-        (event) => {
-          if (!finePointerQuery.matches) return;
-          targetPointer.x = event.clientX;
-          targetPointer.y = event.clientY;
-          targetPointer.active = true;
-        },
-        { passive: true }
-      );
+      currP = computeTargetProgress();
+      targetP = currP;
+      scrollStage.classList.toggle('is-active', window.scrollY > 110);
+      renderStory(currP);
 
-      window.addEventListener('pointerleave', () => {
-        targetPointer.active = false;
-      });
-
-      window.addEventListener('blur', () => {
-        targetPointer.active = false;
-      });
-
-      window.addEventListener(
-        'resize',
-        () => {
-          resizeCanvas();
-          if (isReducedMotion()) {
-            drawFrame(false);
-          }
-        },
-        { passive: true }
-      );
-
-      resizeCanvas();
-      start();
-
-      return { start, stop, redraw };
+      return { sync, stop, refreshLanguage };
     }
 
     function setupPointerSpotlight() {
@@ -898,6 +779,9 @@
         () => {
           scheduleScrollUpdate();
           syncActiveFromScrollBounds();
+          if (scrollStoryController) {
+            scrollStoryController.sync();
+          }
         },
         { passive: true }
       );
@@ -991,15 +875,11 @@
         if (event.matches) {
           root.classList.remove('js-motion');
           revealAllPending();
-          if (blueprintController) {
-            blueprintController.stop();
-            blueprintController.redraw();
-          }
         } else {
           root.classList.add('js-motion');
-          if (blueprintController) {
-            blueprintController.start();
-          }
+        }
+        if (scrollStoryController) {
+          scrollStoryController.sync();
         }
       });
     }
@@ -1007,24 +887,33 @@
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         stopClockTimer();
-        if (blueprintController) {
-          blueprintController.stop();
+        if (scrollStoryController) {
+          scrollStoryController.stop();
         }
       } else {
         updateLiveClock();
         startClockTimer();
-        if (blueprintController) {
-          blueprintController.start();
+        if (scrollStoryController) {
+          scrollStoryController.sync();
         }
       }
     });
 
-    window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
+    window.addEventListener(
+      'resize',
+      () => {
+        scheduleScrollUpdate();
+        if (scrollStoryController) {
+          scrollStoryController.sync();
+        }
+      },
+      { passive: true }
+    );
 
     applyFilter(activeFilter);
     applyTheme(currentTheme);
     applyLanguage(currentLang);
-    blueprintController = setupBlueprintCanvas();
+    scrollStoryController = setupScrollStory();
     setupMotionReveals();
     setupPointerSpotlight();
     setupSectionObserver();

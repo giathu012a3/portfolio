@@ -12,13 +12,6 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-aurora ambient-aurora-1"></div>
-    <div class="ambient-aurora ambient-aurora-2"></div>
-    <div class="ambient-aurora ambient-aurora-3"></div>
-    <canvas id="ambient-grid-canvas"></canvas>
-  </div>
-
   <a class="skip-link" href="#main-content" data-en="Skip to main content" data-vi="Chuyển đến nội dung chính">Skip to main content</a>
 
   <header class="site-header">
@@ -521,6 +514,88 @@
         </div>
       </div>
     </section>
+
+    <aside class="scroll-stage" id="scroll-stage" aria-hidden="true">
+      <svg id="story-svg" viewBox="0 0 280 360" fill="none">
+        <defs>
+          <clipPath id="chamber-clip">
+            <rect x="68" y="210" width="144" height="64" rx="12"></rect>
+          </clipPath>
+        </defs>
+
+        <g id="stage-spout">
+          <rect x="122" y="22" width="36" height="10" rx="3"></rect>
+          <path d="M 132 32 L 148 32 L 144 54 L 136 54 Z"></path>
+        </g>
+
+        <path id="pour-stream" d="M 140 54 L 140 245" stroke-dasharray="8 6" stroke-linecap="round"></path>
+
+        <g id="steam-waves">
+          <path d="M 108 166 C 102 154, 114 144, 108 132" stroke-linecap="round"></path>
+          <path d="M 140 162 C 134 148, 146 138, 140 124" stroke-linecap="round"></path>
+          <path d="M 172 166 C 166 154, 178 144, 172 132" stroke-linecap="round"></path>
+        </g>
+
+        <g id="stage-ready-pill">
+          <rect x="180" y="14" width="84" height="24" rx="12"></rect>
+          <polyline points="191 26 195 30 202 22" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <text x="210" y="30" class="stage-pill-text mono-data">READY</text>
+        </g>
+
+        <g clip-path="url(#chamber-clip)">
+          <g id="liquid-group">
+            <rect class="liquid-fill" x="66" y="214" width="148" height="70"></rect>
+            <path id="liquid-wave" d="M 66 214 Q 84 209, 102 214 T 138 214 T 174 214 T 214 214"></path>
+            <g id="liquid-bubbles">
+              <circle cx="92" cy="256" r="2.2"></circle>
+              <circle cx="158" cy="246" r="1.8"></circle>
+              <circle cx="186" cy="262" r="2.4"></circle>
+            </g>
+          </g>
+
+          <g id="stage-cartridge">
+            <rect x="94" y="224" width="92" height="38" rx="8"></rect>
+            <path d="M 118 237 L 111 243 L 118 249" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M 129 235 L 123 251" stroke-linecap="round"></path>
+            <path d="M 134 237 L 141 243 L 134 249" stroke-linecap="round" stroke-linejoin="round"></path>
+            <line x1="148" y1="240" x2="172" y2="240" stroke-linecap="round"></line>
+            <line x1="148" y1="247" x2="165" y2="247" stroke-linecap="round"></line>
+          </g>
+        </g>
+
+        <g id="stage-vessel">
+          <rect class="vessel-outer" x="56" y="198" width="168" height="88" rx="18"></rect>
+          <rect class="vessel-inner" x="68" y="210" width="144" height="64" rx="12"></rect>
+          <circle id="led-1" cx="78" cy="204" r="2.2"></circle>
+          <circle id="led-2" cx="88" cy="204" r="2.2"></circle>
+          <circle id="led-3" cx="98" cy="204" r="2.2"></circle>
+        </g>
+
+        <g id="vessel-lid">
+          <rect x="120" y="176" width="40" height="6" rx="3"></rect>
+          <rect x="48" y="182" width="184" height="16" rx="6"></rect>
+        </g>
+
+        <path id="cable-left" pathLength="100" d="M 56 244 C 26 244, 26 312, 62 312" stroke-linecap="round"></path>
+        <g id="node-db">
+          <rect x="62" y="298" width="54" height="26" rx="7"></rect>
+          <text x="89" y="315" text-anchor="middle" class="stage-node-text mono-data">DB</text>
+        </g>
+
+        <path id="cable-right" pathLength="100" d="M 224 244 C 254 244, 254 312, 218 312" stroke-linecap="round"></path>
+        <g id="node-web">
+          <rect x="164" y="298" width="54" height="26" rx="7"></rect>
+          <text x="191" y="315" text-anchor="middle" class="stage-node-text mono-data">WEB</text>
+        </g>
+      </svg>
+
+      <div class="stage-hud">
+        <div class="stage-meter">
+          <div class="stage-meter-fill" id="stage-meter-fill"></div>
+        </div>
+        <div class="stage-step mono-data" id="stage-step-label">01 · DROP CORE MODULE</div>
+      </div>
+    </aside>
   </main>
 
   <footer class="site-footer">

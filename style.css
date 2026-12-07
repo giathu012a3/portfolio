@@ -17,19 +17,21 @@ html[data-theme="light"] {
   --ink: var(--text);
   --text-secondary: #454A54;
   --text-muted: #636770;
+  --ink-muted: var(--text-muted);
 
   --accent: #1D4ED8;
   --accent-hover: #1E40AF;
   --accent-ink: #FFFFFF;
   --spotlight-tint: rgba(29, 78, 216, 0.055);
-  --surface-card: color-mix(in srgb, var(--surface) 93%, transparent);
-
-  --aurora-1: rgba(29, 78, 216, 0.10);
-  --aurora-2: rgba(14, 116, 144, 0.085);
-  --aurora-3: rgba(99, 102, 241, 0.08);
 
   --status: #15803D;
   --status-tint: rgba(21, 128, 61, 0.08);
+
+  --stage-stroke: color-mix(in srgb, var(--ink) 74%, var(--border));
+  --stage-surface: var(--surface);
+  --stage-liquid: color-mix(in srgb, var(--accent) 22%, transparent);
+  --stage-accent: var(--accent);
+  --stage-ok: #15803D;
 
   --shadow-header: 0 4px 16px -4px rgba(20, 22, 25, 0.07);
   --shadow-hover: 0 8px 20px -6px rgba(20, 22, 25, 0.08), 0 2px 6px -2px rgba(20, 22, 25, 0.04);
@@ -43,7 +45,7 @@ html[data-theme="light"] {
   --dur-state: 220ms;
   --dur-reveal: 460ms;
 
-  --container-max: 1120px;
+  --container-max: 1180px;
   --radius-card: 12px;
   --radius-control: 8px;
 }
@@ -62,19 +64,21 @@ html[data-theme="dark"] {
   --ink: var(--text);
   --text-secondary: #A3A8B4;
   --text-muted: #8E95A4;
+  --ink-muted: var(--text-muted);
 
   --accent: #60A5FA;
   --accent-hover: #93C5FD;
   --accent-ink: #0B111A;
   --spotlight-tint: rgba(96, 165, 250, 0.06);
-  --surface-card: color-mix(in srgb, var(--surface) 93%, transparent);
-
-  --aurora-1: rgba(29, 78, 216, 0.13);
-  --aurora-2: rgba(14, 116, 144, 0.10);
-  --aurora-3: rgba(99, 102, 241, 0.10);
 
   --status: #4ADE80;
   --status-tint: rgba(74, 222, 128, 0.1);
+
+  --stage-stroke: color-mix(in srgb, var(--ink) 74%, var(--border));
+  --stage-surface: var(--surface);
+  --stage-liquid: color-mix(in srgb, var(--accent) 22%, transparent);
+  --stage-accent: var(--accent);
+  --stage-ok: #4ADE80;
 
   --shadow-header: 0 6px 20px -4px rgba(0, 0, 0, 0.45);
   --shadow-hover: 0 10px 24px -6px rgba(0, 0, 0, 0.42), 0 2px 6px -2px rgba(0, 0, 0, 0.25);
@@ -188,80 +192,6 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   2-Layer Ambient Architectural Blueprint & Aurora Background
-   -------------------------------------------------------------------------- */
-
-.ambient-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.ambient-aurora {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(75px);
-  will-change: transform;
-  animation: auroraDrift 22s ease-in-out infinite alternate;
-}
-
-.ambient-aurora-1 {
-  width: clamp(360px, 46vw, 680px);
-  height: clamp(360px, 46vw, 680px);
-  top: -12%;
-  left: -8%;
-  background: radial-gradient(circle, var(--aurora-1) 0%, transparent 70%);
-}
-
-.ambient-aurora-2 {
-  width: clamp(340px, 42vw, 620px);
-  height: clamp(340px, 42vw, 620px);
-  top: 22%;
-  right: -10%;
-  background: radial-gradient(circle, var(--aurora-2) 0%, transparent 70%);
-  animation-duration: 26s;
-  animation-delay: -7s;
-}
-
-.ambient-aurora-3 {
-  width: clamp(320px, 40vw, 580px);
-  height: clamp(320px, 40vw, 580px);
-  bottom: -14%;
-  left: 26%;
-  background: radial-gradient(circle, var(--aurora-3) 0%, transparent 70%);
-  animation-duration: 30s;
-  animation-delay: -13s;
-}
-
-@keyframes auroraDrift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(3%, -2%, 0) scale(1.05);
-  }
-  100% {
-    transform: translate3d(-2.5%, 3%, 0) scale(0.97);
-  }
-}
-
-#ambient-grid-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-main,
-.site-footer {
-  position: relative;
-  z-index: 1;
-}
-
-/* --------------------------------------------------------------------------
    View Transitions
    -------------------------------------------------------------------------- */
 
@@ -292,9 +222,7 @@ main,
 }
 
 .site-header.is-scrolled {
-  background-color: var(--header-bg-scrolled);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  background-color: var(--bg);
   box-shadow: var(--shadow-header);
 }
 
@@ -804,7 +732,7 @@ html.js-motion [data-reveal].is-visible {
    -------------------------------------------------------------------------- */
 
 .capabilities-ledger {
-  background-color: var(--surface-card);
+  background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   overflow: hidden;
@@ -816,7 +744,7 @@ html.js-motion [data-reveal].is-visible {
   grid-template-columns: minmax(210px, 28%) minmax(0, 1fr);
   gap: 0.65rem 2rem;
   padding: 1.25rem 1.5rem;
-  background-color: transparent;
+  background-color: var(--surface);
   align-items: baseline;
   transition: background-color var(--dur-state) var(--ease-out);
 }
@@ -861,7 +789,7 @@ html.js-motion [data-reveal].is-visible {
 }
 
 .experience-entry {
-  background-color: var(--surface-card);
+  background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -1029,7 +957,7 @@ html.js-motion [data-reveal].is-visible {
   grid-template-columns: minmax(175px, 22%) minmax(0, 1fr);
   gap: 0.85rem 2rem;
   padding: 1.5rem;
-  background-color: var(--surface-card);
+  background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   transition:
@@ -1159,7 +1087,7 @@ html.js-motion [data-reveal].is-visible {
 .edu-row,
 .cert-row {
   position: relative;
-  background-color: var(--surface-card);
+  background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   padding: 1.2rem 1.35rem;
@@ -1271,7 +1199,7 @@ html.js-motion [data-reveal].is-visible {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 2rem;
-  background-color: var(--surface-card);
+  background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -1489,6 +1417,237 @@ html.js-motion [data-reveal].is-visible {
 }
 
 /* --------------------------------------------------------------------------
+   Desktop Right-Lane Scroll-Scrubbed 4-Act Story Stage
+   -------------------------------------------------------------------------- */
+
+.scroll-stage {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .dossier-section .container > * {
+    max-width: calc(100% - 330px);
+  }
+
+  .scroll-stage {
+    display: block;
+    position: fixed;
+    right: max(24px, calc(50vw - 590px));
+    top: 53%;
+    transform: translateY(-50%);
+    width: 295px;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 280ms var(--ease-out);
+  }
+
+  .scroll-stage.is-active {
+    opacity: 1;
+  }
+
+  #story-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  #stage-spout rect,
+  #stage-spout path {
+    fill: var(--stage-surface);
+    stroke: var(--stage-stroke);
+    stroke-width: 1.75;
+  }
+
+  #pour-stream {
+    stroke: var(--stage-accent);
+    stroke-width: 2.5;
+    opacity: 0;
+  }
+
+  #steam-waves {
+    opacity: 0;
+  }
+
+  #steam-waves path {
+    stroke: var(--stage-accent);
+    stroke-width: 1.75;
+    fill: none;
+  }
+
+  #stage-ready-pill {
+    opacity: 0;
+  }
+
+  #stage-ready-pill rect {
+    fill: var(--stage-surface);
+    stroke: var(--stage-ok);
+    stroke-width: 1.5;
+  }
+
+  #stage-ready-pill polyline {
+    stroke: var(--stage-ok);
+    stroke-width: 2;
+    fill: none;
+  }
+
+  .stage-pill-text {
+    fill: var(--stage-ok);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  #liquid-group {
+    transform: translateY(68px);
+  }
+
+  .liquid-fill {
+    fill: var(--stage-liquid);
+    stroke: none;
+  }
+
+  #liquid-wave {
+    stroke: var(--stage-accent);
+    stroke-width: 2;
+    fill: none;
+  }
+
+  #liquid-bubbles circle {
+    fill: var(--stage-accent);
+    opacity: 0.65;
+  }
+
+  #stage-cartridge {
+    opacity: 0.2;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: translateY(-125px) rotate(-6deg);
+  }
+
+  #stage-cartridge rect {
+    fill: var(--stage-surface);
+    stroke: var(--stage-stroke);
+    stroke-width: 1.75;
+  }
+
+  #stage-cartridge path {
+    stroke: var(--stage-accent);
+    stroke-width: 1.85;
+    fill: none;
+  }
+
+  #stage-cartridge line {
+    stroke: var(--text-muted);
+    stroke-width: 1.6;
+  }
+
+  #stage-vessel .vessel-outer {
+    fill: none;
+    stroke: var(--stage-stroke);
+    stroke-width: 2;
+  }
+
+  #stage-vessel .vessel-inner {
+    fill: none;
+    stroke: var(--border-strong);
+    stroke-width: 1.25;
+  }
+
+  #led-1,
+  #led-2,
+  #led-3 {
+    fill: var(--border-strong);
+    transition: fill var(--dur-micro) var(--ease-out);
+  }
+
+  #led-1.is-lit {
+    fill: var(--stage-ok);
+  }
+
+  #led-2.is-lit,
+  #led-3.is-lit {
+    fill: var(--stage-accent);
+  }
+
+  #vessel-lid {
+    opacity: 0;
+    transform: translateY(-44px);
+  }
+
+  #vessel-lid rect {
+    fill: var(--stage-surface);
+    stroke: var(--stage-stroke);
+    stroke-width: 1.75;
+  }
+
+  #cable-left,
+  #cable-right {
+    stroke: var(--stage-accent);
+    stroke-width: 2;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    fill: none;
+  }
+
+  #node-db,
+  #node-web {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.92);
+  }
+
+  #node-db rect,
+  #node-web rect {
+    fill: var(--stage-surface);
+    stroke: var(--stage-stroke);
+    stroke-width: 1.6;
+  }
+
+  .stage-node-text {
+    fill: var(--ink);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .stage-hud {
+    margin-top: 10px;
+  }
+
+  .stage-meter {
+    height: 2px;
+    background-color: var(--border);
+    overflow: hidden;
+    border-radius: 2px;
+  }
+
+  .stage-meter-fill {
+    height: 100%;
+    width: 100%;
+    background-color: var(--accent);
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+
+  .stage-step {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    text-align: center;
+    margin-top: 8px;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (max-width: 1079px) {
+  .scroll-stage {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Responsive Breakpoints
    -------------------------------------------------------------------------- */
 
@@ -1661,10 +1820,6 @@ html.js-motion [data-reveal].is-visible {
   .btn:hover .icon-arrow-ext,
   .repo-btn:hover .icon-arrow-ext {
     transform: none;
-  }
-
-  .ambient-aurora {
-    animation: none;
   }
 
   .ledger-row::before {
