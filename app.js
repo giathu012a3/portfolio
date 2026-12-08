@@ -474,12 +474,13 @@
         return value.toFixed(3);
       }
 
+      const STAGE_MIN_WIDTH = 1024;
       let targetP = 0;
       let currP = 0;
       let rafId = null;
 
       function computeTargetProgress() {
-        if (!dossierTrack || window.innerWidth < 1080 || window.scrollY <= 60) return 0;
+        if (!dossierTrack || window.innerWidth < STAGE_MIN_WIDTH || window.scrollY <= 60) return 0;
         const trackTopDoc = dossierTrack.getBoundingClientRect().top + window.scrollY;
         const startScroll = Math.max(80, trackTopDoc - window.innerHeight * 0.45);
         const maxScroll = Math.max(
@@ -593,7 +594,7 @@
 
       function tick() {
         rafId = null;
-        if (document.hidden || !dossierTrack || window.innerWidth < 1080) return;
+        if (document.hidden || !dossierTrack || window.innerWidth < STAGE_MIN_WIDTH) return;
 
         const diff = targetP - currP;
         if (forceNoMotion || isReducedMotion() || Math.abs(diff) <= 0.0004) {
@@ -615,7 +616,7 @@
       }
 
       function sync() {
-        if (!dossierTrack || window.innerWidth < 1080) {
+        if (!dossierTrack || window.innerWidth < STAGE_MIN_WIDTH) {
           stop();
           return;
         }
@@ -838,7 +839,7 @@
         }
       });
 
-      const desktopMedia = window.matchMedia('(min-width: 641px)');
+      const desktopMedia = window.matchMedia('(min-width: 901px)');
       const handleMediaChange = (event) => {
         if (event.matches && navMenu.classList.contains('is-open')) {
           setMobileMenuOpen(false);
