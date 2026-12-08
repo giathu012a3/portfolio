@@ -429,6 +429,7 @@
       if (!scrollStage || !dossierTrack) return null;
 
       const stageSpout = document.getElementById('stage-spout');
+      const stageVessel = document.getElementById('stage-vessel');
       const stageCartridge = document.getElementById('stage-cartridge');
       const pourStream = document.getElementById('pour-stream');
       const liquidGroup = document.getElementById('liquid-group');
@@ -447,7 +448,7 @@
       const params = new URLSearchParams(window.location.search);
       const forceNoMotion = params.get('nomotion') === '1';
 
-      for (const el of [stageCartridge, nodeDb, nodeWeb, stageReadyPill]) {
+      for (const el of [stageVessel, stageCartridge, nodeDb, nodeWeb, stageReadyPill]) {
         if (el) {
           el.style.transformBox = 'fill-box';
           el.style.transformOrigin = 'center';
@@ -467,65 +468,84 @@
         return smoothstep((p - a) / (b - a));
       }
 
+      function fmtOpacity(value) {
+        if (value <= 0.001) return '0';
+        if (value >= 0.999) return '1';
+        return value.toFixed(3);
+      }
+
       let targetP = 0;
       let currP = 0;
       let rafId = null;
 
       function computeTargetProgress() {
-        if (!dossierTrack || window.innerWidth < 1080) return 0;
-        const rect = dossierTrack.getBoundingClientRect();
-        const start = window.innerHeight * 0.62;
-        const total = Math.max(1, rect.height - window.innerHeight * 0.70);
-        return clamp01((start - rect.top) / total);
+        if (!dossierTrack || window.innerWidth < 1080 || window.scrollY <= 60) return 0;
+        const trackTopDoc = dossierTrack.getBoundingClientRect().top + window.scrollY;
+        const startScroll = Math.max(80, trackTopDoc - window.innerHeight * 0.45);
+        const maxScroll = Math.max(
+          startScroll + 1,
+          document.documentElement.scrollHeight - window.innerHeight - 30
+        );
+        return clamp01((window.scrollY - startScroll) / (maxScroll - startScroll));
       }
 
       function renderStory(p) {
-        // Act 1 (0.00..0.28): Core module cartridge hovers above vessel & drops in
-        const t1 = seg(p, 0.00, 0.28);
-        if (stageCartridge) {
-          const cartY = -86 * (1 - t1);
-          const cartRot = -4 * (1 - t1);
-          stageCartridge.style.transform = `translateY(${cartY.toFixed(2)}px) rotate(${cartRot.toFixed(2)}deg)`;
-          stageCartridge.style.opacity = '1';
+        // Step 1 (0.02..0.16): Vessel materializes first
+        const vesselT = seg(p, 0.02, 0.16);
+        if (stageVessel) {
+          const vesselY = 22 * (1 - vesselT);
+          const vesselScale = 0.96 + 0.04 * vesselT;
+          stageVessel.style.opacity = fmtOpacity(vesselT);
+          stageVessel.style.transform = `translateY(${vesselY.toFixed(2)}px) scale(${vesselScale.toFixed(3)})`;
         }
 
-        // Act 2 (0.24..0.56): Spout enters, cobalt stream pours & liquid fills chamber
-        const spoutIn = seg(p, 0.24, 0.30);
-        const spoutOut = 1 - seg(p, 0.50, 0.57);
-        const act2Vis = clamp01(p < 0.30 ? spoutIn : p <= 0.50 ? 1 : spoutOut);
-        const act2Opacity = act2Vis <= 0.001 ? '0' : act2Vis >= 0.999 ? '1' : act2Vis.toFixed(3);
+        // Step 2 (0.13..0.32): Cartridge appears & drops into vessel
+        const cartFade = seg(p, 0.13, 0.19);
+        const cartDrop = seg(p, 0.13, 0.32);
+        if (stageCartridge) {
+          const cartY = -90 * (1 - cartDrop);
+          const cartRot = -5 * (1 - cartDrop);
+          stageCartridge.style.opacity = fmtOpacity(cartFade);
+          stageCartridge.style.transform = `translateY(${cartY.toFixed(2)}px) rotate(${cartRot.toFixed(2)}deg)`;
+        }
+
+        // Step 3 (0.30..0.58): Spout glides in, pours stream & fills liquid
+        const spoutIn = seg(p, 0.30, 0.36);
+        const spoutOut = 1 - seg(p, 0.53, 0.59);
+        const spoutVis = clamp01(p < 0.36 ? spoutIn : p <= 0.53 ? 1 : spoutOut);
+        const spoutOpacity = fmtOpacity(spoutVis);
 
         if (stageSpout) {
-          const spoutY = -10 * (1 - act2Vis);
+          const spoutY = -10 * (1 - spoutVis);
           stageSpout.style.transform = `translateY(${spoutY.toFixed(2)}px)`;
-          stageSpout.style.opacity = act2Opacity;
+          stageSpout.style.opacity = spoutOpacity;
         }
 
         if (pourStream) {
-          pourStream.style.opacity = act2Opacity;
+          pourStream.style.opacity = spoutOpacity;
           pourStream.style.strokeDashoffset = (-p * 180).toFixed(2);
         }
 
-        const t2 = seg(p, 0.24, 0.56);
+        const t3 = seg(p, 0.31, 0.57);
         if (liquidGroup) {
-          const liqY = 64 * (1 - t2);
+          const liqY = 64 * (1 - t3);
           liquidGroup.style.transform = `translateY(${liqY.toFixed(2)}px)`;
         }
         if (liquidBubbles) {
-          const bubbleY = 10 * (1 - t2) - 4 * t2;
+          const bubbleY = 10 * (1 - t3) - 4 * t3;
           liquidBubbles.style.transform = `translateY(${bubbleY.toFixed(2)}px)`;
-          liquidBubbles.style.opacity = t2.toFixed(3);
+          liquidBubbles.style.opacity = fmtOpacity(t3);
         }
 
-        // Act 3 (0.53..0.80): Lid seals, patch cables draw, DB/WEB nodes & LEDs activate
-        const lidT = seg(p, 0.53, 0.68);
+        // Step 4 (0.57..0.82): Lid seals, LEDs light, DB/WEB cables connect
+        const lidT = seg(p, 0.57, 0.70);
         if (vesselLid) {
           const lidY = -36 * (1 - lidT);
           vesselLid.style.transform = `translateY(${lidY.toFixed(2)}px)`;
-          vesselLid.style.opacity = lidT.toFixed(3);
+          vesselLid.style.opacity = fmtOpacity(lidT);
         }
 
-        const cableT = seg(p, 0.60, 0.76);
+        const cableT = seg(p, 0.64, 0.78);
         const cableDash = ((1 - cableT) * 100).toFixed(2);
         const cableOpacity = cableT > 0.01 ? '1' : '0';
         for (const cable of [cableLeft, cableRight]) {
@@ -535,18 +555,18 @@
           cable.style.opacity = cableOpacity;
         }
 
-        const nodeT = seg(p, 0.68, 0.80);
+        const nodeT = seg(p, 0.71, 0.82);
         const nodeScale = 0.88 + 0.12 * nodeT;
         for (const node of [nodeDb, nodeWeb]) {
           if (!node) continue;
           node.style.transform = `scale(${nodeScale.toFixed(3)})`;
-          node.style.opacity = nodeT.toFixed(3);
+          node.style.opacity = fmtOpacity(nodeT);
         }
 
         const ledThresholds = [
-          [led1, seg(p, 0.58, 0.65)],
-          [led2, seg(p, 0.65, 0.72)],
-          [led3, seg(p, 0.72, 0.79)],
+          [led1, seg(p, 0.62, 0.68)],
+          [led2, seg(p, 0.68, 0.74)],
+          [led3, seg(p, 0.74, 0.80)],
         ];
         for (const [led, t] of ledThresholds) {
           if (!led) continue;
@@ -554,20 +574,20 @@
           led.style.opacity = (0.28 + 0.72 * t).toFixed(3);
         }
 
-        // Act 4 (0.78..1.00): Rising signal waves & completion check badge
-        const t4 = seg(p, 0.78, 1.0);
+        // Step 5 (0.80..1.00): Signal waves & checkmark badge
+        const t5 = seg(p, 0.80, 1.0);
         if (steamWaves) {
-          const steamY = 10 - 14 * t4;
+          const steamY = 10 - 14 * t5;
           steamWaves.style.transform = `translateY(${steamY.toFixed(2)}px)`;
-          steamWaves.style.opacity = (0.85 * t4).toFixed(3);
+          steamWaves.style.opacity = fmtOpacity(0.85 * t5);
         }
 
-        const pillT = seg(p, 0.82, 0.98);
+        const pillT = seg(p, 0.84, 0.98);
         if (stageReadyPill) {
           const pillY = 6 * (1 - pillT);
           const pillScale = 0.94 + 0.06 * pillT;
           stageReadyPill.style.transform = `translateY(${pillY.toFixed(2)}px) scale(${pillScale.toFixed(3)})`;
-          stageReadyPill.style.opacity = pillT.toFixed(3);
+          stageReadyPill.style.opacity = fmtOpacity(pillT);
         }
       }
 

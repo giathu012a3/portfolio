@@ -881,15 +881,21 @@ html.js-motion [data-reveal].is-visible { opacity: 1; translate: 0 0; }
   #liquid-bubbles circle { fill: var(--stage-accent); opacity: 0.65; }
 
   #stage-cartridge {
-    opacity: 1;
+    opacity: 0;
     transform-box: fill-box;
     transform-origin: center;
-    transform: translateY(-86px) rotate(-4deg);
+    transform: translateY(-90px) rotate(-5deg);
   }
   #stage-cartridge rect { fill: var(--stage-surface); stroke: var(--stage-stroke); stroke-width: 1.75; }
   #stage-cartridge path { stroke: var(--stage-accent); stroke-width: 1.85; fill: none; }
   #stage-cartridge line { stroke: var(--text-muted); stroke-width: 1.6; }
 
+  #stage-vessel {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: translateY(22px) scale(0.96);
+  }
   #stage-vessel .vessel-outer { fill: none; stroke: var(--stage-stroke); stroke-width: 2; }
   #stage-vessel .vessel-inner { fill: none; stroke: var(--border-strong); stroke-width: 1.25; }
 
