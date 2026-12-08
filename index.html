@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
-  <svg hidden aria-hidden="true">
+  <svg class="svg-sprite" hidden aria-hidden="true" style="display:none">
     <symbol id="ico-github" viewBox="0 0 24 24">
       <path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
     </symbol>
@@ -524,80 +524,80 @@
       <div class="stage-rail" aria-hidden="true">
         <div class="container stage-rail-inner">
           <aside class="scroll-stage" id="scroll-stage">
-            <svg id="story-svg" viewBox="0 0 280 340" fill="none">
+            <svg id="story-svg" viewBox="0 0 260 270" fill="none">
               <defs>
                 <clipPath id="chamber-clip">
-                  <rect x="68" y="210" width="144" height="64" rx="12"></rect>
+                  <rect x="58" y="138" width="144" height="62" rx="11"></rect>
                 </clipPath>
               </defs>
 
               <g id="stage-spout">
-                <rect x="122" y="22" width="36" height="10" rx="3"></rect>
-                <path d="M 132 32 L 148 32 L 144 54 L 136 54 Z"></path>
+                <rect x="112" y="18" width="36" height="10" rx="3"></rect>
+                <path d="M 122 28 L 138 28 L 134 46 L 126 46 Z"></path>
               </g>
 
-              <path id="pour-stream" d="M 140 54 L 140 245" stroke-dasharray="8 6" stroke-linecap="round"></path>
+              <path id="pour-stream" d="M 130 46 L 130 176" stroke-dasharray="8 6" stroke-linecap="round"></path>
 
               <g id="steam-waves">
-                <path d="M 108 166 C 102 154, 114 144, 108 132" stroke-linecap="round"></path>
-                <path d="M 140 162 C 134 148, 146 138, 140 124" stroke-linecap="round"></path>
-                <path d="M 172 166 C 166 154, 178 144, 172 132" stroke-linecap="round"></path>
+                <path d="M 98 96 C 92 84, 104 74, 98 64" stroke-linecap="round"></path>
+                <path d="M 130 92 C 124 80, 136 70, 130 60" stroke-linecap="round"></path>
+                <path d="M 162 96 C 156 84, 168 74, 162 64" stroke-linecap="round"></path>
               </g>
 
               <g id="stage-ready-pill">
-                <circle cx="204" cy="28" r="12"></circle>
-                <polyline points="198.5 28 202.5 32 210 24" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <circle cx="130" cy="30" r="12"></circle>
+                <polyline points="124.5 30 128.5 34 136 26" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </g>
+
+              <g id="stage-cartridge">
+                <rect x="84" y="150" width="92" height="38" rx="8"></rect>
+                <path d="M 108 163 L 101 169 L 108 175" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M 119 161 L 113 177" stroke-linecap="round"></path>
+                <path d="M 124 163 L 131 169 L 124 175" stroke-linecap="round" stroke-linejoin="round"></path>
+                <line x1="138" y1="166" x2="162" y2="166" stroke-linecap="round"></line>
+                <line x1="138" y1="173" x2="155" y2="173" stroke-linecap="round"></line>
               </g>
 
               <g clip-path="url(#chamber-clip)">
                 <g id="liquid-group">
-                  <rect class="liquid-fill" x="66" y="214" width="148" height="70"></rect>
-                  <path id="liquid-wave" d="M 66 214 Q 84 209, 102 214 T 138 214 T 174 214 T 214 214"></path>
+                  <rect class="liquid-fill" x="56" y="142" width="148" height="66"></rect>
+                  <path id="liquid-wave" d="M 56 142 Q 74 137, 92 142 T 128 142 T 164 142 T 204 142"></path>
                   <g id="liquid-bubbles">
-                    <circle cx="92" cy="256" r="2.2"></circle>
-                    <circle cx="158" cy="246" r="1.8"></circle>
-                    <circle cx="186" cy="262" r="2.4"></circle>
+                    <circle cx="82" cy="184" r="2.2"></circle>
+                    <circle cx="148" cy="174" r="1.8"></circle>
+                    <circle cx="176" cy="190" r="2.4"></circle>
                   </g>
-                </g>
-
-                <g id="stage-cartridge">
-                  <rect x="94" y="224" width="92" height="38" rx="8"></rect>
-                  <path d="M 118 237 L 111 243 L 118 249" stroke-linecap="round" stroke-linejoin="round"></path>
-                  <path d="M 129 235 L 123 251" stroke-linecap="round"></path>
-                  <path d="M 134 237 L 141 243 L 134 249" stroke-linecap="round" stroke-linejoin="round"></path>
-                  <line x1="148" y1="240" x2="172" y2="240" stroke-linecap="round"></line>
-                  <line x1="148" y1="247" x2="165" y2="247" stroke-linecap="round"></line>
                 </g>
               </g>
 
               <g id="stage-vessel">
-                <rect class="vessel-outer" x="56" y="198" width="168" height="88" rx="18"></rect>
-                <rect class="vessel-inner" x="68" y="210" width="144" height="64" rx="12"></rect>
-                <circle id="led-1" cx="78" cy="204" r="2.2"></circle>
-                <circle id="led-2" cx="88" cy="204" r="2.2"></circle>
-                <circle id="led-3" cx="98" cy="204" r="2.2"></circle>
+                <rect class="vessel-outer" x="46" y="126" width="168" height="86" rx="17"></rect>
+                <rect class="vessel-inner" x="58" y="138" width="144" height="62" rx="11"></rect>
+                <circle id="led-1" cx="68" cy="132" r="2.2"></circle>
+                <circle id="led-2" cx="78" cy="132" r="2.2"></circle>
+                <circle id="led-3" cx="88" cy="132" r="2.2"></circle>
               </g>
 
               <g id="vessel-lid">
-                <rect x="120" y="176" width="40" height="6" rx="3"></rect>
-                <rect x="48" y="182" width="184" height="16" rx="6"></rect>
+                <rect x="110" y="104" width="40" height="6" rx="3"></rect>
+                <rect x="38" y="110" width="184" height="16" rx="6"></rect>
               </g>
 
-              <path id="cable-left" pathLength="100" d="M 56 244 C 26 244, 26 312, 62 312" stroke-linecap="round"></path>
+              <path id="cable-left" pathLength="100" d="M 46 170 C 18 170, 18 236, 52 236" stroke-linecap="round"></path>
               <g id="node-db">
-                <rect class="node-pill" x="62" y="298" width="54" height="28" rx="7"></rect>
-                <ellipse class="node-icon" cx="89" cy="306" rx="10" ry="3"></ellipse>
-                <path class="node-icon" d="M 79 306 v 12 c 0 1.7 4.5 3 10 3 s 10 -1.3 10 -3 v -12"></path>
-                <path class="node-icon" d="M 79 312 c 0 1.7 4.5 3 10 3 s 10 -1.3 10 -3"></path>
+                <rect class="node-pill" x="52" y="222" width="54" height="28" rx="7"></rect>
+                <ellipse class="node-icon" cx="79" cy="230" rx="10" ry="3"></ellipse>
+                <path class="node-icon" d="M 69 230 v 12 c 0 1.7 4.5 3 10 3 s 10 -1.3 10 -3 v -12"></path>
+                <path class="node-icon" d="M 69 236 c 0 1.7 4.5 3 10 3 s 10 -1.3 10 -3"></path>
               </g>
 
-              <path id="cable-right" pathLength="100" d="M 224 244 C 254 244, 254 312, 218 312" stroke-linecap="round"></path>
+              <path id="cable-right" pathLength="100" d="M 214 170 C 242 170, 242 236, 208 236" stroke-linecap="round"></path>
               <g id="node-web">
-                <rect class="node-pill" x="164" y="298" width="54" height="28" rx="7"></rect>
-                <rect class="node-icon" x="179" y="304" width="24" height="16" rx="2.5"></rect>
-                <line class="node-icon" x1="179" y1="309" x2="203" y2="309"></line>
-                <circle class="node-dot" cx="183" cy="306.5" r="0.9"></circle>
-                <circle class="node-dot" cx="186.5" cy="306.5" r="0.9"></circle>
+                <rect class="node-pill" x="154" y="222" width="54" height="28" rx="7"></rect>
+                <rect class="node-icon" x="169" y="228" width="24" height="16" rx="2.5"></rect>
+                <line class="node-icon" x1="169" y1="233" x2="193" y2="233"></line>
+                <circle class="node-dot" cx="173" cy="230.5" r="0.9"></circle>
+                <circle class="node-dot" cx="176.5" cy="230.5" r="0.9"></circle>
               </g>
             </svg>
           </aside>

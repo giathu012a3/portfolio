@@ -88,6 +88,8 @@ html[data-theme="dark"] {
   padding: 0;
 }
 
+[hidden], .svg-sprite { display: none !important; }
+
 html {
   font-size: 16px;
   scroll-behavior: smooth;
@@ -848,19 +850,21 @@ html.js-motion [data-reveal].is-visible { opacity: 1; translate: 0 0; }
 
   .stage-rail-inner {
     height: 100%;
-    padding-block: clamp(3rem, 5vw, 4.5rem);
+    padding-top: clamp(6rem, 8vw, 7.25rem);
+    padding-bottom: 3.5rem;
   }
 
   .scroll-stage {
     display: block;
     position: sticky;
-    top: calc(50vh - 170px);
-    width: 295px;
+    top: calc(50vh - 135px);
+    width: 275px;
     margin-left: auto;
   }
 
   #story-svg { width: 100%; height: auto; display: block; overflow: visible; }
 
+  #stage-spout { opacity: 0; transform: translateY(-10px); }
   #stage-spout rect,
   #stage-spout path { fill: var(--stage-surface); stroke: var(--stage-stroke); stroke-width: 1.75; }
   #pour-stream { stroke: var(--stage-accent); stroke-width: 2.5; opacity: 0; }
@@ -871,16 +875,16 @@ html.js-motion [data-reveal].is-visible { opacity: 1; translate: 0 0; }
   #stage-ready-pill circle { fill: var(--stage-surface); stroke: var(--stage-ok); stroke-width: 1.75; }
   #stage-ready-pill polyline { stroke: var(--stage-ok); stroke-width: 2; fill: none; }
 
-  #liquid-group { transform: translateY(68px); }
+  #liquid-group { transform: translateY(64px); }
   .liquid-fill { fill: var(--stage-liquid); stroke: none; }
   #liquid-wave { stroke: var(--stage-accent); stroke-width: 2; fill: none; }
   #liquid-bubbles circle { fill: var(--stage-accent); opacity: 0.65; }
 
   #stage-cartridge {
-    opacity: 0.2;
+    opacity: 1;
     transform-box: fill-box;
     transform-origin: center;
-    transform: translateY(-125px) rotate(-6deg);
+    transform: translateY(-86px) rotate(-4deg);
   }
   #stage-cartridge rect { fill: var(--stage-surface); stroke: var(--stage-stroke); stroke-width: 1.75; }
   #stage-cartridge path { stroke: var(--stage-accent); stroke-width: 1.85; fill: none; }
@@ -893,7 +897,7 @@ html.js-motion [data-reveal].is-visible { opacity: 1; translate: 0 0; }
   #led-1.is-lit { fill: var(--stage-ok); }
   #led-2.is-lit, #led-3.is-lit { fill: var(--stage-accent); }
 
-  #vessel-lid { opacity: 0; transform: translateY(-44px); }
+  #vessel-lid { opacity: 0; transform: translateY(-36px); }
   #vessel-lid rect { fill: var(--stage-surface); stroke: var(--stage-stroke); stroke-width: 1.75; }
 
   #cable-left, #cable-right {

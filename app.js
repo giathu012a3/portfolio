@@ -428,6 +428,7 @@
     function setupScrollStory() {
       if (!scrollStage || !dossierTrack) return null;
 
+      const stageSpout = document.getElementById('stage-spout');
       const stageCartridge = document.getElementById('stage-cartridge');
       const pourStream = document.getElementById('pour-stream');
       const liquidGroup = document.getElementById('liquid-group');
@@ -473,34 +474,41 @@
       function computeTargetProgress() {
         if (!dossierTrack || window.innerWidth < 1080) return 0;
         const rect = dossierTrack.getBoundingClientRect();
-        const start = window.innerHeight * 0.75;
-        const total = Math.max(1, rect.height - window.innerHeight * 0.65);
+        const start = window.innerHeight * 0.62;
+        const total = Math.max(1, rect.height - window.innerHeight * 0.70);
         return clamp01((start - rect.top) / total);
       }
 
       function renderStory(p) {
-        // Act 1 (0.02..0.28): Core module cartridge drops into the chamber
-        const t1 = seg(p, 0.02, 0.28);
+        // Act 1 (0.00..0.28): Core module cartridge hovers above vessel & drops in
+        const t1 = seg(p, 0.00, 0.28);
         if (stageCartridge) {
-          const cartY = -125 * (1 - t1);
-          const cartRot = -6 * (1 - t1);
-          const cartOpacity = 0.2 + 0.8 * t1;
+          const cartY = -86 * (1 - t1);
+          const cartRot = -4 * (1 - t1);
           stageCartridge.style.transform = `translateY(${cartY.toFixed(2)}px) rotate(${cartRot.toFixed(2)}deg)`;
-          stageCartridge.style.opacity = cartOpacity.toFixed(3);
+          stageCartridge.style.opacity = '1';
         }
 
-        // Act 2 (0.25..0.55): Cobalt data stream pours & fills liquid chamber
+        // Act 2 (0.24..0.56): Spout enters, cobalt stream pours & liquid fills chamber
+        const spoutIn = seg(p, 0.24, 0.30);
+        const spoutOut = 1 - seg(p, 0.50, 0.57);
+        const act2Vis = clamp01(p < 0.30 ? spoutIn : p <= 0.50 ? 1 : spoutOut);
+        const act2Opacity = act2Vis <= 0.001 ? '0' : act2Vis >= 0.999 ? '1' : act2Vis.toFixed(3);
+
+        if (stageSpout) {
+          const spoutY = -10 * (1 - act2Vis);
+          stageSpout.style.transform = `translateY(${spoutY.toFixed(2)}px)`;
+          stageSpout.style.opacity = act2Opacity;
+        }
+
         if (pourStream) {
-          const inT = seg(p, 0.25, 0.30);
-          const outT = 1 - seg(p, 0.50, 0.56);
-          const streamOpacity = p < 0.30 ? inT : p <= 0.50 ? 1 : outT;
-          pourStream.style.opacity = clamp01(streamOpacity).toFixed(3);
+          pourStream.style.opacity = act2Opacity;
           pourStream.style.strokeDashoffset = (-p * 180).toFixed(2);
         }
 
-        const t2 = seg(p, 0.25, 0.55);
+        const t2 = seg(p, 0.24, 0.56);
         if (liquidGroup) {
-          const liqY = 68 * (1 - t2);
+          const liqY = 64 * (1 - t2);
           liquidGroup.style.transform = `translateY(${liqY.toFixed(2)}px)`;
         }
         if (liquidBubbles) {
@@ -512,7 +520,7 @@
         // Act 3 (0.53..0.80): Lid seals, patch cables draw, DB/WEB nodes & LEDs activate
         const lidT = seg(p, 0.53, 0.68);
         if (vesselLid) {
-          const lidY = -44 * (1 - lidT);
+          const lidY = -36 * (1 - lidT);
           vesselLid.style.transform = `translateY(${lidY.toFixed(2)}px)`;
           vesselLid.style.opacity = lidT.toFixed(3);
         }
