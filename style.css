@@ -499,9 +499,94 @@ html.js-motion [data-reveal].is-visible { opacity: 1; translate: 0 0; }
   letter-spacing: 0.04em;
 }
 
-/* Dossier Track & Sections */
+/* Dossier Track, Scroll Stage & Sections */
 .dossier-track { position: relative; }
-.stage-rail { display: none; }
+.dossier-sections { position: relative; z-index: 2; }
+
+.stage-rail {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stage-rail-inner {
+  height: 100%;
+  padding-top: clamp(4.5rem, 7vw, 7.25rem);
+  padding-bottom: 3.5rem;
+}
+
+.scroll-stage {
+  display: block;
+  position: sticky;
+  top: calc(50vh - 140px);
+  width: clamp(245px, 68vw, 330px);
+  margin-inline: auto;
+}
+
+#story-svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+#stage-spout { opacity: 0; transform: translateY(-10px); }
+#stage-spout rect,
+#stage-spout path { fill: var(--stage-surface); stroke: var(--stage-stroke); stroke-width: 1.75; }
+#pour-stream { stroke: var(--stage-accent); stroke-width: 2.5; opacity: 0; }
+#steam-waves { opacity: 0; }
+#steam-waves path { stroke: var(--stage-accent); stroke-width: 1.75; fill: none; }
+
+#stage-ready-pill { opacity: 0; }
+#stage-ready-pill circle { fill: var(--stage-surface); stroke: var(--stage-ok); stroke-width: 1.75; }
+#stage-ready-pill polyline { stroke: var(--stage-ok); stroke-width: 2; fill: none; }
+
+#liquid-group { transform: translateY(64px); }
+.liquid-fill { fill: var(--stage-liquid); stroke: none; }
+#liquid-wave { stroke: var(--stage-accent); stroke-width: 2; fill: none; }
+#liquid-bubbles circle { fill: var(--stage-accent); opacity: 0.65; }
+
+#stage-cartridge {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateY(-90px) rotate(-5deg);
+}
+#stage-cartridge rect { fill: var(--stage-surface); stroke: var(--stage-stroke); stroke-width: 1.75; }
+#stage-cartridge path { stroke: var(--stage-accent); stroke-width: 1.85; fill: none; }
+#stage-cartridge line { stroke: var(--text-muted); stroke-width: 1.6; }
+
+#stage-vessel {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateY(22px) scale(0.96);
+}
+#stage-vessel .vessel-outer { fill: none; stroke: var(--stage-stroke); stroke-width: 2; }
+#stage-vessel .vessel-inner { fill: none; stroke: var(--border-strong); stroke-width: 1.25; }
+
+#led-1, #led-2, #led-3 { fill: var(--border-strong); transition: fill var(--dur-micro) var(--ease-out); }
+#led-1.is-lit { fill: var(--stage-ok); }
+#led-2.is-lit, #led-3.is-lit { fill: var(--stage-accent); }
+
+#vessel-lid { opacity: 0; transform: translateY(-36px); }
+#vessel-lid rect { fill: var(--stage-surface); stroke: var(--stage-stroke); stroke-width: 1.75; }
+
+#cable-left, #cable-right {
+  stroke: var(--stage-accent);
+  stroke-width: 2;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  fill: none;
+}
+
+#node-db, #node-web {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.92);
+}
+#node-db .node-pill,
+#node-web .node-pill { fill: var(--stage-surface); stroke: var(--stage-stroke); stroke-width: 1.6; }
+.node-icon { fill: none; stroke: var(--stage-stroke); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.node-dot { fill: var(--stage-accent); stroke: none; }
 
 .dossier-section {
   background: transparent;
@@ -842,91 +927,14 @@ html.js-motion [data-reveal].is-visible { opacity: 1; translate: 0 0; }
 /* Desktop & iPad Landscape Sticky Stage Rail (Wordless 4-Act Scroll Story, Zero Hero Overlap) */
 @media (min-width: 1024px) {
   .dossier-section .container > * { max-width: calc(100% - 245px); }
-
-  .stage-rail {
-    display: block;
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .stage-rail-inner {
-    height: 100%;
-    padding-top: clamp(6rem, 8vw, 7.25rem);
-    padding-bottom: 3.5rem;
-  }
-
+  .stage-rail { z-index: 1; }
+  .stage-rail-inner { padding-top: clamp(6rem, 8vw, 7.25rem); }
   .scroll-stage {
-    display: block;
-    position: sticky;
     top: calc(50vh - 110px);
     width: 215px;
     margin-left: auto;
+    margin-right: 0;
   }
-
-  #story-svg { width: 100%; height: auto; display: block; overflow: visible; }
-
-  #stage-spout { opacity: 0; transform: translateY(-10px); }
-  #stage-spout rect,
-  #stage-spout path { fill: var(--stage-surface); stroke: var(--stage-stroke); stroke-width: 1.75; }
-  #pour-stream { stroke: var(--stage-accent); stroke-width: 2.5; opacity: 0; }
-  #steam-waves { opacity: 0; }
-  #steam-waves path { stroke: var(--stage-accent); stroke-width: 1.75; fill: none; }
-
-  #stage-ready-pill { opacity: 0; }
-  #stage-ready-pill circle { fill: var(--stage-surface); stroke: var(--stage-ok); stroke-width: 1.75; }
-  #stage-ready-pill polyline { stroke: var(--stage-ok); stroke-width: 2; fill: none; }
-
-  #liquid-group { transform: translateY(64px); }
-  .liquid-fill { fill: var(--stage-liquid); stroke: none; }
-  #liquid-wave { stroke: var(--stage-accent); stroke-width: 2; fill: none; }
-  #liquid-bubbles circle { fill: var(--stage-accent); opacity: 0.65; }
-
-  #stage-cartridge {
-    opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center;
-    transform: translateY(-90px) rotate(-5deg);
-  }
-  #stage-cartridge rect { fill: var(--stage-surface); stroke: var(--stage-stroke); stroke-width: 1.75; }
-  #stage-cartridge path { stroke: var(--stage-accent); stroke-width: 1.85; fill: none; }
-  #stage-cartridge line { stroke: var(--text-muted); stroke-width: 1.6; }
-
-  #stage-vessel {
-    opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center;
-    transform: translateY(22px) scale(0.96);
-  }
-  #stage-vessel .vessel-outer { fill: none; stroke: var(--stage-stroke); stroke-width: 2; }
-  #stage-vessel .vessel-inner { fill: none; stroke: var(--border-strong); stroke-width: 1.25; }
-
-  #led-1, #led-2, #led-3 { fill: var(--border-strong); transition: fill var(--dur-micro) var(--ease-out); }
-  #led-1.is-lit { fill: var(--stage-ok); }
-  #led-2.is-lit, #led-3.is-lit { fill: var(--stage-accent); }
-
-  #vessel-lid { opacity: 0; transform: translateY(-36px); }
-  #vessel-lid rect { fill: var(--stage-surface); stroke: var(--stage-stroke); stroke-width: 1.75; }
-
-  #cable-left, #cable-right {
-    stroke: var(--stage-accent);
-    stroke-width: 2;
-    stroke-dasharray: 100;
-    stroke-dashoffset: 100;
-    fill: none;
-  }
-
-  #node-db, #node-web {
-    opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center;
-    transform: scale(0.92);
-  }
-  #node-db .node-pill,
-  #node-web .node-pill { fill: var(--stage-surface); stroke: var(--stage-stroke); stroke-width: 1.6; }
-  .node-icon { fill: none; stroke: var(--stage-stroke); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-  .node-dot { fill: var(--stage-accent); stroke: none; }
 }
 
 @media (min-width: 1200px) {
@@ -942,6 +950,16 @@ html.js-motion [data-reveal].is-visible { opacity: 1; translate: 0 0; }
 }
 
 @media (max-width: 1023px) {
+  #story-svg { opacity: 0.42; }
+  .capabilities-ledger { background-color: transparent; }
+  .ledger-row,
+  .experience-entry,
+  .project-row,
+  .edu-row,
+  .cert-row,
+  .contact-panel {
+    background-color: color-mix(in srgb, var(--surface) 72%, transparent);
+  }
   .hero-section { padding-block: 1.5rem 2rem; }
   .hero-grid { grid-template-columns: minmax(0, 1.5fr) minmax(200px, 230px); gap: 1.75rem; align-items: start; }
   .hero-aside { max-width: none; }
