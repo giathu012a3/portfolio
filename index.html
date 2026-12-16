@@ -3,23 +3,173 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Technical portfolio of Nguyen Gia Thu — Software &amp; Web Developer (PHP/Laravel, Yii2, Java, HTML/CSS, MySQL) and IT Systems &amp; Technical Support.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Portfolio of Nguyen Gia Thu — Web Developer (PHP Laravel, Yii2, Java, Tailwind CSS, MySQL) and IT Support.">
   <meta name="author" content="Nguyen Gia Thu">
-  <title data-en="Nguyen Gia Thu — Software &amp; Web Developer · IT Systems" data-vi="Nguyễn Gia Thụ — Lập trình viên Web &amp; Phần mềm · Hệ thống IT">Nguyen Gia Thu — Software &amp; Web Developer · IT Systems</title>
+  <title data-en="Nguyen Gia Thu | Web Developer &amp; IT Support" data-vi="Nguyễn Gia Thụ | Lập trình Web &amp; IT Support">Nguyen Gia Thu | Web Developer &amp; IT Support</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlTheme = params.get('theme');
+        const savedTheme = localStorage.getItem('portfolio-theme');
+        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        const theme = ['light', 'dark'].includes(urlTheme)
+          ? urlTheme
+          : (['light', 'dark'].includes(savedTheme) ? savedTheme : systemTheme);
+        document.documentElement.dataset.theme = theme;
+
+        const urlLang = params.get('lang');
+        const savedLang = localStorage.getItem('portfolio-lang');
+        const lang = ['en', 'vi'].includes(urlLang)
+          ? urlLang
+          : (['en', 'vi'].includes(savedLang) ? savedLang : 'en');
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang;
+      } catch {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
-  <svg class="svg-sprite" hidden aria-hidden="true" style="display:none">
+  <svg class="svg-sprite" hidden aria-hidden="true">
     <symbol id="ico-github" viewBox="0 0 24 24">
       <path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
     </symbol>
     <symbol id="ico-arrow-ext" viewBox="0 0 24 24">
-      <path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/>
     </symbol>
   </svg>
+
+  <!-- Fixed Full-Viewport 5-Act Cup-Noodles Scrollytelling Backdrop -->
+  <div class="brew-backdrop" id="brew-backdrop" aria-hidden="true">
+    <div class="brew-aura"></div>
+    <svg id="brew-svg" viewBox="0 0 600 540" fill="none">
+      <defs>
+        <clipPath id="bowl-chamber-clip">
+          <path d="M 186 248 L 414 248 L 392 384 Q 387 404 366 404 L 234 404 Q 213 404 208 384 Z"/>
+        </clipPath>
+      </defs>
+
+      <!-- Act 3: Kettle Pour Spout -->
+      <g id="brew-kettle">
+        <path class="vessel-fill" d="M 332 20 L 398 20 Q 422 20 424 44 L 428 74 L 318 74 L 304 92 L 292 84 L 312 52 Q 320 34 332 20 Z"/>
+        <rect class="vessel-detail" x="342" y="34" width="52" height="8" rx="4"/>
+      </g>
+
+      <!-- Act 3: Animated Pouring Broth Stream & Splash -->
+      <g id="brew-stream">
+        <line id="stream-core" x1="300" y1="90" x2="300" y2="365" stroke-linecap="round"/>
+        <line id="stream-flow" x1="300" y1="90" x2="300" y2="365" stroke-dasharray="14 10" stroke-linecap="round"/>
+        <g id="brew-splash">
+          <circle cx="282" cy="348" r="3"/>
+          <circle cx="318" cy="342" r="2.5"/>
+          <circle cx="290" cy="332" r="2"/>
+        </g>
+      </g>
+
+      <!-- Act 4-5: Rising Steam Ribbons -->
+      <g id="brew-steam">
+        <path class="steam-line" d="M 228 210 C 216 184, 240 164, 228 138 C 218 118, 232 102, 224 88" stroke-linecap="round"/>
+        <path class="steam-line" d="M 276 204 C 264 176, 288 156, 276 128 C 266 108, 280 90, 272 74" stroke-linecap="round"/>
+        <path class="steam-line" d="M 324 204 C 336 176, 312 156, 324 128 C 334 108, 320 90, 328 74" stroke-linecap="round"/>
+        <path class="steam-line" d="M 372 210 C 384 184, 360 164, 372 138 C 382 118, 368 102, 376 88" stroke-linecap="round"/>
+      </g>
+
+      <!-- Act 5: Served / Ready Emblem -->
+      <g id="brew-ready-badge">
+        <circle class="badge-ring" cx="300" cy="146" r="24"/>
+        <polyline class="badge-check" points="289 146 297 154 313 137" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Clipped Inside Bowl Chamber: Broth + Noodles + Tech Toppings -->
+      <g clip-path="url(#bowl-chamber-clip)">
+        <!-- Rising Dual-Wave Broth -->
+        <g id="brew-broth">
+          <path id="broth-wave-back" class="broth-back" d="M 140 264 Q 178 254, 216 264 T 292 264 T 368 264 T 444 264 T 520 264 L 520 440 L 140 440 Z"/>
+          <path id="broth-wave-front" class="broth-front" d="M 140 270 Q 178 260, 216 270 T 292 270 T 368 270 T 444 270 T 520 270 L 520 440 L 140 440 Z"/>
+          <path id="broth-crest" d="M 140 270 Q 178 260, 216 270 T 292 270 T 368 270 T 444 270 T 520 270"/>
+          <g id="broth-bubbles">
+            <circle cx="235" cy="368" r="3.5"/>
+            <circle cx="268" cy="336" r="2.5"/>
+            <circle cx="304" cy="378" r="4"/>
+            <circle cx="338" cy="342" r="3"/>
+            <circle cx="366" cy="362" r="2.5"/>
+            <circle cx="288" cy="312" r="2"/>
+          </g>
+        </g>
+
+        <!-- Act 2: Wavy Noodle Block Dropping into Bowl -->
+        <g id="brew-noodles">
+          <rect class="noodle-block-bg" x="218" y="302" width="164" height="72" rx="18"/>
+          <path class="noodle-strand" d="M 226 318 Q 242 308, 258 318 T 290 318 T 322 318 T 354 318 T 376 318"/>
+          <path class="noodle-strand" d="M 224 333 Q 240 323, 256 333 T 288 333 T 320 333 T 352 333 T 376 333"/>
+          <path class="noodle-strand" d="M 224 348 Q 240 338, 256 348 T 288 348 T 320 348 T 352 348 T 376 348"/>
+          <path class="noodle-strand" d="M 228 363 Q 244 353, 260 363 T 292 363 T 324 363 T 356 363 T 374 363"/>
+        </g>
+
+        <!-- Act 2: Staggered Tech Toppings Dropping on Noodles -->
+        <g id="brew-toppings">
+          <g id="top-code">
+            <rect class="topping-chip" x="226" y="274" width="44" height="28" rx="8"/>
+            <path class="topping-ink" d="M 242 284 L 236 288 L 242 292 M 254 284 L 260 288 L 254 292 M 250 282 L 246 294" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g id="top-db">
+            <rect class="topping-chip" x="280" y="266" width="40" height="32" rx="8"/>
+            <ellipse class="topping-ink" cx="300" cy="276" rx="10" ry="3.5"/>
+            <path class="topping-ink" d="M 290 276 v 12 c 0 2 4.5 3.5 10 3.5 s 10 -1.5 10 -3.5 v -12"/>
+          </g>
+          <g id="top-ai">
+            <rect class="topping-chip" x="330" y="276" width="42" height="26" rx="8"/>
+            <path class="topping-ink" d="M 351 281 L 353.5 287 L 359.5 289.5 L 353.5 292 L 351 298 L 348.5 292 L 342.5 289.5 L 348.5 287 Z" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- Bowl Frame, Chamber & Base -->
+      <g id="brew-bowl">
+        <path class="vessel-shell" d="M 162 238 L 438 238 L 412 396 Q 405 424 374 424 L 226 424 Q 195 424 188 396 Z"/>
+        <path class="vessel-window" d="M 186 248 L 414 248 L 392 384 Q 387 404 366 404 L 234 404 Q 213 404 208 384 Z"/>
+        <path class="vessel-base" d="M 240 424 L 360 424 L 372 444 L 228 444 Z"/>
+        <line class="vessel-rim" x1="154" y1="238" x2="446" y2="238" stroke-linecap="round"/>
+        <circle id="brew-led-1" cx="204" cy="266" r="4"/>
+        <circle id="brew-led-2" cx="220" cy="266" r="4"/>
+        <circle id="brew-led-3" cx="236" cy="266" r="4"/>
+      </g>
+
+      <!-- Act 1 Open / Act 4 Seal: Domed Lid -->
+      <g id="brew-lid">
+        <rect class="lid-handle" x="266" y="200" width="68" height="14" rx="7"/>
+        <rect class="lid-body" x="150" y="214" width="300" height="24" rx="10"/>
+        <line id="brew-seal-ring" x1="164" y1="238" x2="436" y2="238" stroke-linecap="round"/>
+      </g>
+
+      <!-- Act 5: Output Conduits & Production Nodes -->
+      <g id="brew-circuits">
+        <path id="circuit-l" pathLength="100" d="M 188 358 C 122 358, 118 456, 168 456" stroke-linecap="round"/>
+        <g id="node-backend">
+          <rect class="node-card" x="74" y="428" width="94" height="54" rx="12"/>
+          <ellipse class="node-stroke" cx="121" cy="445" rx="14" ry="4.5"/>
+          <path class="node-stroke" d="M 107 445 v 18 c 0 2.5 6.3 4.5 14 4.5 s 14 -2 14 -4.5 v -18"/>
+          <path class="node-stroke" d="M 107 454 c 0 2.5 6.3 4.5 14 4.5 s 14 -2 14 -4.5"/>
+        </g>
+
+        <path id="circuit-r" pathLength="100" d="M 412 358 C 478 358, 482 456, 432 456" stroke-linecap="round"/>
+        <g id="node-ship">
+          <rect class="node-card" x="432" y="428" width="94" height="54" rx="12"/>
+          <rect class="node-stroke" x="459" y="440" width="40" height="28" rx="5"/>
+          <line class="node-stroke" x1="459" y1="449" x2="499" y2="449"/>
+          <circle class="node-dot" cx="466" cy="444.5" r="1.5"/>
+          <circle class="node-dot" cx="472" cy="444.5" r="1.5"/>
+          <path class="node-accent" d="M 472 459 L 477 463 L 486 454" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </svg>
+  </div>
 
   <a class="skip-link" href="#main-content" data-en="Skip to main content" data-vi="Chuyển đến nội dung chính">Skip to main content</a>
 
@@ -31,12 +181,12 @@
         <span class="brand-name" data-en="Nguyen Gia Thu" data-vi="Nguyễn Gia Thụ">Nguyen Gia Thu</span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary navigation">
+      <nav class="site-nav" aria-label="Primary">
         <ul class="nav-menu" id="nav-menu">
-          <li><a href="#overview" class="nav-link is-active" data-en="Overview" data-vi="Tổng quan">Overview</a></li>
-          <li><a href="#capabilities" class="nav-link" data-en="Capabilities" data-vi="Năng lực">Capabilities</a></li>
+          <li><a href="#overview" class="nav-link is-active" aria-current="page" data-en="Overview" data-vi="Tổng quan">Overview</a></li>
           <li><a href="#experience" class="nav-link" data-en="Experience" data-vi="Kinh nghiệm">Experience</a></li>
           <li><a href="#projects" class="nav-link" data-en="Projects" data-vi="Dự án">Projects</a></li>
+          <li><a href="#capabilities" class="nav-link" data-en="Skills" data-vi="Kỹ năng">Skills</a></li>
           <li><a href="#education" class="nav-link" data-en="Education" data-vi="Học vấn">Education</a></li>
           <li><a href="#contact" class="nav-link" data-en="Contact" data-vi="Liên hệ">Contact</a></li>
         </ul>
@@ -50,85 +200,69 @@
         </button>
 
         <button type="button" id="theme-toggle" class="control-btn theme-toggle" aria-label="Toggle light and dark theme" aria-pressed="false">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2"></path>
-            <path d="M12 20v2"></path>
-            <path d="m4.93 4.93 1.41 1.41"></path>
-            <path d="m17.66 17.66 1.41 1.41"></path>
-            <path d="M2 12h2"></path>
-            <path d="M20 12h2"></path>
-            <path d="m6.34 17.66-1.41 1.41"></path>
-            <path d="m19.07 4.93-1.41 1.41"></path>
+            <path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.66 5.66-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
         </button>
 
         <button type="button" id="mobile-toggle" class="control-btn mobile-toggle" aria-controls="nav-menu" aria-expanded="false" aria-label="Toggle navigation menu">
-          <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 7h16"></path>
-            <path d="M4 12h16"></path>
-            <path d="M4 17h16"></path>
+          <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
           </svg>
-          <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18"></path>
-            <path d="m6 6 12 12"></path>
+          <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section id="overview" class="hero-section">
       <div class="container hero-grid">
-        <div class="hero-main">
-          <h1 class="hero-name" data-hero-step="1" data-en="Nguyen Gia Thu" data-vi="Nguyễn Gia Thụ">Nguyen Gia Thu</h1>
-          <p class="hero-role" data-hero-step="2" data-en="Software &amp; Web Developer · IT Systems &amp; Technical Support" data-vi="Lập trình viên Web &amp; Phần mềm · Kỹ thuật Hệ thống &amp; IT Support">Software &amp; Web Developer · IT Systems &amp; Technical Support</p>
-          <p class="hero-summary" data-hero-step="3" data-en="IT Associate Degree graduate pursuing a Bachelor of Information Technology at HCMUTE (flexible schedule), with 4 months of company software internship experience. Builds clean, maintainable web applications with PHP (Laravel, Yii2), Java, HTML/CSS, and MySQL—paired with practical capabilities in Windows/network troubleshooting, remote administration, and AI-integrated workflows." data-vi="Tốt nghiệp Cao đẳng CNTT và đang theo học liên thông Cử nhân CNTT tại HCMUTE (lịch học linh hoạt), cùng 4 tháng thực tập thực tế tại doanh nghiệp phần mềm. Phát triển ứng dụng web chuẩn mực với PHP (Laravel, Yii2), Java, HTML/CSS và MySQL — kết hợp năng lực thực hành vững về mạng nội bộ, xử lý sự cố Windows/thiết bị ngoại vi, hỗ trợ từ xa và tích hợp AI.">IT Associate Degree graduate pursuing a Bachelor of Information Technology at HCMUTE (flexible schedule), with 4 months of company software internship experience. Builds clean, maintainable web applications with PHP (Laravel, Yii2), Java, HTML/CSS, and MySQL—paired with practical capabilities in Windows/network troubleshooting, remote administration, and AI-integrated workflows.</p>
+        <div class="hero-main glass-panel" data-spotlight>
+          <h1 class="hero-name" data-en="Nguyen Gia Thu" data-vi="Nguyễn Gia Thụ">Nguyen Gia Thu</h1>
+          <p class="hero-role" data-en="Web Developer &amp; IT Support" data-vi="Lập trình viên Web &amp; IT Support">Web Developer &amp; IT Support</p>
+          <p class="hero-summary" data-en="IT graduate studying part-time for a B.S. at HCMUTE, with 4 months of PHP backend internship experience. I build web apps with Laravel, Yii2, Java, Tailwind CSS, and MySQL, and handle hands-on Windows, office LAN, and helpdesk troubleshooting." data-vi="Tốt nghiệp Cao đẳng CNTT, hiện học liên thông Đại học tại HCMUTE với lịch học linh hoạt và có 4 tháng thực tập PHP tại doanh nghiệp. Tôi làm web bằng Laravel, Yii2, Java, Tailwind CSS, MySQL và quen xử lý trực tiếp sự cố Windows, mạng văn phòng.">IT graduate studying part-time for a B.S. at HCMUTE, with 4 months of PHP backend internship experience. I build web apps with Laravel, Yii2, Java, Tailwind CSS, and MySQL, and handle hands-on Windows, office LAN, and helpdesk troubleshooting.</p>
 
-          <div class="hero-actions" data-hero-step="4">
+          <div class="hero-actions">
             <a class="btn btn-primary" href="#projects">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-              </svg>
-              <span data-en="Explore Projects" data-vi="Xem Dự Án">Explore Projects</span>
+              <span data-en="View projects" data-vi="Xem dự án">View projects</span>
             </a>
 
             <button type="button" class="btn btn-secondary" id="copy-email-btn" data-copy="nguyengiathu24052004@gmail.com">
-              <svg class="icon-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="icon-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="2"></rect>
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
               </svg>
-              <svg class="icon-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="icon-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
-              <span data-en="Copy Email" data-vi="Sao chép Email">Copy Email</span>
+              <span data-en="Copy email" data-vi="Chép email">Copy email</span>
             </button>
 
             <a class="btn btn-ghost" href="https://github.com/giathu012a3" target="_blank" rel="noopener noreferrer">
-              <span data-en="GitHub" data-vi="GitHub">GitHub</span>
+              <span>GitHub</span>
               <svg class="icon-arrow-ext" width="15" height="15" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
             </a>
           </div>
 
-          <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" data-en-copied="Copied: nguyengiathu24052004@gmail.com" data-vi-copied="Đã sao chép: nguyengiathu24052004@gmail.com" data-en-error="Copy unavailable — nguyengiathu24052004@gmail.com" data-vi-error="Không thể sao chép — nguyengiathu24052004@gmail.com"></div>
+          <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" data-en-copied="Copied nguyengiathu24052004@gmail.com" data-vi-copied="Đã chép nguyengiathu24052004@gmail.com" data-en-error="Couldn't copy — nguyengiathu24052004@gmail.com" data-vi-error="Không chép được: nguyengiathu24052004@gmail.com"></div>
 
-          <dl class="spec-strip" data-hero-step="5">
+          <dl class="spec-strip">
             <div class="spec-item">
-              <dt data-en="Location" data-vi="Địa điểm">Location</dt>
-              <dd data-en="Go Vap, Ho Chi Minh City" data-vi="Gò Vấp, TP. Hồ Chí Minh">Go Vap, Ho Chi Minh City</dd>
+              <dt data-en="Location" data-vi="Khu vực">Location</dt>
+              <dd data-en="Go Vap, HCMC" data-vi="Gò Vấp, TP.HCM">Go Vap, HCMC</dd>
             </div>
             <div class="spec-item">
-              <dt data-en="Availability" data-vi="Sẵn sàng">Availability</dt>
+              <dt data-en="Status" data-vi="Hiện tại">Status</dt>
               <dd class="spec-availability">
                 <span class="status-dot" aria-hidden="true"></span>
-                <span data-en="Open to Full-Time Roles · Onsite HCMC &amp; Remote (Flexible Timezones)" data-vi="Sẵn sàng làm việc Toàn thời gian · Onsite TP.HCM &amp; Remote (Linh hoạt múi giờ)">Open to Full-Time Roles · Onsite HCMC &amp; Remote (Flexible Timezones)</span>
+                <span data-en="Open to full-time (HCMC or remote)" data-vi="Tìm việc toàn thời gian (TP.HCM hoặc remote)">Open to full-time (HCMC or remote)</span>
               </dd>
             </div>
             <div class="spec-item">
@@ -142,137 +276,227 @@
           </dl>
         </div>
 
-        <aside class="hero-aside" data-hero-media aria-label="Portrait">
-          <figure class="portrait-frame">
+        <aside class="hero-aside" aria-label="Portrait and quick background">
+          <figure class="portrait-frame glass-panel" data-tilt-card>
+            <div class="portrait-sheen" aria-hidden="true"></div>
             <img src="avatar-opt.jpg" alt="Portrait of Nguyen Gia Thu" width="520" height="693" loading="eager">
-            <figcaption class="portrait-caption mono-data">
+            <figcaption class="portrait-caption">
               <span id="live-clock" class="mono-data">HO CHI MINH CITY · UTC+7</span>
             </figcaption>
           </figure>
+
+          <dl class="quick-facts">
+            <div class="glass-panel" data-spotlight>
+              <dt data-en="Core stack" data-vi="Thế mạnh chính">Core stack</dt>
+              <dd>PHP · Java · MySQL</dd>
+            </div>
+            <div class="glass-panel" data-spotlight>
+              <dt data-en="Open roles" data-vi="Vị trí ứng tuyển">Open roles</dt>
+              <dd data-en="Web Dev · IT Support" data-vi="Lập trình Web · IT Support">Web Dev · IT Support</dd>
+            </div>
+          </dl>
         </aside>
       </div>
-    </section>
 
-    <div class="dossier-track" id="dossier-track">
-      <div class="dossier-sections">
-        <section id="capabilities" class="dossier-section">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <h2 class="section-heading" data-en="Capabilities" data-vi="Năng Lực Kỹ Thuật">Capabilities</h2>
-        </div>
-
-        <div class="capabilities-ledger" data-reveal>
-          <div class="ledger-row">
-            <div class="ledger-term" data-en="Backend &amp; Web Frameworks" data-vi="Backend &amp; Web Frameworks">Backend &amp; Web Frameworks</div>
-            <div class="ledger-detail" data-en="PHP (Laravel 9, Yii2), Java (Servlet/JSP, JDBC), C# (ASP.NET Core .NET 9), Python (Flask, Asyncio); MVC &amp; Layered Architecture, RESTful APIs, RBAC, SignalR WebSocket." data-vi="PHP (Laravel 9, Yii2), Java (Servlet/JSP, JDBC), C# (ASP.NET Core .NET 9), Python (Flask, Asyncio); Kiến trúc MVC &amp; Layered, RESTful APIs, RBAC, SignalR WebSocket.">PHP (Laravel 9, Yii2), Java (Servlet/JSP, JDBC), C# (ASP.NET Core .NET 9), Python (Flask, Asyncio); MVC &amp; Layered Architecture, RESTful APIs, RBAC, SignalR WebSocket.</div>
-          </div>
-
-          <div class="ledger-row">
-            <div class="ledger-term" data-en="Frontend &amp; UI Engineering" data-vi="Frontend &amp; Giao diện Web">Frontend &amp; UI Engineering</div>
-            <div class="ledger-detail" data-en="Semantic HTML5, Modern CSS3 (Grid, Flexbox, Responsive UI), JavaScript (ES6+), jQuery, Bootstrap, Blade Templates, Chrome DevTools." data-vi="HTML5 ngữ nghĩa, CSS3 hiện đại (Grid, Flexbox, Responsive UI), JavaScript (ES6+), jQuery, Bootstrap, Blade Templates, Chrome DevTools.">Semantic HTML5, Modern CSS3 (Grid, Flexbox, Responsive UI), JavaScript (ES6+), jQuery, Bootstrap, Blade Templates, Chrome DevTools.</div>
-          </div>
-
-          <div class="ledger-row">
-            <div class="ledger-term" data-en="Database, Cloud &amp; AI" data-vi="Cơ sở dữ liệu, Cloud &amp; AI">Database, Cloud &amp; AI</div>
-            <div class="ledger-detail" data-en="MySQL, SQL Server, SQLite, Redis &amp; File Caching, SQL Indexing &amp; N+1 optimization; Cloudflare R2 &amp; Workers AI, Google Gemini API, Stripe Payment API, SMTP/SymfonyMailer, Docker, Git." data-vi="MySQL, SQL Server, SQLite, Redis &amp; File Caching, lập chỉ mục SQL &amp; tối ưu N+1; Cloudflare R2 &amp; Workers AI, Google Gemini API, Stripe Payment API, SMTP/SymfonyMailer, Docker, Git.">MySQL, SQL Server, SQLite, Redis &amp; File Caching, SQL Indexing &amp; N+1 optimization; Cloudflare R2 &amp; Workers AI, Google Gemini API, Stripe Payment API, SMTP/SymfonyMailer, Docker, Git.</div>
-          </div>
-
-          <div class="ledger-row">
-            <div class="ledger-term" data-en="IT Systems &amp; Network Ops" data-vi="Hệ thống IT &amp; Mạng nội bộ">IT Systems &amp; Network Ops</div>
-            <div class="ledger-detail" data-en="Windows 10/11 &amp; macOS troubleshooting, TCP/IP, LAN/VLAN (Cisco CLI), Static IP/DHCP, DNS &amp; CLI diagnostics (ipconfig, ping, nslookup, tracert, netstat), RDP/AnyDesk remote support, LAN/USB printer &amp; Print Spooler recovery, Helpdesk SLA &amp; SOP authoring." data-vi="Xử lý sự cố Windows 10/11 &amp; macOS, TCP/IP, LAN/VLAN (Cisco CLI), Static IP/DHCP, chẩn đoán DNS &amp; CLI (ipconfig, ping, nslookup, tracert, netstat), hỗ trợ từ xa RDP/AnyDesk, khắc phục máy in LAN/USB &amp; Print Spooler, quản lý Helpdesk SLA &amp; biên soạn SOP.">Windows 10/11 &amp; macOS troubleshooting, TCP/IP, LAN/VLAN (Cisco CLI), Static IP/DHCP, DNS &amp; CLI diagnostics (ipconfig, ping, nslookup, tracert, netstat), RDP/AnyDesk remote support, LAN/USB printer &amp; Print Spooler recovery, Helpdesk SLA &amp; SOP authoring.</div>
-          </div>
+      <!-- Qiaomu UI Interactive Frosted Stack Dock -->
+      <div class="container stack-dock-shell">
+        <div class="tech-dock glass-panel" data-spotlight aria-label="Core technical stack">
+          <ul class="tech-dock-list">
+            <li class="tech-pill mono-data">Laravel 9</li>
+            <li class="tech-pill mono-data">Yii2 PHP</li>
+            <li class="tech-pill mono-data">Java Servlet / JSP</li>
+            <li class="tech-pill mono-data">ASP.NET Core</li>
+            <li class="tech-pill mono-data">Tailwind CSS 3</li>
+            <li class="tech-pill mono-data">Alpine.js</li>
+            <li class="tech-pill mono-data">MySQL &amp; Redis</li>
+            <li class="tech-pill mono-data">Cloudflare R2 &amp; Workers AI</li>
+            <li class="tech-pill mono-data">Google Gemini API</li>
+            <li class="tech-pill mono-data">Stripe.js v3</li>
+            <li class="tech-pill mono-data">Docker &amp; Git</li>
+            <li class="tech-pill mono-data">Windows / LAN IT Ops</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section id="experience" class="dossier-section">
+    <section id="experience" class="section-block">
       <div class="container">
         <div class="section-head" data-reveal>
-          <h2 class="section-heading" data-en="Work Experience" data-vi="Kinh Nghiệm Làm Việc">Work Experience</h2>
+          <h2 class="section-heading" data-en="Work experience" data-vi="Kinh nghiệm làm việc">Work experience</h2>
         </div>
 
-        <div class="experience-rail">
-          <article class="experience-entry" data-reveal>
-            <div class="experience-top">
-              <div class="experience-org">
-                <h3 class="company-title">SMART DIGITECH CO., LTD</h3>
-                <p class="role-meta">
-                  <span data-en="Software / PHP Developer Intern" data-vi="Thực tập sinh Lập trình PHP &amp; Web">Software / PHP Developer Intern</span>
-                  <span class="meta-sep" aria-hidden="true">·</span>
-                  <span data-en="Ho Chi Minh City" data-vi="TP. Hồ Chí Minh">Ho Chi Minh City</span>
-                </p>
+        <div class="experience-list">
+        <article class="experience-card glass-panel" data-spotlight data-reveal>
+          <div class="experience-top">
+            <div>
+              <h3 class="company-title">SMART DIGITECH CO., LTD</h3>
+              <p class="role-meta">
+                <span data-en="PHP / Web Developer Intern" data-vi="Thực tập sinh PHP &amp; Web">PHP / Web Developer Intern</span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span data-en="Ho Chi Minh City" data-vi="TP.HCM">Ho Chi Minh City</span>
+              </p>
+            </div>
+            <span class="entry-period mono-data">04/2026 – 08/2026</span>
+          </div>
+
+          <ul class="detail-list">
+            <li data-en="Checked web error logs, verified data across MySQL and Redis, tested role permissions, and traced bugs with the dev team." data-vi="Đọc log lỗi web, đối chiếu dữ liệu giữa MySQL và Redis, kiểm thử phân quyền nhiều vai trò và cùng team truy tìm nguyên nhân lỗi.">Checked web error logs, verified data across MySQL and Redis, tested role permissions, and traced bugs with the dev team.</li>
+            <li data-en="Edited HTML/CSS report emails, set up automated SMTP sending, and connected Cloudflare R2 file storage." data-vi="Chỉnh lại mẫu email báo cáo HTML/CSS, cấu hình gửi SMTP tự động và kết nối lưu file lên Cloudflare R2.">Edited HTML/CSS report emails, set up automated SMTP sending, and connected Cloudflare R2 file storage.</li>
+            <li data-en="Joined daily Scrum standups, tracked tasks on time, and pushed feature branches through Git." data-vi="Tham gia họp Scrum hằng ngày, báo cáo tiến độ đúng giờ và làm việc theo luồng nhánh trên Git.">Joined daily Scrum standups, tracked tasks on time, and pushed feature branches through Git.</li>
+          </ul>
+
+          <div class="sub-entries-grid">
+            <div class="sub-entry" data-spotlight>
+              <div class="sub-entry-head">
+                <h4 class="sub-entry-title" data-en="Yii2 Blog REST API &amp; Cloudflare Workers AI" data-vi="Yii2 Blog REST API &amp; Cloudflare Workers AI">Yii2 Blog REST API &amp; Cloudflare Workers AI</h4>
+                <a href="https://github.com/giathu012a3/Yii2_Blog" target="_blank" rel="noopener noreferrer" class="repo-btn">
+                  <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
+                  <span data-en="Source Code" data-vi="Mã nguồn">Source Code</span>
+                  <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
+                </a>
               </div>
-              <span class="entry-period mono-data">04/2026 – 08/2026</span>
+              <p class="sub-entry-desc" data-en="Built an indexed MySQL schema, 4-level role permissions, Cloudflare R2 uploads, auto titles and summaries via Workers AI, email cron jobs, and Redis/file cache." data-vi="Thiết kế bảng MySQL có đánh index, phân quyền 4 cấp, tải file lên Cloudflare R2, dùng Workers AI gợi ý tiêu đề và tóm tắt, kèm cron gửi email và cache Redis/File.">Built an indexed MySQL schema, 4-level role permissions, Cloudflare R2 uploads, auto titles and summaries via Workers AI, email cron jobs, and Redis/file cache.</p>
             </div>
 
-            <ul class="detail-list">
-              <li data-en="Investigated web application error logs, verified data in MySQL and Redis, tested role permissions (RBAC), and collaborated with developers to debug issues." data-vi="Kiểm tra nhật ký lỗi ứng dụng web, đối chiếu dữ liệu trên MySQL và Redis, kiểm thử phân quyền (RBAC) và phối hợp với lập trình viên xử lý sự cố.">Investigated web application error logs, verified data in MySQL and Redis, tested role permissions (RBAC), and collaborated with developers to debug issues.</li>
-              <li data-en="Customized HTML/CSS email report layouts, configured automated SMTP delivery, and integrated Cloudflare R2 cloud storage." data-vi="Tùy chỉnh giao diện báo cáo email HTML/CSS, cấu hình gửi SMTP tự động và tích hợp lưu trữ đám mây Cloudflare R2.">Customized HTML/CSS email report layouts, configured automated SMTP delivery, and integrated Cloudflare R2 cloud storage.</li>
-              <li data-en="Worked daily in an Agile/Scrum team with strict online attendance, daily progress reporting, and Git version control." data-vi="Làm việc hằng ngày trong nhóm Agile/Scrum với điểm danh trực tuyến đúng giờ, báo cáo tiến độ mỗi ngày và quản lý mã nguồn bằng Git.">Worked daily in an Agile/Scrum team with strict online attendance, daily progress reporting, and Git version control.</li>
-            </ul>
-
-            <div class="sub-entries">
-              <div class="sub-entry">
-                <div class="sub-entry-head">
-                  <h4 class="sub-entry-title" data-en="Yii2 Blog REST API &amp; Cloudflare Workers AI" data-vi="Yii2 Blog REST API &amp; Cloudflare Workers AI">Yii2 Blog REST API &amp; Cloudflare Workers AI</h4>
-                  <a href="https://github.com/giathu012a3/Yii2_Blog" target="_blank" rel="noopener noreferrer" class="repo-btn">
-                    <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
-                    <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
-                    <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
-                  </a>
-                </div>
-                <p class="sub-entry-desc" data-en="Designed soft-relationship MySQL schema with query indexing, 4-level RBAC, Cloudflare R2 storage, Workers AI title/summary generation, CLI HTML email reporting cron, and Redis/File cache." data-vi="Thiết kế CSDL quan hệ mềm có lập chỉ mục tối ưu, phân quyền RBAC 4 cấp, tích hợp Cloudflare R2, Workers AI tự động đặt tiêu đề/tóm tắt, cron gửi báo cáo HTML và bộ nhớ đệm Redis/File.">Designed soft-relationship MySQL schema with query indexing, 4-level RBAC, Cloudflare R2 storage, Workers AI title/summary generation, CLI HTML email reporting cron, and Redis/File cache.</p>
+            <div class="sub-entry" data-spotlight>
+              <div class="sub-entry-head">
+                <h4 class="sub-entry-title" data-en="Internal MVC training (DTSMART)" data-vi="Dự án thực hành MVC (DTSMART)">Internal MVC training (DTSMART)</h4>
+                <a href="https://github.com/giathu012a3/tranning_DTSMART_Internship" target="_blank" rel="noopener noreferrer" class="repo-btn">
+                  <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
+                  <span data-en="Source Code" data-vi="Mã nguồn">Source Code</span>
+                  <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
+                </a>
               </div>
-
-              <div class="sub-entry">
-                <div class="sub-entry-head">
-                  <h4 class="sub-entry-title" data-en="Internal Enterprise MVC Practice (DTSMART Internship)" data-vi="Dự án Thực hành MVC Doanh nghiệp Nội bộ (DTSMART Internship)">Internal Enterprise MVC Practice (DTSMART Internship)</h4>
-                  <a href="https://github.com/giathu012a3/tranning_DTSMART_Internship" target="_blank" rel="noopener noreferrer" class="repo-btn">
-                    <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
-                    <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
-                    <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
-                  </a>
-                </div>
-                <p class="sub-entry-desc" data-en="Normalized E-Commerce/CMS schema, built Cart, Order, Products, Categories, Auth, and File Upload modules, eliminated N+1 queries via eager loading, and standardized REST API responses." data-vi="Chuẩn hóa CSDL E-Commerce/CMS, tự xây dựng module Giỏ hàng, Đơn hàng, Sản phẩm, Danh mục, Xác thực &amp; Tải tệp, loại bỏ N+1 query bằng eager loading và chuẩn hóa phản hồi REST API.">Normalized E-Commerce/CMS schema, built Cart, Order, Products, Categories, Auth, and File Upload modules, eliminated N+1 queries via eager loading, and standardized REST API responses.</p>
-              </div>
+              <p class="sub-entry-desc" data-en="Normalized store/CMS tables, built Cart, Order, Product, Category, Auth, and Upload modules, fixed N+1 queries with eager loading, and kept API responses consistent." data-vi="Chuẩn hóa bảng dữ liệu cửa hàng/CMS, tự viết các phần Giỏ hàng, Đơn hàng, Sản phẩm, Danh mục, Đăng nhập và Upload; xử lý N+1 query bằng eager loading và thống nhất dữ liệu API trả về.">Normalized store/CMS tables, built Cart, Order, Product, Category, Auth, and Upload modules, fixed N+1 queries with eager loading, and kept API responses consistent.</p>
             </div>
-          </article>
+          </div>
+        </article>
         </div>
       </div>
     </section>
 
-    <section id="projects" class="dossier-section">
+    <section id="projects" class="section-block">
       <div class="container">
         <div class="section-head section-head-split" data-reveal>
-          <h2 class="section-heading" data-en="Selected Projects" data-vi="Dự Án Chọn Lọc">Selected Projects</h2>
-          <span id="project-count" class="project-count mono-data" data-total="6" data-en="Showing 6 of 6" data-vi="Hiển thị 6 / 6">Showing 6 of 6</span>
+          <h2 class="section-heading" data-en="Projects" data-vi="Dự án">Projects</h2>
+          <span id="project-count" class="project-count mono-data" data-total="6" data-en="6 / 6 projects" data-vi="6 / 6 dự án">6 / 6 projects</span>
         </div>
 
-        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+        <div class="filter-bar glass-panel" id="filter-bar" role="group" aria-label="Filter projects by category" data-en-label="Filter projects by category" data-vi-label="Lọc dự án theo nhóm">
+          <span class="filter-thumb" id="filter-thumb" aria-hidden="true"></span>
           <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true" data-en="All" data-vi="Tất cả">All</button>
           <button type="button" class="filter-btn" data-filter="web" aria-pressed="false" data-en="Web &amp; Backend" data-vi="Web &amp; Backend">Web &amp; Backend</button>
           <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false" data-en="AI &amp; Automation" data-vi="AI &amp; Tự động hóa">AI &amp; Automation</button>
-          <button type="button" class="filter-btn" data-filter="support" aria-pressed="false" data-en="IT Systems &amp; Helpdesk" data-vi="Hệ thống IT &amp; Helpdesk">IT Systems &amp; Helpdesk</button>
+          <button type="button" class="filter-btn" data-filter="support" aria-pressed="false" data-en="IT &amp; Helpdesk" data-vi="IT &amp; Helpdesk">IT &amp; Helpdesk</button>
         </div>
 
         <div class="project-ledger">
-          <article class="project-row" data-category="web ai" data-reveal>
+          <article class="project-row glass-panel" data-spotlight data-category="web" data-reveal>
+            <div class="project-meta">
+              <span class="project-date mono-data">2025 – 12/2026</span>
+              <span class="project-cat" data-en="Web &amp; Backend" data-vi="Web &amp; Backend">Web &amp; Backend</span>
+              <button
+                type="button"
+                class="project-thumb-btn"
+                data-lightbox-src="assets/the-zad-preview.jpg"
+                data-lightbox-title-en="The Zad | Storefront preview"
+                data-lightbox-title-vi="The Zad | Giao diện cửa hàng"
+                data-lightbox-url="https://github.com/giathu012a3/the-zad"
+                aria-label="Preview screenshot of The Zad storefront"
+                data-en-label="Preview screenshot of The Zad storefront"
+                data-vi-label="Xem ảnh phóng to giao diện The Zad"
+              >
+                <img src="assets/the-zad-preview.jpg" alt="The Zad minimal storefront preview" width="960" height="540" loading="eager">
+                <span class="thumb-caption" data-en="View UI" data-vi="Xem giao diện">View UI</span>
+              </button>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3 class="project-title" data-en="The Zad | E-commerce web app (Laravel 9)" data-vi="The Zad | Web bán hàng (Laravel 9)">The Zad | E-commerce web app (Laravel 9)</h3>
+                <div class="project-actions">
+                  <button type="button" class="repo-btn flow-toggle-btn" data-flow-toggle="flow-the-zad" aria-expanded="false" aria-controls="flow-the-zad">
+                    <span data-en="View flow" data-vi="Xem luồng">View flow</span>
+                  </button>
+                  <a href="https://github.com/giathu012a3/the-zad" target="_blank" rel="noopener noreferrer" class="repo-btn">
+                    <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
+                    <span data-en="Source Code" data-vi="Mã nguồn">Source Code</span>
+                    <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
+                  </a>
+                </div>
+              </div>
+              <ul class="project-bullets">
+                <li data-en="Rebuilt the storefront, tabbed account page, and admin panel with Tailwind CSS 3, Alpine.js, esbuild, and no-reload AJAX cart controls." data-vi="Làm lại toàn bộ giao diện cửa hàng, trang tài khoản chia tab và trang quản trị bằng Tailwind CSS 3, Alpine.js, esbuild cùng giỏ hàng AJAX không tải lại trang.">Rebuilt the storefront, tabbed account page, and admin panel with Tailwind CSS 3, Alpine.js, esbuild, and no-reload AJAX cart controls.</li>
+                <li data-en="Fixed IDOR and SVG upload risks, kept all VND Stripe.js v3 totals calculated on the server, locked stock with lockForUpdate, and covered key flows with 53 PHPUnit tests on GitHub Actions." data-vi="Chặn lỗ hổng IDOR và upload file SVG, tính tiền VNĐ hoàn toàn ở phía máy chủ qua Stripe.js v3, khóa tồn kho bằng lockForUpdate và viết 53 bài test PHPUnit chạy tự động trên GitHub Actions.">Fixed IDOR and SVG upload risks, kept all VND Stripe.js v3 totals calculated on the server, locked stock with lockForUpdate, and covered key flows with 53 PHPUnit tests on GitHub Actions.</li>
+              </ul>
+              <div id="flow-the-zad" class="flow-panel" data-flow-id="the-zad" hidden>
+                <div class="flow-head">
+                  <span class="flow-name mono-data">checkout.flow</span>
+                  <button type="button" class="repo-btn repo-btn-sm flow-run-btn" data-flow-run="the-zad">
+                    <span data-en="Run demo" data-vi="Chạy thử">Run demo</span>
+                  </button>
+                </div>
+                <div class="flow-nodes">
+                  <button type="button" class="flow-node" data-step="0" data-en="AJAX Cart" data-vi="Giỏ hàng AJAX">AJAX Cart</button>
+                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <button type="button" class="flow-node" data-step="1" data-en="lockForUpdate" data-vi="Khóa tồn kho">lockForUpdate</button>
+                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <button type="button" class="flow-node" data-step="2" data-en="Stripe.js v3" data-vi="Tính tiền VNĐ">Stripe.js v3</button>
+                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <button type="button" class="flow-node" data-step="3" data-en="Order Saved" data-vi="Lưu đơn hàng">Order Saved</button>
+                </div>
+                <p class="flow-status" data-flow-status="the-zad" aria-live="polite" data-en="Click Run demo or any step to inspect the checkout flow." data-vi="Bấm Chạy thử hoặc chọn từng bước để xem luồng thanh toán.">Click Run demo or any step to inspect the checkout flow.</p>
+              </div>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li class="mono-data">Laravel 9</li>
+                <li class="mono-data">Tailwind CSS 3</li>
+                <li class="mono-data">Alpine.js</li>
+                <li class="mono-data">MySQL · SQLite</li>
+                <li class="mono-data">Stripe.js v3</li>
+                <li class="mono-data">PHPUnit (53 Tests)</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-row glass-panel" data-spotlight data-category="web ai" data-reveal>
             <div class="project-meta">
               <span class="project-date mono-data">04/2026 – 07/2026</span>
               <span class="project-cat" data-en="Web · AI" data-vi="Web · AI">Web · AI</span>
             </div>
             <div class="project-body">
               <div class="project-title-row">
-                <h3 class="project-title" data-en="Yii2 Blog REST API &amp; AI Content Assistant" data-vi="Yii2 Blog REST API &amp; Trợ lý Nội dung AI">Yii2 Blog REST API &amp; AI Content Assistant</h3>
-                <a href="https://github.com/giathu012a3/Yii2_Blog" target="_blank" rel="noopener noreferrer" class="repo-btn">
-                  <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
-                  <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
-                  <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
-                </a>
+                <h3 class="project-title" data-en="Yii2 Blog API &amp; AI assistant" data-vi="Yii2 Blog API &amp; trợ lý AI">Yii2 Blog API &amp; AI assistant</h3>
+                <div class="project-actions">
+                  <button type="button" class="repo-btn flow-toggle-btn" data-flow-toggle="flow-yii2-blog" aria-expanded="false" aria-controls="flow-yii2-blog">
+                    <span data-en="View flow" data-vi="Xem luồng">View flow</span>
+                  </button>
+                  <a href="https://github.com/giathu012a3/Yii2_Blog" target="_blank" rel="noopener noreferrer" class="repo-btn">
+                    <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
+                    <span data-en="Source Code" data-vi="Mã nguồn">Source Code</span>
+                    <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
+                  </a>
+                </div>
               </div>
               <ul class="project-bullets">
-                <li data-en="Engineered a RESTful blog API with 4-role RBAC, Redis/File caching, Cloudflare R2 cloud asset storage, and Cloudflare Workers AI for automatic title and summary generation." data-vi="Xây dựng API blog RESTful với phân quyền RBAC 4 vai trò, bộ nhớ đệm Redis/File, lưu trữ tệp Cloudflare R2 và Cloudflare Workers AI tự động sinh tiêu đề, tóm tắt.">Engineered a RESTful blog API with 4-role RBAC, Redis/File caching, Cloudflare R2 cloud asset storage, and Cloudflare Workers AI for automatic title and summary generation.</li>
+                <li data-en="REST blog API with 4 user roles, Redis/file caching, Cloudflare R2 uploads, and Workers AI for automatic titles and summaries." data-vi="API blog REST có phân quyền 4 cấp, lưu đệm Redis/File, chứa file trên Cloudflare R2 và dùng Workers AI tự tạo tiêu đề, tóm tắt bài viết.">REST blog API with 4 user roles, Redis/file caching, Cloudflare R2 uploads, and Workers AI for automatic titles and summaries.</li>
               </ul>
+              <div id="flow-yii2-blog" class="flow-panel" data-flow-id="yii2-blog" hidden>
+                <div class="flow-head">
+                  <span class="flow-name mono-data">blog-ai.pipeline</span>
+                  <button type="button" class="repo-btn repo-btn-sm flow-run-btn" data-flow-run="yii2-blog">
+                    <span data-en="Run demo" data-vi="Chạy thử">Run demo</span>
+                  </button>
+                </div>
+                <div class="flow-nodes">
+                  <button type="button" class="flow-node" data-step="0" data-en="4-Role API" data-vi="Phân quyền 4 cấp">4-Role API</button>
+                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <button type="button" class="flow-node" data-step="1" data-en="Redis Cache" data-vi="Lưu đệm Redis">Redis Cache</button>
+                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <button type="button" class="flow-node" data-step="2" data-en="Cloudflare R2" data-vi="Lưu ảnh R2">Cloudflare R2</button>
+                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <button type="button" class="flow-node" data-step="3" data-en="Workers AI" data-vi="Tóm tắt AI">Workers AI</button>
+                </div>
+                <p class="flow-status" data-flow-status="yii2-blog" aria-live="polite" data-en="Click Run demo or any step to inspect the publishing flow." data-vi="Bấm Chạy thử hoặc chọn từng bước để xem luồng xuất bản.">Click Run demo or any step to inspect the publishing flow.</p>
+              </div>
               <ul class="tag-list" aria-label="Technologies used">
                 <li class="mono-data">Yii2 PHP</li>
                 <li class="mono-data">MySQL</li>
@@ -283,50 +507,22 @@
             </div>
           </article>
 
-          <article class="project-row" data-category="web" data-reveal>
-            <div class="project-meta">
-              <span class="project-date mono-data">2025 – 06/2026</span>
-              <span class="project-cat" data-en="Web &amp; Backend" data-vi="Web &amp; Backend">Web &amp; Backend</span>
-            </div>
-            <div class="project-body">
-              <div class="project-title-row">
-                <h3 class="project-title" data-en="E-Commerce Platform &amp; Online Card/Cash Checkout" data-vi="Nền tảng Thương mại Điện tử &amp; Thanh toán Trực tuyến">E-Commerce Platform &amp; Online Card/Cash Checkout</h3>
-                <a href="https://github.com/giathu012a3/shop-laravel-9.0" target="_blank" rel="noopener noreferrer" class="repo-btn">
-                  <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
-                  <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
-                  <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
-                </a>
-              </div>
-              <ul class="project-bullets">
-                <li data-en="Built and customized a responsive storefront and admin order dashboard using HTML/CSS, Bootstrap, Blade, Laravel 9, and MySQL with Service Layer &amp; DB transactions." data-vi="Xây dựng và tùy chỉnh giao diện bán hàng responsive cùng trang quản trị đơn hàng bằng HTML/CSS, Bootstrap, Blade, Laravel 9 và MySQL với Service Layer &amp; DB transaction.">Built and customized a responsive storefront and admin order dashboard using HTML/CSS, Bootstrap, Blade, Laravel 9, and MySQL with Service Layer &amp; DB transactions.</li>
-                <li data-en="Implemented dual Cash and Stripe Card payment flows, automated PDF invoice/receipt generation, and customer email notifications." data-vi="Triển khai luồng thanh toán kép Tiền mặt và Thẻ Stripe, xuất hóa đơn/biên lai PDF tự động và gửi email thông báo cho khách hàng.">Implemented dual Cash and Stripe Card payment flows, automated PDF invoice/receipt generation, and customer email notifications.</li>
-              </ul>
-              <ul class="tag-list" aria-label="Technologies used">
-                <li class="mono-data">Laravel 9</li>
-                <li class="mono-data">HTML/CSS</li>
-                <li class="mono-data">Bootstrap</li>
-                <li class="mono-data">MySQL</li>
-                <li class="mono-data">Stripe API</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="project-row" data-category="support web" data-reveal>
+          <article class="project-row glass-panel" data-spotlight data-category="support web" data-reveal>
             <div class="project-meta">
               <span class="project-date mono-data">03/2026 – 10/2026</span>
-              <span class="project-cat" data-en="IT Systems · Web" data-vi="Hệ thống IT · Web">IT Systems · Web</span>
+              <span class="project-cat" data-en="IT · Web" data-vi="Hệ thống IT · Web">IT · Web</span>
             </div>
             <div class="project-body">
               <div class="project-title-row">
-                <h3 class="project-title" data-en="IT Helpdesk Ticket Management System (IT-TMS)" data-vi="Hệ thống Quản lý Ticket Hỗ trợ IT (IT-TMS)">IT Helpdesk Ticket Management System (IT-TMS)</h3>
+                <h3 class="project-title" data-en="IT Helpdesk Ticket System (IT-TMS)" data-vi="Hệ thống ticket hỗ trợ IT (IT-TMS)">IT Helpdesk Ticket System (IT-TMS)</h3>
                 <a href="https://github.com/giathu012a3/IT-TMS" target="_blank" rel="noopener noreferrer" class="repo-btn">
                   <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
-                  <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
+                  <span data-en="Source Code" data-vi="Mã nguồn">Source Code</span>
                   <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
                 </a>
               </div>
               <ul class="project-bullets">
-                <li data-en="Developed an internal IT Helpdesk ticketing platform featuring a 7-state ticket lifecycle, SLA tracking, role-based access control, and real-time support chat." data-vi="Phát triển nền tảng ticket Helpdesk nội bộ với vòng đời ticket 7 trạng thái, theo dõi SLA, phân quyền theo vai trò và trò chuyện hỗ trợ thời gian thực.">Developed an internal IT Helpdesk ticketing platform featuring a 7-state ticket lifecycle, SLA tracking, role-based access control, and real-time support chat.</li>
+                <li data-en="Internal helpdesk web app with a 7-step ticket workflow, SLA tracking, role access, and live support chat over SignalR." data-vi="Web quản lý yêu cầu hỗ trợ IT nội bộ gồm 7 trạng thái xử lý, theo dõi hạn SLA, phân quyền và chat trực tiếp qua SignalR.">Internal helpdesk web app with a 7-step ticket workflow, SLA tracking, role access, and live support chat over SignalR.</li>
               </ul>
               <ul class="tag-list" aria-label="Technologies used">
                 <li class="mono-data">HTML5 / CSS3</li>
@@ -337,22 +533,22 @@
             </div>
           </article>
 
-          <article class="project-row" data-category="web ai" data-reveal>
+          <article class="project-row glass-panel" data-spotlight data-category="web ai" data-reveal>
             <div class="project-meta">
               <span class="project-date mono-data">11/2025 – 03/2026</span>
               <span class="project-cat" data-en="Web · AI" data-vi="Web · AI">Web · AI</span>
             </div>
             <div class="project-body">
               <div class="project-title-row">
-                <h3 class="project-title" data-en="NeuralNews Multi-Role Publishing Portal" data-vi="Cổng Xuất bản Tin tức Đa Vai Trò NeuralNews">NeuralNews Multi-Role Publishing Portal</h3>
+                <h3 class="project-title" data-en="NeuralNews publishing portal" data-vi="Trang tin tức NeuralNews">NeuralNews publishing portal</h3>
                 <a href="https://github.com/giathu012a3/NeuralNews" target="_blank" rel="noopener noreferrer" class="repo-btn">
                   <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
-                  <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
+                  <span data-en="Source Code" data-vi="Mã nguồn">Source Code</span>
                   <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
                 </a>
               </div>
               <ul class="project-bullets">
-                <li data-en="Architected a Java Web news portal following Layered Architecture with Admin/Journalist/Reader RBAC, Servlet Filter route protection, and Google Gemini AI article summarization." data-vi="Thiết kế cổng tin tức Java Web theo mô hình Layered Architecture với phân quyền Admin/Nhà báo/Độc giả, bảo vệ route qua Servlet Filter và tóm tắt bài viết bằng Google Gemini AI.">Architected a Java Web news portal following Layered Architecture with Admin/Journalist/Reader RBAC, Servlet Filter route protection, and Google Gemini AI article summarization.</li>
+                <li data-en="Layered Java Web news site with Admin, Journalist, and Reader roles, Servlet Filter route protection, and Gemini AI article summaries." data-vi="Web tin tức viết bằng Java phân lớp cho 3 vai trò Admin, Nhà báo, Độc giả, chặn route bằng Servlet Filter và tóm tắt bài bằng Gemini AI.">Layered Java Web news site with Admin, Journalist, and Reader roles, Servlet Filter route protection, and Gemini AI article summaries.</li>
               </ul>
               <ul class="tag-list" aria-label="Technologies used">
                 <li class="mono-data">Java</li>
@@ -363,22 +559,22 @@
             </div>
           </article>
 
-          <article class="project-row" data-category="ai" data-reveal>
+          <article class="project-row glass-panel" data-spotlight data-category="ai" data-reveal>
             <div class="project-meta">
               <span class="project-date mono-data">04/2026</span>
               <span class="project-cat" data-en="AI &amp; Automation" data-vi="AI &amp; Tự động hóa">AI &amp; Automation</span>
             </div>
             <div class="project-body">
               <div class="project-title-row">
-                <h3 class="project-title" data-en="Async Telegram AI Agent" data-vi="Telegram AI Agent Bất Đồng Bộ">Async Telegram AI Agent</h3>
+                <h3 class="project-title" data-en="Async Telegram AI bot" data-vi="Bot Telegram AI bất đồng bộ">Async Telegram AI bot</h3>
                 <a href="https://github.com/giathu012a3/llm-telegram-agent" target="_blank" rel="noopener noreferrer" class="repo-btn">
                   <svg class="icon-github" width="14" height="14" aria-hidden="true"><use href="#ico-github"></use></svg>
-                  <span data-en="Source Code" data-vi="Xem Mã Nguồn">Source Code</span>
+                  <span data-en="Source Code" data-vi="Mã nguồn">Source Code</span>
                   <svg class="icon-arrow-ext" width="13" height="13" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
                 </a>
               </div>
               <ul class="project-bullets">
-                <li data-en="Built a fully asynchronous Python Telegram bot integrating Gemini Flash with thread-safe per-user context memory (asyncio.Lock, ThreadPool) and scheduled JobQueue cleanup." data-vi="Xây dựng bot Telegram Python bất đồng bộ tích hợp Gemini Flash với bộ nhớ ngữ cảnh độc lập theo người dùng (asyncio.Lock, ThreadPool) và dọn dẹp định kỳ qua JobQueue.">Built a fully asynchronous Python Telegram bot integrating Gemini Flash with thread-safe per-user context memory (asyncio.Lock, ThreadPool) and scheduled JobQueue cleanup.</li>
+                <li data-en="Python Telegram bot powered by Gemini Flash, with per-user conversation memory protected by asyncio.Lock and automatic JobQueue cleanup." data-vi="Bot Telegram viết bằng Python chạy bất đồng bộ với Gemini Flash, giữ ngữ cảnh trò chuyện riêng cho từng người bằng asyncio.Lock và tự dọn bộ nhớ qua JobQueue.">Python Telegram bot powered by Gemini Flash, with per-user conversation memory protected by asyncio.Lock and automatic JobQueue cleanup.</li>
               </ul>
               <ul class="tag-list" aria-label="Technologies used">
                 <li class="mono-data">Python 3.12</li>
@@ -389,19 +585,19 @@
             </div>
           </article>
 
-          <article class="project-row" data-category="support" data-reveal>
+          <article class="project-row glass-panel" data-spotlight data-category="support" data-reveal>
             <div class="project-meta">
               <span class="project-date mono-data">10/2026 – 11/2026</span>
-              <span class="project-cat" data-en="IT Systems &amp; Helpdesk" data-vi="Hệ thống IT &amp; Helpdesk">IT Systems &amp; Helpdesk</span>
+              <span class="project-cat" data-en="IT &amp; Helpdesk" data-vi="IT &amp; Helpdesk">IT &amp; Helpdesk</span>
             </div>
             <div class="project-body">
               <div class="project-title-row">
-                <h3 class="project-title" data-en="Office Network HomeLab &amp; Troubleshooting SOPs" data-vi="HomeLab Mạng Văn Phòng &amp; Quy trình Xử lý Sự cố SOP">Office Network HomeLab &amp; Troubleshooting SOPs</h3>
-                <span class="project-artifact mono-data" data-en="Lab · 06 SOPs" data-vi="Lab · 06 quy trình SOP">Lab · 06 SOPs</span>
+                <h3 class="project-title" data-en="Office network lab &amp; support guides" data-vi="Lab mạng văn phòng &amp; hướng dẫn sửa lỗi">Office network lab &amp; support guides</h3>
+                <span class="project-artifact mono-data" data-en="Lab · 6 guides" data-vi="Lab · 6 tài liệu">Lab · 6 guides</span>
               </div>
               <ul class="project-bullets">
-                <li data-en="Configured Windows 10/11 virtual workstations remotely via RDP (mstsc) and AnyDesk; set up Static IP/DHCP allocation and VLAN segmentation." data-vi="Cấu hình máy trạm ảo Windows 10/11 từ xa qua RDP (mstsc) và AnyDesk; thiết lập cấp phát Static IP/DHCP và phân tách VLAN.">Configured Windows 10/11 virtual workstations remotely via RDP (mstsc) and AnyDesk; set up Static IP/DHCP allocation and VLAN segmentation.</li>
-                <li data-en="Diagnosed offline LAN/USB printers, Print Spooler faults, APIPA (169.254.x.x) addresses, and DNS drops; authored 06 Standard Operating Procedures (SOPs)." data-vi="Chẩn đoán lỗi máy in LAN/USB ngoại tuyến, sự cố Print Spooler, địa chỉ APIPA (169.254.x.x) và rớt DNS; biên soạn 06 quy trình vận hành chuẩn (SOP).">Diagnosed offline LAN/USB printers, Print Spooler faults, APIPA (169.254.x.x) addresses, and DNS drops; authored 06 Standard Operating Procedures (SOPs).</li>
+                <li data-en="Set up Windows 10/11 VMs remotely over RDP and AnyDesk, configured static IP/DHCP, and split office networks into VLANs." data-vi="Cài đặt và điều khiển máy ảo Windows 10/11 từ xa qua RDP, AnyDesk; cấu hình Static IP/DHCP và chia mạng VLAN.">Set up Windows 10/11 VMs remotely over RDP and AnyDesk, configured static IP/DHCP, and split office networks into VLANs.</li>
+                <li data-en="Fixed offline LAN/USB printers, Print Spooler stalls, APIPA (169.254.x.x) leases, and DNS drops, then wrote 6 step-by-step troubleshooting guides." data-vi="Xử lý lỗi máy in LAN/USB mất kết nối, treo Print Spooler, máy nhận IP APIPA (169.254.x.x) và rớt DNS, rồi viết lại thành 6 hướng dẫn sửa lỗi chi tiết.">Fixed offline LAN/USB printers, Print Spooler stalls, APIPA (169.254.x.x) leases, and DNS drops, then wrote 6 step-by-step troubleshooting guides.</li>
               </ul>
               <ul class="tag-list" aria-label="Technologies used">
                 <li class="mono-data">Windows 10/11 (VMware)</li>
@@ -416,53 +612,133 @@
       </div>
     </section>
 
-    <section id="education" class="dossier-section">
+    <section id="capabilities" class="section-block">
       <div class="container">
         <div class="section-head" data-reveal>
-          <h2 class="section-heading" data-en="Education &amp; Certifications" data-vi="Học Vấn &amp; Chứng Chỉ">Education &amp; Certifications</h2>
+          <h2 class="section-heading" data-en="Skills" data-vi="Kỹ năng">Skills</h2>
+        </div>
+
+        <div class="capabilities-bento">
+          <article class="cap-card bento-wide glass-panel" data-spotlight data-reveal>
+            <div class="cap-head">
+              <span class="cap-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              <h3 class="cap-title" data-en="Backend &amp; web apps" data-vi="Backend &amp; ứng dụng web">Backend &amp; web apps</h3>
+            </div>
+            <p class="cap-desc" data-en="MVC services, REST APIs, safe database transactions, and role permissions for web apps." data-vi="Viết backend theo mô hình MVC, làm REST API, xử lý giao dịch CSDL an toàn và phân quyền theo vai trò.">MVC services, REST APIs, safe database transactions, and role permissions for web apps.</p>
+            <ul class="tag-list" aria-label="Backend technologies">
+              <li class="mono-data">PHP (Laravel 9, Yii2)</li>
+              <li class="mono-data">Java Servlet/JSP</li>
+              <li class="mono-data">ASP.NET Core (.NET 9)</li>
+              <li class="mono-data">Python Flask/Asyncio</li>
+              <li class="mono-data">SignalR WebSocket</li>
+            </ul>
+          </article>
+
+          <article class="cap-card bento-narrow glass-panel" data-spotlight data-reveal>
+            <div class="cap-head">
+              <span class="cap-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+              </span>
+              <h3 class="cap-title" data-en="Frontend &amp; UI" data-vi="Frontend &amp; giao diện">Frontend &amp; UI</h3>
+            </div>
+            <p class="cap-desc" data-en="Mobile-first layouts, AJAX actions without full-page reloads, and clean reusable components." data-vi="Làm giao diện gọn trên cả điện thoại lẫn máy tính, dùng AJAX để thao tác không bị tải lại trang.">Mobile-first layouts, AJAX actions without full-page reloads, and clean reusable components.</p>
+            <ul class="tag-list" aria-label="Frontend technologies">
+              <li class="mono-data">HTML5 / CSS3</li>
+              <li class="mono-data">Tailwind CSS 3</li>
+              <li class="mono-data">Alpine.js</li>
+              <li class="mono-data">JavaScript ES6+</li>
+              <li class="mono-data">Blade &amp; esbuild</li>
+            </ul>
+          </article>
+
+          <article class="cap-card bento-narrow glass-panel" data-spotlight data-reveal>
+            <div class="cap-head">
+              <span class="cap-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </span>
+              <h3 class="cap-title" data-en="IT support &amp; office networks" data-vi="IT Support &amp; mạng văn phòng">IT support &amp; office networks</h3>
+            </div>
+            <p class="cap-desc" data-en="Windows and macOS troubleshooting, office LAN/VLAN setup, printer fixes, and clear step-by-step guides." data-vi="Xử lý lỗi máy tính Windows/macOS, cấu hình mạng LAN/VLAN văn phòng, sửa lỗi máy in và viết hướng dẫn xử lý nhanh.">Windows and macOS troubleshooting, office LAN/VLAN setup, printer fixes, and clear step-by-step guides.</p>
+            <ul class="tag-list" aria-label="IT operations skills">
+              <li class="mono-data">Windows 10/11 · macOS</li>
+              <li class="mono-data">TCP/IP · VLAN (Cisco CLI)</li>
+              <li class="mono-data">DNS &amp; CLI Diagnostics</li>
+              <li class="mono-data">RDP · AnyDesk</li>
+              <li class="mono-data">Helpdesk SLA · SOPs</li>
+            </ul>
+          </article>
+
+          <article class="cap-card bento-wide glass-panel" data-spotlight data-reveal>
+            <div class="cap-head">
+              <span class="cap-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+              </span>
+              <h3 class="cap-title" data-en="Databases, cloud &amp; AI tools" data-vi="Cơ sở dữ liệu, Cloud &amp; AI">Databases, cloud &amp; AI tools</h3>
+            </div>
+            <p class="cap-desc" data-en="Normalized SQL tables, indexes, N+1 query fixes, plus Cloudflare R2, Stripe payments, and AI API integration." data-vi="Thiết kế bảng SQL gọn, đánh index, sửa lỗi truy vấn N+1, đồng thời tích hợp Cloudflare R2, thanh toán Stripe và API AI.">Normalized SQL tables, indexes, N+1 query fixes, plus Cloudflare R2, Stripe payments, and AI API integration.</p>
+            <ul class="tag-list" aria-label="Database and cloud tools">
+              <li class="mono-data">MySQL · SQL Server · SQLite</li>
+              <li class="mono-data">Redis Cache</li>
+              <li class="mono-data">Cloudflare R2 &amp; Workers AI</li>
+              <li class="mono-data">Gemini API · Stripe.js v3</li>
+              <li class="mono-data">Docker · Git</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section-block">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 class="section-heading" data-en="Education &amp; certificates" data-vi="Học vấn &amp; chứng chỉ">Education &amp; certificates</h2>
         </div>
 
         <div class="edu-cert-grid">
           <div class="edu-column" data-reveal>
-            <h3 class="subsection-heading" data-en="Education" data-vi="Đào tạo">Education</h3>
+            <h3 class="subsection-heading" data-en="Education" data-vi="Học vấn">Education</h3>
             <div class="ledger-stack">
-              <div class="edu-row">
+              <div class="edu-row glass-panel" data-spotlight>
                 <div class="edu-top">
                   <h4 class="edu-school" data-en="Ho Chi Minh City University of Technology and Education (HCMUTE)" data-vi="ĐH Sư phạm Kỹ thuật TP.HCM (HCMUTE)">Ho Chi Minh City University of Technology and Education (HCMUTE)</h4>
                   <span class="edu-period mono-data">2024 – 2027</span>
                 </div>
                 <div class="edu-sub">
-                  <span class="edu-degree" data-en="B.S. in IT – Transfer Program, Flexible Schedule" data-vi="Cử nhân CNTT – Hệ Liên thông, Lịch học linh hoạt">B.S. in IT – Transfer Program, Flexible Schedule</span>
+                  <span class="edu-degree" data-en="B.S. in IT (Transfer, flexible schedule)" data-vi="Liên thông Cử nhân CNTT (lịch học linh hoạt)">B.S. in IT (Transfer, flexible schedule)</span>
                   <span class="edu-gpa mono-data">GPA 3.2/4.0</span>
                 </div>
+                <div class="gpa-track" aria-hidden="true"><span class="gpa-fill" style="width: 80%;"></span></div>
               </div>
 
-              <div class="edu-row">
+              <div class="edu-row glass-panel" data-spotlight>
                 <div class="edu-top">
                   <h4 class="edu-school" data-en="Ho Chi Minh City Information Technology College (ITC)" data-vi="Cao đẳng Công nghệ Thông tin TP.HCM (ITC)">Ho Chi Minh City Information Technology College (ITC)</h4>
                   <span class="edu-period mono-data">2022 – 2024</span>
                 </div>
                 <div class="edu-sub">
-                  <span class="edu-degree" data-en="Associate Degree in IT – Graduated" data-vi="Cao đẳng Công nghệ Thông tin – Đã tốt nghiệp">Associate Degree in IT – Graduated</span>
+                  <span class="edu-degree" data-en="Associate Degree in IT (Graduated)" data-vi="Cao đẳng CNTT (đã tốt nghiệp)">Associate Degree in IT (Graduated)</span>
                   <span class="edu-gpa mono-data">GPA 3.2/4.0</span>
                 </div>
+                <div class="gpa-track" aria-hidden="true"><span class="gpa-fill" style="width: 80%;"></span></div>
               </div>
             </div>
           </div>
 
           <div class="cert-column" data-reveal>
-            <h3 class="subsection-heading" data-en="Certifications" data-vi="Chứng chỉ">Certifications</h3>
+            <h3 class="subsection-heading" data-en="Certificates" data-vi="Chứng chỉ">Certificates</h3>
             <div class="ledger-stack">
-              <div class="cert-row">
+              <div class="cert-row glass-panel" data-spotlight>
                 <div class="cert-main">
-                  <span class="cert-title" data-en="Technical Support Fundamentals — Google / Coursera" data-vi="Technical Support Fundamentals — Google / Coursera">Technical Support Fundamentals — Google / Coursera</span>
+                  <span class="cert-title" data-en="Technical Support Fundamentals (Google / Coursera)" data-vi="Technical Support Fundamentals (Google / Coursera)">Technical Support Fundamentals (Google / Coursera)</span>
                 </div>
-                <span class="cert-status mono-data" data-en="2026 · In Progress" data-vi="2026 · Đang hoàn thành">2026 · In Progress</span>
+                <span class="cert-status mono-data" data-en="2026 · In progress" data-vi="2026 · Đang học">2026 · In progress</span>
               </div>
 
-              <div class="cert-row">
+              <div class="cert-row glass-panel" data-spotlight>
                 <div class="cert-main">
-                  <span class="cert-title" data-en="Gemini for Education — Google" data-vi="Gemini for Education — Google">Gemini for Education — Google</span>
+                  <span class="cert-title" data-en="Gemini for Education (Google)" data-vi="Gemini for Education (Google)">Gemini for Education (Google)</span>
                 </div>
                 <span class="cert-status mono-data">2025</span>
               </div>
@@ -472,25 +748,25 @@
       </div>
     </section>
 
-    <section id="contact" class="dossier-section">
+    <section id="contact" class="section-block">
       <div class="container">
         <div class="section-head" data-reveal>
-          <h2 class="section-heading" data-en="Contact" data-vi="Liên Hệ">Contact</h2>
+          <h2 class="section-heading" data-en="Contact" data-vi="Liên hệ">Contact</h2>
         </div>
 
-        <div class="contact-panel" data-reveal>
+        <div class="contact-panel glass-panel" data-spotlight data-reveal>
           <div class="contact-summary">
-            <p class="contact-lead" data-en="Open to full-time Software / Web Development and IT Systems Support roles — onsite in Ho Chi Minh City or remote across flexible timezones." data-vi="Sẵn sàng làm việc toàn thời gian cho các vị trí Lập trình Phần mềm / Web và Hỗ trợ Hệ thống IT — làm việc trực tiếp tại TP. Hồ Chí Minh hoặc từ xa với múi giờ linh hoạt.">Open to full-time Software / Web Development and IT Systems Support roles — onsite in Ho Chi Minh City or remote across flexible timezones.</p>
+            <p class="contact-lead" data-en="Looking for full-time Web Development or IT Support roles, onsite in Ho Chi Minh City or remote." data-vi="Đang tìm việc toàn thời gian cho vị trí Lập trình Web hoặc IT Support, làm trực tiếp tại TP.HCM hoặc làm việc từ xa.">Looking for full-time Web Development or IT Support roles, onsite in Ho Chi Minh City or remote.</p>
             <div class="contact-cta-group">
               <a class="btn btn-primary" href="mailto:nguyengiathu24052004@gmail.com">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                 </svg>
-                <span data-en="Send Email" data-vi="Gửi Email">Send Email</span>
+                <span data-en="Email me" data-vi="Gửi email">Email me</span>
               </a>
               <a class="btn btn-secondary" href="https://github.com/giathu012a3" target="_blank" rel="noopener noreferrer">
-                <span data-en="GitHub Profile" data-vi="Hồ sơ GitHub">GitHub Profile</span>
+                <span data-en="GitHub" data-vi="Xem GitHub">GitHub</span>
                 <svg class="icon-arrow-ext" width="15" height="15" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
               </a>
             </div>
@@ -507,7 +783,7 @@
             </div>
             <div class="contact-row">
               <dt data-en="Location" data-vi="Địa chỉ">Location</dt>
-              <dd data-en="Go Vap, Ho Chi Minh City" data-vi="Gò Vấp, TP. Hồ Chí Minh">Go Vap, Ho Chi Minh City</dd>
+              <dd data-en="Go Vap, HCMC" data-vi="Gò Vấp, TP.HCM">Go Vap, HCMC</dd>
             </div>
             <div class="contact-row">
               <dt data-en="GitHub" data-vi="GitHub">GitHub</dt>
@@ -523,102 +799,42 @@
         </div>
       </div>
     </section>
-      </div>
+  </main>
 
-      <div class="stage-rail" aria-hidden="true">
-        <div class="container stage-rail-inner">
-          <aside class="scroll-stage" id="scroll-stage">
-            <svg id="story-svg" viewBox="0 0 260 270" fill="none">
-              <defs>
-                <clipPath id="chamber-clip">
-                  <rect x="58" y="138" width="144" height="62" rx="11"></rect>
-                </clipPath>
-              </defs>
-
-              <g id="stage-spout">
-                <rect x="112" y="18" width="36" height="10" rx="3"></rect>
-                <path d="M 122 28 L 138 28 L 134 46 L 126 46 Z"></path>
-              </g>
-
-              <path id="pour-stream" d="M 130 46 L 130 176" stroke-dasharray="8 6" stroke-linecap="round"></path>
-
-              <g id="steam-waves">
-                <path d="M 98 96 C 92 84, 104 74, 98 64" stroke-linecap="round"></path>
-                <path d="M 130 92 C 124 80, 136 70, 130 60" stroke-linecap="round"></path>
-                <path d="M 162 96 C 156 84, 168 74, 162 64" stroke-linecap="round"></path>
-              </g>
-
-              <g id="stage-ready-pill">
-                <circle cx="130" cy="30" r="12"></circle>
-                <polyline points="124.5 30 128.5 34 136 26" stroke-linecap="round" stroke-linejoin="round"></polyline>
-              </g>
-
-              <g id="stage-cartridge">
-                <rect x="84" y="150" width="92" height="38" rx="8"></rect>
-                <path d="M 108 163 L 101 169 L 108 175" stroke-linecap="round" stroke-linejoin="round"></path>
-                <path d="M 119 161 L 113 177" stroke-linecap="round"></path>
-                <path d="M 124 163 L 131 169 L 124 175" stroke-linecap="round" stroke-linejoin="round"></path>
-                <line x1="138" y1="166" x2="162" y2="166" stroke-linecap="round"></line>
-                <line x1="138" y1="173" x2="155" y2="173" stroke-linecap="round"></line>
-              </g>
-
-              <g clip-path="url(#chamber-clip)">
-                <g id="liquid-group">
-                  <rect class="liquid-fill" x="56" y="142" width="148" height="66"></rect>
-                  <path id="liquid-wave" d="M 56 142 Q 74 137, 92 142 T 128 142 T 164 142 T 204 142"></path>
-                  <g id="liquid-bubbles">
-                    <circle cx="82" cy="184" r="2.2"></circle>
-                    <circle cx="148" cy="174" r="1.8"></circle>
-                    <circle cx="176" cy="190" r="2.4"></circle>
-                  </g>
-                </g>
-              </g>
-
-              <g id="stage-vessel">
-                <rect class="vessel-outer" x="46" y="126" width="168" height="86" rx="17"></rect>
-                <rect class="vessel-inner" x="58" y="138" width="144" height="62" rx="11"></rect>
-                <circle id="led-1" cx="68" cy="132" r="2.2"></circle>
-                <circle id="led-2" cx="78" cy="132" r="2.2"></circle>
-                <circle id="led-3" cx="88" cy="132" r="2.2"></circle>
-              </g>
-
-              <g id="vessel-lid">
-                <rect x="110" y="104" width="40" height="6" rx="3"></rect>
-                <rect x="38" y="110" width="184" height="16" rx="6"></rect>
-              </g>
-
-              <path id="cable-left" pathLength="100" d="M 46 170 C 18 170, 18 236, 52 236" stroke-linecap="round"></path>
-              <g id="node-db">
-                <rect class="node-pill" x="52" y="222" width="54" height="28" rx="7"></rect>
-                <ellipse class="node-icon" cx="79" cy="230" rx="10" ry="3"></ellipse>
-                <path class="node-icon" d="M 69 230 v 12 c 0 1.7 4.5 3 10 3 s 10 -1.3 10 -3 v -12"></path>
-                <path class="node-icon" d="M 69 236 c 0 1.7 4.5 3 10 3 s 10 -1.3 10 -3"></path>
-              </g>
-
-              <path id="cable-right" pathLength="100" d="M 214 170 C 242 170, 242 236, 208 236" stroke-linecap="round"></path>
-              <g id="node-web">
-                <rect class="node-pill" x="154" y="222" width="54" height="28" rx="7"></rect>
-                <rect class="node-icon" x="169" y="228" width="24" height="16" rx="2.5"></rect>
-                <line class="node-icon" x1="169" y1="233" x2="193" y2="233"></line>
-                <circle class="node-dot" cx="173" cy="230.5" r="0.9"></circle>
-                <circle class="node-dot" cx="176.5" cy="230.5" r="0.9"></circle>
-              </g>
-            </svg>
-          </aside>
-        </div>
+  <dialog id="preview-dialog" class="preview-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title" class="dialog-title"></h2>
+      <div class="dialog-head-actions">
+        <button type="button" id="dialog-zoom" class="repo-btn repo-btn-sm" aria-pressed="false">
+          <span data-en="2× zoom" data-vi="Phóng to 2x">2× zoom</span>
+        </button>
+        <button type="button" id="dialog-close" class="control-btn dialog-close" aria-label="Close preview" data-en-label="Close preview" data-vi-label="Đóng xem trước">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
       </div>
     </div>
-  </main>
+    <div class="dialog-media">
+      <img id="dialog-img" src="assets/the-zad-preview.jpg" alt="The Zad minimal storefront preview" width="960" height="540">
+    </div>
+    <div class="dialog-foot">
+      <a id="dialog-repo-link" href="https://github.com/giathu012a3/the-zad" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        <span data-en="View on GitHub" data-vi="Mở trên GitHub">View on GitHub</span>
+        <svg class="icon-arrow-ext" width="15" height="15" aria-hidden="true"><use href="#ico-arrow-ext"></use></svg>
+      </a>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-copy" data-en="© 2026 Nguyen Gia Thu — Software &amp; Web Developer · IT Systems" data-vi="© 2026 Nguyễn Gia Thụ — Lập trình viên Web &amp; Phần mềm · Hệ thống IT">© 2026 Nguyen Gia Thu — Software &amp; Web Developer · IT Systems</p>
+      <p class="footer-copy" data-en="© 2026 Nguyen Gia Thu" data-vi="© 2026 Nguyễn Gia Thụ">© 2026 Nguyen Gia Thu</p>
       <div class="footer-links">
         <a href="https://github.com/giathu012a3" target="_blank" rel="noopener noreferrer" class="footer-pill-btn">GitHub</a>
         <a href="#projects" class="footer-pill-btn" data-en="Projects" data-vi="Dự án">Projects</a>
         <a href="#top" class="footer-pill-btn back-to-top">
           <span data-en="Back to top" data-vi="Đầu trang">Back to top</span>
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m18 15-6-6-6 6"></path>
           </svg>
         </a>
@@ -626,6 +842,6 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
