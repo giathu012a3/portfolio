@@ -48,10 +48,6 @@
       <rect x="3" y="5" width="18" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/>
       <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m3 7 9 6 9-6"/>
     </symbol>
-    <symbol id="ico-file" viewBox="0 0 24 24">
-      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
-      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6M12 18v-6M9.5 15.5 12 18l2.5-2.5"/>
-    </symbol>
     <symbol id="ico-copy" viewBox="0 0 24 24">
       <rect x="9" y="9" width="11" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/>
       <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
@@ -85,8 +81,8 @@
 
       <nav class="site-nav" aria-label="Điều hướng chính" data-en-label="Primary navigation" data-vi-label="Điều hướng chính">
         <ul class="nav-menu" id="nav-menu">
-          <li><a href="#projects" class="nav-link" data-en="Projects" data-vi="Dự án">Dự án</a></li>
           <li><a href="#skills" class="nav-link" data-en="Skills" data-vi="Kỹ năng">Kỹ năng</a></li>
+          <li><a href="#projects" class="nav-link" data-en="Projects" data-vi="Dự án">Dự án</a></li>
           <li><a href="#experience" class="nav-link" data-en="Experience" data-vi="Kinh nghiệm">Kinh nghiệm</a></li>
           <li><a href="#education" class="nav-link" data-en="Education" data-vi="Học vấn">Học vấn</a></li>
           <li><a href="#contact" class="nav-link" data-en="Contact" data-vi="Liên hệ">Liên hệ</a></li>
@@ -133,12 +129,7 @@
             <p class="hero-summary" data-en="IT College graduate (Distinction, ITC) pursuing a part-time B.S. at HCMUTE, available full-time. Built hands-on Windows Server 2025 Active Directory and office LAN/VLAN/DHCP labs plus an IT ticketing system (IT-TMS), alongside a 4-month Backend PHP internship (Docker, 4-role access control, SMTP, log debugging). Focused on IT Helpdesk / Technical Support roles with growth toward System Admin or Application Support." data-vi="Tốt nghiệp Cao đẳng CNTT loại Giỏi (ITC), hiện học liên thông Đại học hệ vừa làm vừa học tại HCMUTE nên đi làm full-time được ngay. Tự dựng lab Windows Server 2025 Active Directory, mạng LAN/VLAN/DHCP văn phòng và xây dựng hệ thống ticket IT-TMS, cùng 4 tháng thực tập Backend PHP (Docker, phân quyền 4 vai trò, cấu hình SMTP, đọc log gỡ lỗi). Định hướng bắt đầu vững ở vị trí IT Helpdesk / Technical Support và phát triển lên System Admin hoặc Application Support.">Tốt nghiệp Cao đẳng CNTT loại Giỏi (ITC), hiện học liên thông Đại học hệ vừa làm vừa học tại HCMUTE nên đi làm full-time được ngay. Tự dựng lab Windows Server 2025 Active Directory, mạng LAN/VLAN/DHCP văn phòng và xây dựng hệ thống ticket IT-TMS, cùng 4 tháng thực tập Backend PHP (Docker, phân quyền 4 vai trò, cấu hình SMTP, đọc log gỡ lỗi). Định hướng bắt đầu vững ở vị trí IT Helpdesk / Technical Support và phát triển lên System Admin hoặc Application Support.</p>
 
             <div class="hero-actions">
-              <a class="btn btn-primary" href="assets/NguyenGiaThu_CV_IT_Helpdesk.pdf" target="_blank" rel="noopener noreferrer">
-                <svg width="16" height="16" aria-hidden="true"><use href="#ico-file"></use></svg>
-                <span data-en="Resume (PDF)" data-vi="Xem CV (PDF)">Xem CV (PDF)</span>
-              </a>
-
-              <a class="btn btn-secondary" href="mailto:nguyengiathu24052004@gmail.com">
+              <a class="btn btn-primary" href="mailto:nguyengiathu24052004@gmail.com">
                 <svg width="15" height="15" aria-hidden="true"><use href="#ico-mail"></use></svg>
                 <span data-en="Email me" data-vi="Gửi email">Gửi email</span>
               </a>
@@ -182,11 +173,48 @@
       </div>
     </section>
 
-    <section id="projects" class="section">
+    <section id="skills" class="section">
       <div class="container">
         <div class="section-head">
           <div class="section-title-group">
             <span class="section-index mono" aria-hidden="true">01</span>
+            <h2 class="section-title" data-en="Skills" data-vi="Kỹ năng">Kỹ năng</h2>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <span class="skill-num mono" aria-hidden="true">01</span>
+            <h3 class="skill-title" data-en="Devices &amp; OS" data-vi="Thiết bị &amp; Hệ điều hành">Thiết bị &amp; Hệ điều hành</h3>
+            <p class="skill-text" data-en="Windows 10/11 setup and troubleshooting, basic Android device configuration, basic hardware and printer fixes (connectivity, print queue), and remote support (RDP, AnyDesk, UltraViewer, TeamViewer)." data-vi="Cài đặt, cấu hình Windows 10/11 và phần mềm văn phòng; sử dụng, cấu hình thiết bị Android cơ bản; kiểm tra phần cứng, xử lý lỗi cơ bản máy in (kết nối, hàng đợi in); hỗ trợ từ xa (RDP, AnyDesk, UltraViewer, TeamViewer).">Cài đặt, cấu hình Windows 10/11 và phần mềm văn phòng; sử dụng, cấu hình thiết bị Android cơ bản; kiểm tra phần cứng, xử lý lỗi cơ bản máy in (kết nối, hàng đợi in); hỗ trợ từ xa (RDP, AnyDesk, UltraViewer, TeamViewer).</p>
+          </div>
+
+          <div class="skill-card">
+            <span class="skill-num mono" aria-hidden="true">02</span>
+            <h3 class="skill-title" data-en="Networking &amp; Connectivity" data-vi="Mạng &amp; Kết nối">Mạng &amp; Kết nối</h3>
+            <p class="skill-text" data-en="Office LAN, Wi-Fi, TCP/IP, Static IP and DHCP, DNS, VLAN segmentation, network cable crimping, connectivity diagnostics, and Cisco Packet Tracer." data-vi="Mạng LAN, Wi-Fi, TCP/IP, cấp phát IP (DHCP), DNS, chia VLAN, bấm cáp mạng, chẩn đoán lỗi kết nối và Cisco Packet Tracer.">Mạng LAN, Wi-Fi, TCP/IP, cấp phát IP (DHCP), DNS, chia VLAN, bấm cáp mạng, chẩn đoán lỗi kết nối và Cisco Packet Tracer.</p>
+          </div>
+
+          <div class="skill-card">
+            <span class="skill-num mono" aria-hidden="true">03</span>
+            <h3 class="skill-title" data-en="Systems, Ticketing &amp; Processes" data-vi="Hệ thống, Ticket &amp; Quy trình">Hệ thống, Ticket &amp; Quy trình</h3>
+            <p class="skill-text" data-en="Windows Server 2025 (Active Directory, account and access management, Join Domain), Ticket/SLA workflows, IT asset inventory, SOP documentation, VMware Workstation, Docker, and basic Linux." data-vi="Windows Server 2025 (Active Directory, phân quyền tài khoản, Join Domain), quy trình Ticket &amp; SLA, quản lý danh mục thiết bị IT, viết tài liệu hướng dẫn (SOP), VMware Workstation, Docker và Linux cơ bản.">Windows Server 2025 (Active Directory, phân quyền tài khoản, Join Domain), quy trình Ticket &amp; SLA, quản lý danh mục thiết bị IT, viết tài liệu hướng dẫn (SOP), VMware Workstation, Docker và Linux cơ bản.</p>
+          </div>
+
+          <div class="skill-card">
+            <span class="skill-num mono" aria-hidden="true">04</span>
+            <h3 class="skill-title" data-en="Software &amp; Tools" data-vi="Phần mềm &amp; Công cụ">Phần mềm &amp; Công cụ</h3>
+            <p class="skill-text" data-en="Web app development and deployment (PHP, C#/.NET 9, MySQL, Redis, SQLite, Git), log debugging, Postman API testing, SMTP configuration, AI tools for daily work, and technical English reading." data-vi="Lập trình và triển khai ứng dụng web (PHP, C#/.NET 9, MySQL, Redis, SQLite, Git); đọc log gỡ lỗi, kiểm thử API bằng Postman, cấu hình SMTP; ứng dụng AI hỗ trợ công việc và đọc tài liệu tiếng Anh.">Lập trình và triển khai ứng dụng web (PHP, C#/.NET 9, MySQL, Redis, SQLite, Git); đọc log gỡ lỗi, kiểm thử API bằng Postman, cấu hình SMTP; ứng dụng AI hỗ trợ công việc và đọc tài liệu tiếng Anh.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-index mono" aria-hidden="true">02</span>
             <h2 class="section-title" data-en="Projects &amp; Homelab" data-vi="Dự án &amp; Homelab">Dự án &amp; Homelab</h2>
           </div>
           <span id="project-count" class="section-meta mono" data-total="5" data-en="5 / 5 projects" data-vi="5 / 5 dự án">5 / 5 dự án</span>
@@ -352,43 +380,6 @@
       </div>
     </section>
 
-    <section id="skills" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-title-group">
-            <span class="section-index mono" aria-hidden="true">02</span>
-            <h2 class="section-title" data-en="Skills" data-vi="Kỹ năng">Kỹ năng</h2>
-          </div>
-        </div>
-
-        <div class="skills-grid">
-          <div class="skill-card">
-            <span class="skill-num mono" aria-hidden="true">01</span>
-            <h3 class="skill-title" data-en="Devices &amp; OS" data-vi="Thiết bị &amp; Hệ điều hành">Thiết bị &amp; Hệ điều hành</h3>
-            <p class="skill-text" data-en="Windows 10/11 setup and troubleshooting, basic Android device configuration, basic hardware and printer fixes (connectivity, print queue), and remote support (RDP, AnyDesk, UltraViewer, TeamViewer)." data-vi="Cài đặt, cấu hình Windows 10/11 và phần mềm văn phòng; sử dụng, cấu hình thiết bị Android cơ bản; kiểm tra phần cứng, xử lý lỗi cơ bản máy in (kết nối, hàng đợi in); hỗ trợ từ xa (RDP, AnyDesk, UltraViewer, TeamViewer).">Cài đặt, cấu hình Windows 10/11 và phần mềm văn phòng; sử dụng, cấu hình thiết bị Android cơ bản; kiểm tra phần cứng, xử lý lỗi cơ bản máy in (kết nối, hàng đợi in); hỗ trợ từ xa (RDP, AnyDesk, UltraViewer, TeamViewer).</p>
-          </div>
-
-          <div class="skill-card">
-            <span class="skill-num mono" aria-hidden="true">02</span>
-            <h3 class="skill-title" data-en="Networking &amp; Connectivity" data-vi="Mạng &amp; Kết nối">Mạng &amp; Kết nối</h3>
-            <p class="skill-text" data-en="Office LAN, Wi-Fi, TCP/IP, Static IP and DHCP, DNS, VLAN segmentation, network cable crimping, connectivity diagnostics, and Cisco Packet Tracer." data-vi="Mạng LAN, Wi-Fi, TCP/IP, cấp phát IP (DHCP), DNS, chia VLAN, bấm cáp mạng, chẩn đoán lỗi kết nối và Cisco Packet Tracer.">Mạng LAN, Wi-Fi, TCP/IP, cấp phát IP (DHCP), DNS, chia VLAN, bấm cáp mạng, chẩn đoán lỗi kết nối và Cisco Packet Tracer.</p>
-          </div>
-
-          <div class="skill-card">
-            <span class="skill-num mono" aria-hidden="true">03</span>
-            <h3 class="skill-title" data-en="Systems, Ticketing &amp; Processes" data-vi="Hệ thống, Ticket &amp; Quy trình">Hệ thống, Ticket &amp; Quy trình</h3>
-            <p class="skill-text" data-en="Windows Server 2025 (Active Directory, account and access management, Join Domain), Ticket/SLA workflows, IT asset inventory, SOP documentation, VMware Workstation, Docker, and basic Linux." data-vi="Windows Server 2025 (Active Directory, phân quyền tài khoản, Join Domain), quy trình Ticket &amp; SLA, quản lý danh mục thiết bị IT, viết tài liệu hướng dẫn (SOP), VMware Workstation, Docker và Linux cơ bản.">Windows Server 2025 (Active Directory, phân quyền tài khoản, Join Domain), quy trình Ticket &amp; SLA, quản lý danh mục thiết bị IT, viết tài liệu hướng dẫn (SOP), VMware Workstation, Docker và Linux cơ bản.</p>
-          </div>
-
-          <div class="skill-card">
-            <span class="skill-num mono" aria-hidden="true">04</span>
-            <h3 class="skill-title" data-en="Software &amp; Tools" data-vi="Phần mềm &amp; Công cụ">Phần mềm &amp; Công cụ</h3>
-            <p class="skill-text" data-en="Web app development and deployment (PHP, C#/.NET 9, MySQL, Redis, SQLite, Git), log debugging, Postman API testing, SMTP configuration, AI tools for daily work, and technical English reading." data-vi="Lập trình và triển khai ứng dụng web (PHP, C#/.NET 9, MySQL, Redis, SQLite, Git); đọc log gỡ lỗi, kiểm thử API bằng Postman, cấu hình SMTP; ứng dụng AI hỗ trợ công việc và đọc tài liệu tiếng Anh.">Lập trình và triển khai ứng dụng web (PHP, C#/.NET 9, MySQL, Redis, SQLite, Git); đọc log gỡ lỗi, kiểm thử API bằng Postman, cấu hình SMTP; ứng dụng AI hỗ trợ công việc và đọc tài liệu tiếng Anh.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section id="experience" class="section">
       <div class="container">
         <div class="section-head">
@@ -500,11 +491,7 @@
             </div>
             <p class="contact-lead" data-en="Open to full-time IT Helpdesk, Technical Support, or Application Support roles in Ho Chi Minh City." data-vi="Đang tìm việc toàn thời gian cho vị trí IT Helpdesk, Technical Support hoặc Application Support tại TP.HCM.">Đang tìm việc toàn thời gian cho vị trí IT Helpdesk, Technical Support hoặc Application Support tại TP.HCM.</p>
             <div class="contact-actions">
-              <a class="btn btn-primary" href="assets/NguyenGiaThu_CV_IT_Helpdesk.pdf" target="_blank" rel="noopener noreferrer">
-                <svg width="16" height="16" aria-hidden="true"><use href="#ico-file"></use></svg>
-                <span data-en="Resume (PDF)" data-vi="Xem CV (PDF)">Xem CV (PDF)</span>
-              </a>
-              <a class="btn btn-secondary" href="mailto:nguyengiathu24052004@gmail.com">
+              <a class="btn btn-primary" href="mailto:nguyengiathu24052004@gmail.com">
                 <svg width="15" height="15" aria-hidden="true"><use href="#ico-mail"></use></svg>
                 <span data-en="Email me" data-vi="Gửi email">Gửi email</span>
               </a>
